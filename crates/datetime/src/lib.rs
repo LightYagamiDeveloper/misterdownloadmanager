@@ -9,8 +9,8 @@ mod types;
 mod zones;
 
 pub use duration::Duration;
-pub use format::{Formatted, SecondsFormat};
 pub(crate) use format::FormattedValue;
+pub use format::{Formatted, SecondsFormat};
 pub use types::{DateTime, NaiveDate, NaiveDateTime, NaiveTime};
 pub use zones::{Datelike, FixedOffset, Local, LocalResult, TimeZone, Timelike, Utc, Weekday};
 

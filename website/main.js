@@ -365,23 +365,32 @@
       const hint = document.createElement("span");
       hint.className = "lb-hint";
       hint.textContent = t("Click to zoom · drag to move");
+      const svgIcon = (pathD) => {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("aria-hidden", "true");
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", pathD);
+        svg.appendChild(path);
+        return svg;
+      };
       const closeBtn = document.createElement("button");
       closeBtn.type = "button";
       closeBtn.className = "lb-btn lb-close";
       closeBtn.setAttribute("aria-label", t("Close"));
-      closeBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'; // static SVG
+      closeBtn.appendChild(svgIcon("M6 6l12 12M18 6 6 18"));
       bar.append(count, cap, hint, closeBtn);
 
       const prev = document.createElement("button");
       prev.type = "button";
       prev.className = "lb-btn lb-nav lb-prev";
       prev.setAttribute("aria-label", t("Previous image"));
-      prev.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'; // static SVG
+      prev.appendChild(svgIcon("M15 5l-7 7 7 7"));
       const next = document.createElement("button");
       next.type = "button";
       next.className = "lb-btn lb-nav lb-next";
       next.setAttribute("aria-label", t("Next image"));
-      next.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'; // static SVG
+      next.appendChild(svgIcon("M9 5l7 7-7 7"));
 
       box.append(stageEl, bar, prev, next);
       document.body.appendChild(box);

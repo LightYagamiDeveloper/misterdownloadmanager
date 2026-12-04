@@ -37,7 +37,9 @@ impl Duration {
     }
 
     pub fn from_std(std: std::time::Duration) -> Result<Self, std::time::Duration> {
-        jiff::SignedDuration::try_from(std).map(Self).map_err(|_| std)
+        jiff::SignedDuration::try_from(std)
+            .map(Self)
+            .map_err(|_| std)
     }
 
     pub fn num_milliseconds(&self) -> i64 {
