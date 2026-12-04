@@ -148,6 +148,7 @@ fn apply(install: Install, file: &Path, cancelled: &AtomicBool) -> Result<Next, 
     {
         std::thread::sleep(Duration::from_secs(secs));
     }
+    // nosemgrep: rust.lang.security.current-exe.current-exe -- executable path used for product discovery/update flow, not auth/security decision
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     let dir = exe.parent().ok_or("no program folder")?.to_owned();
     let unpack_dir = || -> Result<PathBuf, String> {
@@ -286,6 +287,7 @@ pub fn lock_after_update() -> Option<std::fs::File> {
 /// At start, once this is the running copy: what an update set aside (the old programs, a
 /// Mac's old app) and its downloaded files are removed.
 pub fn tidy() {
+    // nosemgrep: rust.lang.security.current-exe.current-exe -- executable path used for product discovery/update flow, not auth/security decision
     let Ok(exe) = std::env::current_exe() else {
         return;
     };

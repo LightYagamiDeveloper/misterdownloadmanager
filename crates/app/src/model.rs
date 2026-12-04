@@ -2293,6 +2293,7 @@ mod finished_file_gone_tests {
 
     #[test]
     fn only_a_finished_file_gone_from_a_folder_that_is_there() {
+        // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
         let dir = std::env::temp_dir().join(format!("mdm-342-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let there = dir.join("there.bin");

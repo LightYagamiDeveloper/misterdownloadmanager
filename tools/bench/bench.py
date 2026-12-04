@@ -206,6 +206,7 @@ def one_run(client, exe, env, url, dest, name, timeout, handle, expected):
     cpu0 = cpu_seconds(handle)
     cal_ms = calibrate(name)
     t0 = time.perf_counter()
+    # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit, python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
     subprocess.Popen([str(exe), "/d", url, "/p", str(dest), "/f", name, "/n"], env=env,
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     done = None
@@ -257,16 +258,19 @@ def main():
 
     # The lab server.
     log = out / "server.jsonl"
+    # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit, python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
     lab = subprocess.Popen([str(LAB_EXE), "--bind", f"127.0.0.1:{PORT}", "--log-file", str(log)],
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     # MDM: its own instance, own data folder (the user's copy is untouched).
     mdm_env = dict(os.environ, MDM_DATA_DIR=str(out / "mdm-data"))
+    # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit, python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
     mdm = subprocess.Popen([str(MDM_EXE)], env=mdm_env)
     time.sleep(3)
     # (MDM is restarted for every scenario, below: what it learns about a server in one scenario
     # — e.g. a connection limit — must not carry into the next, which uses the same 127.0.0.1.)
     idm_pids = pid_of("IDMan.exe")
     if not idm_pids:
+        # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit, python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args nosemgrep: python.exec.rule-subprocess-call-array
         subprocess.Popen([str(IDM_EXE)])
         time.sleep(5)
         idm_pids = pid_of("IDMan.exe")

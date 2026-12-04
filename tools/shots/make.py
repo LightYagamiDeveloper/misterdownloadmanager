@@ -115,6 +115,7 @@ def shoot(shots: list[dict], bin_dir: Path, work: str | None, extra: list[str]) 
             args += ["-Work", work]
         args += extra
         print(f"shoot {mode}: {len(takes)} windows")
+        # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit, python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
         r = subprocess.run(args, cwd=ROOT)
         if r.returncode:
             sys.exit(f"docs-shots.ps1 failed ({r.returncode})")
@@ -248,6 +249,7 @@ def save_webp(img, path: Path, lossy: int = 0) -> None:
     if cwebp:
         tmp = path.with_suffix(".tmp.png")
         img.save(tmp)
+        # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit, python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
         subprocess.run([cwebp, "-quiet", "-lossless", "-z", "9", "-metadata", "none", str(tmp), "-o", str(path)], check=True)
         tmp.unlink()
     else:

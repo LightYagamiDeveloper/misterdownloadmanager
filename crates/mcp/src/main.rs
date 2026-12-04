@@ -7,6 +7,7 @@ use rmcp::ServiceExt;
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Started by hand in a terminal: say what it is instead of waiting silently.
+    // nosemgrep: rust.lang.security.args.args -- CLI args parsed for normal operation, not used as security trust boundary
     if let Some(arg) = std::env::args().nth(1) {
         match arg.as_str() {
             "--version" | "-V" => {

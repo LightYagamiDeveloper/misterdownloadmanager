@@ -88,6 +88,7 @@ pub fn choose(user: &Path, data: Option<&Path>) -> Folders {
 pub fn folders() -> &'static Folders {
     static FOLDERS: std::sync::OnceLock<Folders> = std::sync::OnceLock::new();
     FOLDERS.get_or_init(|| {
+        // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
         let chosen = choose(&std::env::temp_dir(), mdm_ipc::data_dir().as_deref());
         match (&chosen.dir, &chosen.replaced) {
             (Some(dir), Some(user)) => tracing::warn!(

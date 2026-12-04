@@ -90,6 +90,7 @@ async fn main() -> anyhow::Result<()> {
     );
     if let Some(ca) = server.ca_der() {
         let path =
+            // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
             std::env::temp_dir().join(format!("mdm-labserver-ca-{}.der", server.addr().port()));
         std::fs::write(&path, ca)?;
         eprintln!("its test CA's certificate (DER): {}", path.display());

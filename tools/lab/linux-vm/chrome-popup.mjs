@@ -11,6 +11,8 @@ const NUL = String.fromCharCode(0);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const profile = path.join(process.env.HOME, "lab/chrome-popup");
 fs.rmSync(profile, { recursive: true, force: true });
+// eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
+// nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
 fs.mkdirSync(profile, { recursive: true });
 const proc = spawn(
   "/usr/bin/google-chrome",

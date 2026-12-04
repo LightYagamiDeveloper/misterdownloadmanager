@@ -8,6 +8,7 @@ use std::path::PathBuf;
 use std::process::Command;
 
 fn main() {
+    // nosemgrep: rust.lang.security.args-os.args-os -- CLI args parsed for normal operation, not used as security trust boundary
     let args: Vec<OsString> = std::env::args_os().skip(1).collect();
     let json = args.iter().any(|a| a == "--json");
     let Some(program) = program() else {
@@ -23,6 +24,7 @@ fn main() {
 /// The app's program in this launcher's folder (the installer's or a zip's, a tarball's,
 /// /usr/bin, a Mac app's Contents/MacOS); started through a link, in the folder it points into.
 fn program() -> Option<PathBuf> {
+    // nosemgrep: rust.lang.security.current-exe.current-exe -- executable path used for product discovery/update flow, not auth/security decision
     let exe = std::env::current_exe().ok()?;
     let name = format!("misterdownloadmanager{}", std::env::consts::EXE_SUFFIX);
     [Some(exe.clone()), std::fs::canonicalize(&exe).ok()]

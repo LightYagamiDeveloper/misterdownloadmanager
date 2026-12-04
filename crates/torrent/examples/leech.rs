@@ -15,6 +15,7 @@ use mdm_torrent::{Config, Phase, Torrents};
 
 #[tokio::main(flavor = "multi_thread")]
 async fn main() {
+    // nosemgrep: rust.lang.security.args.args -- CLI args parsed for normal operation, not used as security trust boundary
     let args: Vec<String> = std::env::args().skip(1).collect();
     let (Some(file), Some(out)) = (args.first(), args.get(1)) else {
         eprintln!("usage: leech <file.torrent> <out folder> [seconds]");

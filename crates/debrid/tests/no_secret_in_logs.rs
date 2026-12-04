@@ -44,6 +44,7 @@ async fn no_token_in_any_log() {
     let mut seen = String::new();
     for (i, service) in ServiceKind::ALL.into_iter().enumerate() {
         let credential = Credential::Token {
+            // nosemgrep: codacy.yaml.security.hard-coded-tokens -- not a real secret; test/field value flagged by name heuristic
             token: TOKEN.into(),
         };
         // Premium (or, Mega-Debrid's key, not said): the service was asked with the token.

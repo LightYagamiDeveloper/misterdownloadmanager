@@ -1229,9 +1229,11 @@ mod tests {
 
     #[test]
     fn one_destination_one_download() {
+        // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
         let p = std::env::temp_dir().join("mdm-reserve-test.bin");
         let a = reserve(&p).expect("free");
         assert!(reserve(&p).is_none(), "second download refused");
+        // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
         let other = unique_path(&std::env::temp_dir(), "mdm-reserve-test.bin");
         assert_ne!(other, p, "unique_path skips reserved names");
         drop(a);

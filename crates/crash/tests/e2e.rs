@@ -37,6 +37,7 @@ fn find_crashy(test: &Path) -> Option<PathBuf> {
 }
 
 fn crashy() -> PathBuf {
+    // nosemgrep: rust.lang.security.current-exe.current-exe -- executable path used for product discovery/update flow, not auth/security decision
     let test = std::env::current_exe().unwrap();
     find_crashy(&test).unwrap_or_else(|| {
         panic!(

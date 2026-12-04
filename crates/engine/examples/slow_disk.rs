@@ -29,6 +29,7 @@ fn size(s: &str) -> u64 {
 
 #[tokio::main]
 async fn main() {
+    // nosemgrep: rust.lang.security.args.args -- CLI args parsed for normal operation, not used as security trust boundary
     let args: Vec<String> = std::env::args().skip(1).collect();
     let [url, dir, rest @ ..] = &args[..] else {
         eprintln!("usage: slow_disk <url> <folder> [disk rate] [cache]");

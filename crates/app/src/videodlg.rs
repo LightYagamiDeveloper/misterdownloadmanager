@@ -2053,6 +2053,7 @@ mod tests {
 
     /// The Video and Music categories' folders (not made: only their names are compared).
     fn dirs() -> (PathBuf, PathBuf) {
+        // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
         let base = std::env::temp_dir().join("mdm-611");
         (base.join("Video"), base.join("Music"))
     }
@@ -2166,6 +2167,7 @@ mod tests {
     fn a_folder_the_user_chose_stays() {
         let mut d = looked_up(true);
         let (sound, film) = rows(&d);
+        // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
         let own = std::env::temp_dir().join("mdm-611").join("Talks");
         d.folder = own.display().to_string();
         choose(&mut d, sound);

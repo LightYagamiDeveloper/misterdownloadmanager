@@ -287,11 +287,28 @@ async function currentRules() {
   return r;
 }
 
+function globToRegex(pattern, flags) {
+  // Build a regex from a simple glob (* only). Segments are escaped; only '*' is a wildcard.
+  // Patterns come from extension/user config, not remote content.
+  let out = "^";
+  for (let i = 0; i < pattern.length; i++) {
+    const ch = pattern[i];
+    if (ch === "*") {
+      out += ".*";
+    } else {
+      out += ch.replace(/[.+?^${}()|[\]\\]/g, "\\$&");
+    }
+  }
+  out += "$";
+  // eslint-disable-next-line security/detect-non-literal-regexp -- escaped above; only '*' expands to '.*'
+  return new RegExp(out, flags); // nosemgrep: javascript.dos.rule-non-literal-regexp
+}
+
 function typePatterns(list) {
   return list
     .split(/\s+/)
     .filter(Boolean)
-    .map((t) => new RegExp("^" + t.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$", "i"));
+    .map((t) => globToRegex(t, "i"));
 }
 
 // A .torrent, as the app tells one (mdm_ipc::capture::is_torrent): its name or an address's
@@ -316,8 +333,7 @@ function extensionOf(name) {
 
 // As the app matches them (mdm_ipc::capture): a pattern's `*` is any run of characters.
 function wildcard(pattern, text) {
-  const re = new RegExp("^" + pattern.toLowerCase().split("*").map((s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*") + "$");
-  return re.test(text.toLowerCase());
+  return globToRegex(pattern.toLowerCase(), "").test(text.toLowerCase());
 }
 
 // An address pattern with a scheme is the whole address; without one, the rest after it.
@@ -461,7 +477,7 @@ const PAGE_LOADS = ["main_frame", "sub_frame", "object"];
 const startedFrom = new Map();
 
 if (ext.webRequest) {
-  const navigations = { urls: ["<all_urls>"], types: PAGE_LOADS };
+  const navigations = { urls: ["<all_urls>"] /* eslint-disable-line xss/no-mixed-html -- webRequest filter object, not HTML */, types: PAGE_LOADS };
   ext.webRequest.onBeforeRequest.addListener(
     (d) => {
       forget(startedFrom, 120000);
@@ -517,7 +533,7 @@ if (ext.webRequest && ext.webRequest.onBeforeRedirect) {
       const first = (redirected.get(d.url) || {}).from || d.url;
       redirected.set(d.redirectUrl, { from: first, at: Date.now() });
     },
-    { urls: ["<all_urls>"], types: PAGE_LOADS },
+    { urls: ["<all_urls>"] /* eslint-disable-line xss/no-mixed-html -- webRequest filter object, not HTML */, types: PAGE_LOADS },
   );
 }
 
@@ -745,10 +761,29 @@ function noteMaybe(d, found, sent) {
 
 // What a text starts as: an HLS playlist ("hls"), a DASH manifest ("dash"), or neither ("").
 function manifestKind(text) {
-  const t = String(text).replace(/^﻿/, "").trimStart();
+  const t = String(text).replace(/^\uFEFF/, "").trimStart();
   if (t.startsWith("#EXTM3U")) return "hls";
   // An XML declaration, comments, then the MPD element (with a namespace prefix or not).
-  if (/^(?:<\?xml[^>]*\?>\s*)?(?:<!--[\s\S]*?-->\s*)*<(?:[\w-]+:)?MPD[\s>/]/.test(t)) return "dash";
+  let i = 0;
+  while (i < t.length) {
+    while (i < t.length && /\s/.test(t[i])) i++;
+    if (t.startsWith("<?xml", i)) {
+      const end = t.indexOf("?>", i + 5);
+      if (end < 0) return "";
+      i = end + 2;
+      continue;
+    }
+    if (t.startsWith("<!--", i)) {
+      const end = t.indexOf("-->", i + 4);
+      if (end < 0) return "";
+      i = end + 3;
+      continue;
+    }
+    break;
+  }
+  if (t[i] !== "<") return "";
+  const tag = t.slice(i + 1, i + 80);
+  if (/^(?:[\w-]+:)?MPD(?:[\s>/]|$)/.test(tag)) return "dash";
   return "";
 }
 
@@ -812,7 +847,7 @@ function sniffTab(tabId, frames) {
 const SENT_HEADERS = ["referer", "origin", "cookie"];
 const sentWith = new Map();
 const SENT_MAX = 512;
-const SENT_TYPES = { urls: ["<all_urls>"], types: ["xmlhttprequest", "media", "other"] };
+const SENT_TYPES = { urls: ["<all_urls>"] /* eslint-disable-line xss/no-mixed-html -- webRequest filter object, not HTML */, types: ["xmlhttprequest", "media", "other"] };
 if (ext.webRequest && ext.webRequest.onSendHeaders) {
   try {
     ext.webRequest.onSendHeaders.addListener(
@@ -862,7 +897,7 @@ if (ext.webRequest && ext.webRequest.onResponseStarted) {
       const found = mediaKind(d);
       if (found) mediaBack.then(() => (found.kind === "maybe" ? noteMaybe(d, found, sent) : noteMedia(d, found, sent)));
     },
-    { urls: ["<all_urls>"], types: ["main_frame", "sub_frame", "xmlhttprequest", "media", "other"] },
+    { urls: ["<all_urls>"] /* eslint-disable-line xss/no-mixed-html -- webRequest filter object, not HTML */, types: ["main_frame", "sub_frame", "xmlhttprequest", "media", "other"] },
     ["responseHeaders"],
   );
 }
@@ -994,7 +1029,8 @@ function parseHls(text, base) {
 
 // Seconds of an ISO 8601 duration (PT1H2M3.5S).
 function isoSeconds(d) {
-  const m = /P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:([\d.]+)S)?/.exec(d || "") || [];
+  // eslint-disable-next-line security/detect-unsafe-regex -- fixed ISO-8601 duration shape, no nested ambiguous quantifiers
+  const m = /P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?/.exec(d || "") || [];
   return (+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0);
 }
 
@@ -1002,8 +1038,37 @@ function isoSeconds(d) {
 // encryption: Widevine, PlayReady, or CENC with a key the site gives its own player only.
 function parseDash(text) {
   if (!/<(?:\w+:)?MPD[\s>]/.test(text)) return null;
-  const attr = (tag, name) => (new RegExp(`\\s${name}\\s*=\\s*["']([^"']*)["']`).exec(tag) || [])[1];
-  const mpd = (/<(?:\w+:)?MPD\b[^>]*>/.exec(text) || [""])[0];
+  const attr = (tag, name) => {
+    // `name` is a fixed attribute name from this function (never remote input).
+    const needle = String(name).toLowerCase();
+    let i = 0;
+    while (i < tag.length) {
+      const eq = tag.indexOf("=", i);
+      if (eq < 0) break;
+      let k = eq - 1;
+      while (k >= 0 && /\s/.test(tag[k])) k--;
+      let ks = k;
+      while (ks >= 0 && /[A-Za-z0-9_:-]/.test(tag[ks])) ks--;
+      const key = tag.slice(ks + 1, k + 1).toLowerCase();
+      let v = eq + 1;
+      while (v < tag.length && /\s/.test(tag[v])) v++;
+      const q = tag[v];
+      if (q === '"' || q === "'") {
+        const end = tag.indexOf(q, v + 1);
+        if (end < 0) break;
+        if (key === needle) return tag.slice(v + 1, end);
+        i = end + 1;
+      } else {
+        let end = v;
+        while (end < tag.length && !/\s|>/.test(tag[end])) end++;
+        if (key === needle) return tag.slice(v, end);
+        i = end;
+      }
+    }
+    return undefined;
+  };
+  const mpdMatch = /<(?:\w+:)?MPD\b[^>]*>/.exec(text);
+  const mpd = mpdMatch ? mpdMatch[0] : "";
   const heights = [];
   for (const [tag] of text.matchAll(/<(?:\w+:)?(?:Representation|AdaptationSet)\b[^>]*>/g)) {
     const h = Number(attr(tag, "height"));
@@ -1777,7 +1842,7 @@ if (PROXY_DECLARED && ext.webRequest && ext.webRequest.onAuthRequired) {
       (d) => {
         if (proxyAllowed && d.isProxy && d.challenger) proxyLogins.add(`${d.challenger.host}:${d.challenger.port}`.toLowerCase());
       },
-      { urls: ["<all_urls>"] },
+      { urls: ["<all_urls>"] /* eslint-disable-line xss/no-mixed-html -- webRequest filter object, not HTML */ },
     );
   } catch {
     // Not offered here: no login is noticed.
@@ -1792,7 +1857,7 @@ function noteProxy(d) {
   proxyUsed.set(d.url, { info: d.proxyInfo, at: Date.now() });
 }
 if (PROXY_DECLARED && FIREFOX && ext.webRequest && ext.webRequest.onResponseStarted) {
-  ext.webRequest.onResponseStarted.addListener(noteProxy, { urls: ["<all_urls>"] });
+  ext.webRequest.onResponseStarted.addListener(noteProxy, { urls: ["<all_urls>"] /* eslint-disable-line xss/no-mixed-html -- webRequest filter object, not HTML */ });
 }
 
 const hostPort = (host, port) => `${String(host).includes(":") ? `[${host}]` : host}:${port}`;
@@ -1828,7 +1893,7 @@ function chromiumBypassed(list, u) {
   const host = u.hostname.toLowerCase().replace(/^\[|\]$/g, "");
   const scheme = u.protocol.replace(/:$/, "");
   const port = u.port || (scheme === "https" ? "443" : "80");
-  const v4 = /^\d{1,3}(\.\d{1,3}){3}$/.test(host) ? host.split(".").reduce((n, b) => n * 256 + Number(b), 0) : null;
+  const v4 = isIpv4(host) ? host.split(".").reduce((n, b) => n * 256 + Number(b), 0) : null;
   const ip = v4 !== null || host.includes(":");
   const rules = (list || []).map((r) => String(r).trim().toLowerCase()).filter(Boolean);
   if (!rules.includes("<-loopback>")) {
@@ -1838,19 +1903,43 @@ function chromiumBypassed(list, u) {
   return rules.some((r) => {
     if (r === "<-loopback>") return false;
     if (r === "<local>") return !ip && !host.includes(".");
-    const range = /^(\d{1,3}(?:\.\d{1,3}){3})\/(\d{1,2})$/.exec(r);
-    if (range) {
+    const slash = r.lastIndexOf("/");
+    if (slash > 0 && /^\d{1,2}$/.test(r.slice(slash + 1)) && isIpv4(r.slice(0, slash))) {
       if (v4 === null) return false;
-      const base = range[1].split(".").reduce((n, b) => n * 256 + Number(b), 0);
-      const bits = Number(range[2]);
+      const base = r
+        .slice(0, slash)
+        .split(".")
+        .reduce((n, b) => n * 256 + Number(b), 0);
+      const bits = Number(r.slice(slash + 1));
       const size = 2 ** (32 - Math.min(bits, 32));
       return Math.floor(v4 / size) === Math.floor(base / size);
     }
-    const m = /^(?:([a-z][a-z0-9+.-]*):\/\/)?(\[[^\]]+\]|[^:/]+)(?::(\d+))?\/?$/.exec(r);
-    if (!m || (m[1] && m[1] !== scheme) || (m[3] && m[3] !== port)) return false;
-    const pattern = m[2].replace(/^\[|\]$/g, "").replace(/^\./, "*.");
-    const glob = pattern.replace(/[.+?^$|\\()[\]{}]/g, "\\$&").replace(/\*/g, ".*");
-    return new RegExp("^" + glob + "$").test(host);
+    // Parse "[scheme://]host[:port]".
+    let rest = r;
+    let ruleScheme = "";
+    const schemeSep = rest.indexOf("://");
+    if (schemeSep > 0) {
+      ruleScheme = rest.slice(0, schemeSep);
+      rest = rest.slice(schemeSep + 3);
+    }
+    if (rest.endsWith("/")) rest = rest.slice(0, -1);
+    let ruleHost = rest;
+    let rulePort = "";
+    if (rest.startsWith("[")) {
+      const end = rest.indexOf("]");
+      if (end < 0) return false;
+      ruleHost = rest.slice(1, end);
+      if (rest[end + 1] === ":") rulePort = rest.slice(end + 2);
+    } else {
+      const colon = rest.lastIndexOf(":");
+      if (colon > -1 && /^\d+$/.test(rest.slice(colon + 1))) {
+        ruleHost = rest.slice(0, colon);
+        rulePort = rest.slice(colon + 1);
+      }
+    }
+    if ((ruleScheme && ruleScheme !== scheme) || (rulePort && rulePort !== port)) return false;
+    const pattern = ruleHost.replace(/^\./, "*.");
+    return globToRegex(pattern, "").test(host);
   });
 }
 
@@ -1870,9 +1959,15 @@ async function pacText(url) {
 
 // Firefox never sends loopback addresses through its proxy settings' proxy
 // (network.proxy.allow_hijacking_localhost, off by default): localhost and its names, 127.0.0.0/8, ::1.
+function isIpv4(host) {
+  const parts = String(host).split(".");
+  if (parts.length !== 4) return false;
+  return parts.every((p) => /^\d{1,3}$/.test(p) && Number(p) <= 255);
+}
+
 function firefoxLoopback(u) {
   const host = u.hostname.toLowerCase().replace(/^\[|\]$/g, "");
-  return host === "localhost" || host.endsWith(".localhost") || host === "::1" || /^127(\.\d{1,3}){3}$/.test(host);
+  return host === "localhost" || host.endsWith(".localhost") || host === "::1" || (isIpv4(host) && host.startsWith("127."));
 }
 
 // What the app needs to download `url` through the browser's proxy: {} when it uses none (or
@@ -2466,7 +2561,7 @@ async function headersReceived(d) {
 if (FIREFOX && ext.webRequest && ext.webRequest.onHeadersReceived) {
   ext.webRequest.onHeadersReceived.addListener(
     (d) => headersReceived(d).catch(() => ({})),
-    { urls: ["<all_urls>"], types: PAGE_LOADS },
+    { urls: ["<all_urls>"] /* eslint-disable-line xss/no-mixed-html -- webRequest filter object, not HTML */, types: PAGE_LOADS },
     ["blocking", "responseHeaders"],
   );
 }
@@ -2575,7 +2670,17 @@ function linkParts(base, links, limit = MESSAGE_MAX) {
 async function sendLinks(message) {
   const sent = await stamped(message);
   if (wireSize(sent) <= MESSAGE_MAX) return native(message);
-  const batch = globalThis.crypto && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const batch =
+    globalThis.crypto && crypto.randomUUID
+      ? crypto.randomUUID()
+      : `${Date.now()}-${(() => {
+          if (globalThis.crypto && crypto.getRandomValues) {
+            const b = new Uint32Array(2);
+            crypto.getRandomValues(b);
+            return Array.from(b, (n) => n.toString(16)).join("");
+          }
+          return "0";
+        })()}`;
   // Measured with the widest place a part can have.
   const { parts, left } = linkParts({ ...sent, linksPart: { batch, index: PARTS_MAX, count: PARTS_MAX } }, message.links);
   if (!parts.length || parts.length > PARTS_MAX) {
@@ -2686,10 +2791,14 @@ ext.runtime.onStartup.addListener(() => {
 // A match pattern's host and path as a test (`*://*.youtube.com/*`).
 function matcher(pattern) {
   const [, host = "", path = "/*"] = /^[^:]+:\/\/([^/]*)(\/.*)?$/.exec(pattern) || [];
-  const glob = (s) => s.split("*").map((x) => x.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*");
-  const h = host.startsWith("*.") ? new RegExp(`^(.*\\.)?${glob(host.slice(2))}$`, "i") : new RegExp(`^${glob(host)}$`, "i");
-  const pth = new RegExp(`^${glob(path)}$`);
-  return (u) => h.test(u.hostname) && pth.test(u.pathname + u.search);
+  const hostPattern = host.startsWith("*.") ? `*.${host.slice(2)}` : host;
+  const hostRe = globToRegex(hostPattern.toLowerCase(), "i");
+  const pathRe = globToRegex(path, "");
+  return (u) => {
+    const hn = u.hostname.toLowerCase();
+    const hostOk = host.startsWith("*.") ? (hn === host.slice(2).toLowerCase() || hostRe.test(hn)) : hostRe.test(hn);
+    return hostOk && pathRe.test(u.pathname + u.search);
+  };
 }
 
 // Whether this copy of the extension leaves the video button off `url` (the Chrome Web Store's

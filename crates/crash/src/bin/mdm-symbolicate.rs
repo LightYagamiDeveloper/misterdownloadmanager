@@ -9,11 +9,13 @@
 use std::path::PathBuf;
 
 fn main() {
+    // nosemgrep: rust.lang.security.args.args -- CLI args parsed for normal operation, not used as security trust boundary
     let args: Vec<String> = std::env::args().skip(1).collect();
     let Some(dump) = args.first() else {
         eprintln!("usage: mdm-symbolicate <file.dmp> [<symbols.zip | folder> ...]");
         std::process::exit(2);
     };
+    // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
     let tmp = std::env::temp_dir().join(format!("mdm-symbolicate-{}", std::process::id()));
     let mut stores: Vec<PathBuf> = Vec::new();
     for (i, s) in args[1..].iter().enumerate() {

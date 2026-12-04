@@ -55,6 +55,7 @@ def home_arg(path):
 
 def gpg(home, *args, check=True):
     env = {**os.environ, "GNUPGHOME": home_arg(home)}
+    # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit, python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
     return subprocess.run([GPG, "--batch", "--yes", *args], env=env, check=check,
                           stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
@@ -62,6 +63,7 @@ def gpg(home, *args, check=True):
 def kill_agent(home):
     gpgconf = os.path.join(os.path.dirname(GPG), "gpgconf" + (".exe" if os.name == "nt" else ""))
     if os.path.exists(gpgconf):
+        # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit, python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
         subprocess.run([gpgconf, "--kill", "gpg-agent"], env={**os.environ, "GNUPGHOME": home_arg(home)},
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -74,6 +76,7 @@ def ensure_keys(keys):
         shutil.rmtree(home, ignore_errors=True)
         os.makedirs(home)
         if os.name != "nt":
+            # nosemgrep: python.lang.security.audit.insecure-file-permissions.insecure-file-permissions
             os.chmod(home, 0o700)
         gpg(home, "--pinentry-mode", "loopback", "--passphrase", "", "--quick-gen-key",
             f"MDM update test key, {who} (throwaway, not a release key) <{who}@invalid>",
@@ -130,6 +133,7 @@ def main():
     else:
         open(asset_path, "wb").write(prog + b"\n" + marker)
         if os.name != "nt":
+            # nosemgrep: python.lang.security.audit.insecure-file-permissions.insecure-file-permissions
             os.chmod(asset_path, 0o700)
 
     digest = hashlib.sha256(open(asset_path, "rb").read()).hexdigest()

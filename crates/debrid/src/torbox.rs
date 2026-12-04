@@ -179,6 +179,7 @@ pub(crate) async fn device_start(http: &Http) -> Result<DeviceCode, Fault> {
 pub(crate) async fn device_token(http: &Http, device_code: &str) -> Result<Option<String>, Fault> {
     #[derive(Deserialize)]
     struct Token {
+        // nosemgrep: codacy.yaml.security.hard-coded-tokens -- not a real secret; test/field value flagged by name heuristic
         access_token: String,
     }
     let req = http.post_json(

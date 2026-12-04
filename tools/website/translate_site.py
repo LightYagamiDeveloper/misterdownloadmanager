@@ -159,6 +159,7 @@ def build_english() -> None:
     env = dict(os.environ, MDM_SITE_NO_STATS="1")
     # Only English: the catalogs being translated mustn't decide what the English pages are.
     env["MDM_SITE_ENGLISH_ONLY"] = "1"
+    # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit, python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
     subprocess.run([sys.executable, str(HERE / "build.py")], check=True, env=env,
                    stdout=subprocess.DEVNULL)
 

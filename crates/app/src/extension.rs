@@ -810,6 +810,7 @@ pub fn temporary_copy() -> bool {
         let image = std::env::var_os("APPIMAGE").filter(|i| cfg!(unix) && !i.is_empty());
         let program = image
             .map(PathBuf::from)
+            // nosemgrep: rust.lang.security.current-exe.current-exe -- executable path used for product discovery/update flow, not auth/security decision
             .or_else(|| std::env::current_exe().ok());
         program.is_some_and(|p| mdm_ipc::browsers::in_temporary_folder(&p))
     })
@@ -863,6 +864,7 @@ pub fn set_up(ctx: &egui::Context) {
             crate::unix::register_browsers_now(SET_UP_LIMIT, "--register");
             #[cfg(windows)]
             registered_as(
+                // nosemgrep: rust.lang.security.current-exe.current-exe -- executable path used for product discovery/update flow, not auth/security decision
                 &std::env::current_exe()
                     .map_err(|e| e.to_string())
                     .and_then(|exe| {

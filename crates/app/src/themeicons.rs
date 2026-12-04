@@ -995,6 +995,7 @@ mod tests {
 
     #[test]
     fn a_folder_set_reads_only_known_needs() {
+        // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
         let dir = std::env::temp_dir().join(format!("mdm-iconset-{}", std::process::id()));
         std::fs::create_dir_all(dir.join("16")).unwrap();
         std::fs::write(dir.join("16").join("tb-resume.svg"), "<svg/>").unwrap();

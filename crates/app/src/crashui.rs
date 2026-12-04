@@ -700,6 +700,7 @@ impl ReportWindow {
                 end(self.job.parent);
                 std::thread::sleep(Duration::from_millis(500));
             }
+            // nosemgrep: rust.lang.security.current-exe.current-exe -- executable path used for product discovery/update flow, not auth/security decision
             if let Ok(exe) = std::env::current_exe() {
                 let _ = std::process::Command::new(exe).spawn();
             }

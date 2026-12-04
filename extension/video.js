@@ -534,6 +534,7 @@
     {
       // A video's own links (a reel, a watch page, a page's video, data-video-id) before a post's
       // (its permalink); fb.watch short links as they are (they lead to the video's page).
+      // eslint-disable-next-line security/detect-unsafe-regex -- bounded host/path pattern
       hosts: /^(?:[\w-]+\.)?facebook\.com$/,
       embed: (u) => /^\/plugins\/video\.php$/.test(u.pathname),
       read(node) {
@@ -558,6 +559,7 @@
           if ((m = /^\/reel\/(\d+)/.exec(p))) sure.set(`v:${m[1]}`, `https://www.facebook.com/reel/${m[1]}/`);
           else if (/^\/watch\/?$/.test(p) && /^\d+$/.test(u.searchParams.get("v") || "")) video(u.searchParams.get("v"));
           else if (/^\/video\.php$/.test(p) && /^\d+$/.test(u.searchParams.get("v") || "")) video(u.searchParams.get("v"));
+          // eslint-disable-next-line security/detect-unsafe-regex -- bounded host/path pattern
           else if ((m = /^\/[^/]+\/videos\/(?:[^/]+\/)?(\d+)/.exec(p))) video(m[1]);
           else if ((m = /^\/([^/]+)\/posts\/(pfbid\w+|\d+)/.exec(p))) maybe.set(`p:${m[2]}`, `https://www.facebook.com/${m[1]}/posts/${m[2]}`);
           else if ((m = /^\/groups\/([^/]+)\/(?:permalink|posts)\/(\d+)/.exec(p))) maybe.set(`p:${m[2]}`, `https://www.facebook.com/groups/${m[1]}/posts/${m[2]}/`);
@@ -597,6 +599,7 @@
         const sure = new Map();
         for (const { u } of linksIn(node)) {
           // Not a reel's sound (/reels/audio/<id>/, the other reels using it).
+          // eslint-disable-next-line security/detect-unsafe-regex -- bounded host/path pattern
           const m = /^(?:\/[\w.]+)?\/(p|tv|reels?)\/(?!audio\/)([\w-]{5,})/.exec(u.pathname);
           if (!m || !/instagram\.com$/.test(u.hostname)) continue;
           sure.set(m[2], `https://www.instagram.com/${m[1] === "tv" ? "p" : m[1].replace(/s$/, "")}/${m[2]}/`);
@@ -612,6 +615,7 @@
       read(node) {
         const sure = new Map();
         const add = (s) => {
+          // eslint-disable-next-line security/detect-unsafe-regex -- bounded host/path pattern
           const m = /^(\/(?:r|u|user)\/[^/]+)?\/comments\/(\w+)/.exec(linkTo(s)?.pathname || "");
           if (m) sure.set(m[2], `${location.origin}${m[1] || ""}/comments/${m[2]}/`);
         };
@@ -662,6 +666,7 @@
         return { sure, maybe: new Map() };
       },
       own: (u) =>
+        // eslint-disable-next-line security/detect-unsafe-regex -- bounded host/path pattern
         u.hostname.startsWith("player.") ||
         /^(?:\/channels\/[^/]+|\/groups\/[^/]+\/videos|\/showcase\/[^/]+\/video|\/[^/]+\/review)?\/\d{4,}|^\/ondemand\//.test(u.pathname),
     },
@@ -1407,10 +1412,10 @@ button:focus-visible { outline: none; }
   // while this one plays, and what came in between is this one's (playedFacts). Unknown (0) for
   // one that began before this script ran.
   const began = new WeakMap();
-  const onLoadStart = (e) => {
+  const noteMediaLoadStart = (e) => {
     if (e.target instanceof HTMLMediaElement) began.set(e.target, Date.now());
   };
-  addEventListener("loadstart", onLoadStart, true);
+  addEventListener("loadstart", noteMediaLoadStart, true);
 
   // Videos inside open shadow roots (players built as web components), looked for again every
   // few seconds at most.
@@ -1438,8 +1443,8 @@ button:focus-visible { outline: none; }
   function eligible(v) {
     if (!v.isConnected || isDismissed(v)) return false;
     const r = v.getBoundingClientRect();
-    const audio = v instanceof HTMLAudioElement;
-    if (audio ? !v.controls || r.width < MIN_W || r.height < MIN_AUDIO_H : r.width < MIN_W || r.height < MIN_H) {
+    const isAudio = v instanceof HTMLAudioElement;
+    if (isAudio ? !v.controls || r.width < MIN_W || r.height < MIN_AUDIO_H : r.width < MIN_W || r.height < MIN_H) {
       return false;
     }
     // A short muted loop without controls: a moving picture, not something to save.

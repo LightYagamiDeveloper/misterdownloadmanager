@@ -24,6 +24,7 @@ async fn account(http: &Arc<Http>, service: ServiceKind, token: &str) -> Debrid 
             id: 3,
             service,
             credential: Credential::Token {
+                // nosemgrep: codacy.yaml.security.hard-coded-tokens -- not a real secret; test/field value flagged by name heuristic
                 token: token.into(),
             },
         }],
@@ -35,6 +36,7 @@ async fn account(http: &Arc<Http>, service: ServiceKind, token: &str) -> Debrid 
 
 async fn download(d: &Debrid, link: &str) -> Result<std::path::PathBuf, Error> {
     let url: Url = link.parse().unwrap();
+    // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
     let dir = std::env::temp_dir().join(format!(
         "mdm-debrid-svc-{}-{}",
         std::process::id(),

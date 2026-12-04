@@ -348,13 +348,42 @@
       box.setAttribute("role", "dialog");
       box.setAttribute("aria-modal", "true");
       box.setAttribute("aria-label", t("Image viewer"));
-      box.innerHTML =
-        '<div class="lb-stage"><img class="lb-pic" alt=""></div>' +
-        '<div class="lb-bar"><span class="lb-count"></span><p class="lb-cap"></p>' +
-        '<span class="lb-hint">' + t("Click to zoom · drag to move") + '</span>' +
-        '<button type="button" class="lb-btn lb-close" aria-label="' + t("Close") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
-        '<button type="button" class="lb-btn lb-nav lb-prev" aria-label="' + t("Previous image") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
-        '<button type="button" class="lb-btn lb-nav lb-next" aria-label="' + t("Next image") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
+
+      const stageEl = document.createElement("div");
+      stageEl.className = "lb-stage";
+      const imgEl = document.createElement("img");
+      imgEl.className = "lb-pic";
+      imgEl.alt = "";
+      stageEl.appendChild(imgEl);
+
+      const bar = document.createElement("div");
+      bar.className = "lb-bar";
+      const count = document.createElement("span");
+      count.className = "lb-count";
+      const cap = document.createElement("p");
+      cap.className = "lb-cap";
+      const hint = document.createElement("span");
+      hint.className = "lb-hint";
+      hint.textContent = t("Click to zoom · drag to move");
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "lb-btn lb-close";
+      closeBtn.setAttribute("aria-label", t("Close"));
+      closeBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'; // static SVG
+      bar.append(count, cap, hint, closeBtn);
+
+      const prev = document.createElement("button");
+      prev.type = "button";
+      prev.className = "lb-btn lb-nav lb-prev";
+      prev.setAttribute("aria-label", t("Previous image"));
+      prev.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'; // static SVG
+      const next = document.createElement("button");
+      next.type = "button";
+      next.className = "lb-btn lb-nav lb-next";
+      next.setAttribute("aria-label", t("Next image"));
+      next.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'; // static SVG
+
+      box.append(stageEl, bar, prev, next);
       document.body.appendChild(box);
       stage = box.querySelector(".lb-stage");
       pic = box.querySelector(".lb-pic");

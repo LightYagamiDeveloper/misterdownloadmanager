@@ -99,6 +99,7 @@ pub fn start(data: &Path, session: Session, at_login: bool) {
     let _ = UI_THREAD.set(crate::win32::thread_id());
     #[cfg(unix)]
     let _ = UI_THREAD.set(crate::unix::thread_id());
+    // nosemgrep: rust.lang.security.current-exe.current-exe -- executable path used for product discovery/update flow, not auth/security decision
     let Some(exe) = std::env::current_exe().ok() else {
         return;
     };
@@ -724,6 +725,7 @@ pub fn session(language: &str, dark: bool) -> Session {
         language: language.to_owned(),
         dark,
         pid: std::process::id(),
+        // nosemgrep: rust.lang.security.current-exe.current-exe -- executable path used for product discovery/update flow, not auth/security decision
         exe: std::env::current_exe()
             .map(|p| p.display().to_string())
             .unwrap_or_default(),

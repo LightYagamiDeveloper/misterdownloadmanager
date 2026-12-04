@@ -42,6 +42,7 @@ mod imp {
         // SAFETY: `file` owns the handle and outlives the call; the input pointer and size
         // describe `input`, a FILE_SET_SPARSE_BUFFER on the stack; there is no output buffer;
         // `returned` is a valid u32; no OVERLAPPED, so the call completes synchronously.
+        // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage -- audited unsafe; SAFETY comment on block
         let ok = unsafe {
             DeviceIoControl(
                 file.as_raw_handle(),
@@ -114,6 +115,7 @@ mod tests {
         let mut high = 0u32;
         // SAFETY: `wide` is a NUL-terminated UTF-16 path that outlives the call; `high` is a
         // valid u32 for the size's upper half.
+        // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage -- audited unsafe; SAFETY comment on block
         let low = unsafe { GetCompressedFileSizeW(wide.as_ptr(), &mut high) };
         if low == u32::MAX {
             // Also a valid low half: only the error code tells.

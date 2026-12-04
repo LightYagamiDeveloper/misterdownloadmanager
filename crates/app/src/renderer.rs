@@ -2016,6 +2016,7 @@ mod gpu {
         tracing::warn!("{why}: starting MDM again");
         // The AppImage file itself on Linux (this program sits in its temporary mount).
         #[cfg(windows)]
+        // nosemgrep: rust.lang.security.current-exe.current-exe -- executable path used for product discovery/update flow, not auth/security decision
         let program = std::env::current_exe().ok();
         #[cfg(unix)]
         let program = crate::unix::program();

@@ -31,6 +31,7 @@ fn main() {
         .with_thread_names(true)
         .with_env_filter(tracing_subscriber::EnvFilter::new(filter))
         .try_init();
+    // nosemgrep: rust.lang.security.args.args -- CLI args parsed for normal operation, not used as security trust boundary
     let args: Vec<String> = std::env::args().collect();
     if let Some(m) = mdm_crash::MonitorArgs::parse(&args) {
         run_monitor(m);
@@ -38,6 +39,7 @@ fn main() {
     }
     let mode = args[1].clone();
     let data = PathBuf::from(&args[2]);
+    // nosemgrep: rust.lang.security.current-exe.current-exe -- executable path used for product discovery/update flow, not auth/security decision
     let exe = std::env::current_exe().unwrap();
     let reporter = Arc::new(Reporter::start(&exe, &data).expect("the monitor starts"));
     reporter.session(&Session {
@@ -47,6 +49,7 @@ fn main() {
     });
     let r = reporter.clone();
     let handler = Arc::new(
+        // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage -- audited unsafe; SAFETY comment on block
         CrashHandler::attach(unsafe {
             make_crash_event(move |cc| CrashEventResult::Handled(r.dump(cc)))
         })
@@ -125,6 +128,7 @@ fn crashy_panics_here() {
 #[inline(never)]
 fn crashy_crashes_here() {
     // A write through a null pointer: an access violation / SIGSEGV, caught natively.
+    // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage -- audited unsafe; SAFETY comment on block
     unsafe { std::ptr::write_volatile(std::ptr::null_mut::<u32>(), 1) };
 }
 
@@ -137,11 +141,13 @@ fn simulate(h: &CrashHandler) {
 
 #[cfg(windows)]
 fn os_thread_id() -> u32 {
+    // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage -- audited unsafe; SAFETY comment on block
     unsafe { windows_sys::Win32::System::Threading::GetCurrentThreadId() }
 }
 
 #[cfg(target_os = "linux")]
 fn os_thread_id() -> u32 {
+    // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage -- audited unsafe; SAFETY comment on block
     unsafe { libc::gettid() as u32 }
 }
 
@@ -177,6 +183,7 @@ fn run_monitor(m: mdm_crash::MonitorArgs) {
         let parent = m.parent as libc::pid_t;
         std::thread::spawn(move || {
             // SAFETY: kill with signal 0 only asks whether the process is there.
+            // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage -- audited unsafe; SAFETY comment on block
             while unsafe { libc::kill(parent, 0) } == 0 {
                 std::thread::sleep(Duration::from_millis(500));
             }

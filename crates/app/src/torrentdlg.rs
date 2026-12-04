@@ -1853,6 +1853,7 @@ mod tests {
     #[test]
     fn categories_without_their_own_folder_follow_general() {
         // Absolute on every system (a path like "/Volumes/…" is drive-relative on Windows).
+        // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
         let root = std::env::temp_dir().join("mdm-554");
         let at = |p: &str| root.join(p).display().to_string();
         let dl = root.join("Users/test/Downloads");

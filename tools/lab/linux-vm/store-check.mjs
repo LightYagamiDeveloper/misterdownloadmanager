@@ -36,6 +36,8 @@ const run = (cmd, args) => {
   }
 };
 const windows = () => run("wmctrl", ["-l"]);
+// eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
+// nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
 fs.mkdirSync(OUT, { recursive: true });
 const say = (s) => console.log(s);
 
@@ -48,6 +50,8 @@ async function ordinary(navigate, downloadsDir) {
   await navigate(`${LAB}/gen/1M/${name}`).catch(() => {});
   const at = await until("MDM's Download File Info", 30000, async () => windows().includes("Download File Info") && ((Date.now() - t0) / 1000).toFixed(1)).catch(() => null);
   await sleep(2000);
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
+  // nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
   const kept = downloadsDir && fs.existsSync(downloadsDir) ? fs.readdirSync(downloadsDir).filter((f) => f.startsWith(name.replace(".zip", ""))) : [];
   run("wmctrl", ["-c", "Download File Info"]);
   say(`${at ? "OK  " : "FAIL"} ordinary download ${name}: MDM's Download File Info ${at ? `at ${at} s` : "NOT within 30 s"}; ` + `the browser kept ${kept.length ? kept.join(", ") : "nothing"}`);
@@ -82,8 +86,12 @@ if (browser === "firefox") {
   } catch {}
   fs.rmSync(profile, { recursive: true, force: true });
   const downloads = path.join(profile, "downloads");
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
+  // nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
   fs.mkdirSync(downloads, { recursive: true });
   const pref = (k, v) => `user_pref(${JSON.stringify(k)}, ${JSON.stringify(v)});`;
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
+  // nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
   fs.writeFileSync(
     path.join(profile, "user.js"),
     [
@@ -96,6 +104,8 @@ if (browser === "firefox") {
       pref("browser.download.useDownloadDir", true),
     ].join(NL),
   );
+  // eslint-disable-next-line security/detect-insecure-randomness -- non-security use in local tooling
+  // nosemgrep: rules.lgpl.javascript.crypto.rule-node-insecure-random-generator
   const port = 9300 + Math.floor(Math.random() * 500);
   const ff = spawn("/snap/bin/firefox", ["--headless", "-no-remote", "-profile", profile, "--remote-debugging-port", String(port)], {
     env: { ...process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: "1" },
@@ -183,9 +193,15 @@ if (browser === "firefox") {
   // then from everyone's (/etc/opt/chrome/native-messaging-hosts): the user's is copied there when
   // there is one (with the .deb or .rpm installed there is none, #266, and everyone's is read).
   const hosts = path.join(profile, "NativeMessagingHosts");
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
+  // nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
   fs.mkdirSync(hosts, { recursive: true });
   const mine = path.join(process.env.HOME, ".config/google-chrome/NativeMessagingHosts/com.misterdownloadmanager.host.json");
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
+  // nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
   if (fs.existsSync(mine)) fs.copyFileSync(mine, path.join(hosts, "com.misterdownloadmanager.host.json"));
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
+  // nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
   say(`host manifest: ${fs.existsSync(mine) ? mine : "/etc/opt/chrome/native-messaging-hosts (none in the home folder)"}`);
   const proc = spawn(
     "/usr/bin/google-chrome",
@@ -221,6 +237,8 @@ if (browser === "firefox") {
     say(`${product} (headless): loaded unpacked ${id} from ${pkg}: ${manifest} (name | version | manifest); service worker ${sw ? "running" : "NOT running"}`);
     const text = await evaluate(`document.body.innerText.replace(/\\s+/g, " ").trim()`);
     const shot = await cdp.send("Page.captureScreenshot", { format: "png" }, sessionId);
+    // eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
+    // nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
     fs.writeFileSync(path.join(OUT, "chrome-popup.png"), Buffer.from(shot.data, "base64"));
     say(`popup: "${text.slice(0, 300)}"`);
     await navigate(`${LAB}/`);

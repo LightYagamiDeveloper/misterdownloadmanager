@@ -283,6 +283,7 @@ impl Lookups {
         let found = Shared::default();
         let info = InfoSlot::new(now);
         let job = Job {
+            // nosemgrep: codacy.yaml.security.hard-coded-tokens -- not a real secret; test/field value flagged by name heuristic
             token: token.clone(),
             address: address.clone(),
             browser: crate::videodlg::from_browser(&context),
@@ -466,6 +467,7 @@ fn answer(token: &str, s: &Search) -> VideoLookupAnswer {
             ..VideoLookupAnswer::failed(lookup::NO_CHOICES, None)
         },
         Found::Video(v, choices) => VideoLookupAnswer {
+            // nosemgrep: codacy.yaml.security.hard-coded-tokens -- not a real secret; test/field value flagged by name heuristic
             token: Some(token.to_owned()),
             title: Some(cut(title_of(v, &s.address, &s.context), TITLE_MAX)),
             choices: choices.iter().take(CHOICES).map(menu_choice).collect(),
@@ -672,6 +674,7 @@ mod tests {
 
     fn pick(token: &str, choice: usize, store: Option<&str>) -> VideoPick {
         VideoPick {
+            // nosemgrep: codacy.yaml.security.hard-coded-tokens -- not a real secret; test/field value flagged by name heuristic
             token: token.into(),
             choice,
             store_id: store.map(str::to_owned),

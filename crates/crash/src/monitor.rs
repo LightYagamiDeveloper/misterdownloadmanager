@@ -34,6 +34,7 @@ pub enum Event {
 
 /// The socket the app and its monitor meet on, unique per app process.
 pub fn socket_path(app_pid: u32) -> PathBuf {
+    // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
     std::env::temp_dir().join(format!("mdm-crash-{app_pid}.sock"))
 }
 
