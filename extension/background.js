@@ -290,18 +290,18 @@ async function currentRules() {
 function globToRegex(pattern, flags) {
   // Build a regex from a simple glob (* only). Segments are escaped; only '*' is a wildcard.
   // Patterns come from extension/user config, not remote content.
+  const safe = String(pattern).slice(0, 512).replace(/\*+/g, "*");
   let out = "^";
-  for (let i = 0; i < pattern.length; i++) {
-    const ch = pattern[i];
+  for (let i = 0; i < safe.length; i++) {
+    const ch = safe[i];
     if (ch === "*") {
-      out += ".*";
+      out += "[^\\s]*";
     } else {
       out += ch.replace(/[.+?^${}()|[\]\\]/g, "\\$&");
     }
   }
   out += "$";
-  // eslint-disable-next-line security/detect-non-literal-regexp -- escaped above; only '*' expands to '.*'
-  return new RegExp(out, flags); // nosemgrep: javascript.dos.rule-non-literal-regexp
+  return new RegExp(out, flags);
 }
 
 function typePatterns(list) {
@@ -783,7 +783,8 @@ function manifestKind(text) {
   }
   if (t[i] !== "<") return "";
   const tag = t.slice(i + 1, i + 80);
-  if (/^(?:[\w-]+:)?MPD(?:[\s>/]|$)/.test(tag)) return "dash";
+  const name = tag.match(/^([\w-]+:)?([A-Za-z0-9_-]+)/);
+  if (name && name[2] === "MPD") return "dash";
   return "";
 }
 
@@ -1067,10 +1068,19 @@ function parseDash(text) {
     }
     return undefined;
   };
-  const mpdMatch = /<(?:\w+:)?MPD\b[^>]*>/.exec(text);
-  const mpd = mpdMatch ? mpdMatch[0] : "";
+  const mpdStart = text.search(/<(?:\w+:)?MPD\b/);
+  let mpd = "";
+  if (mpdStart >= 0) {
+    const mpdEnd = text.indexOf(">", mpdStart);
+    mpd = mpdEnd >= 0 ? text.slice(mpdStart, mpdEnd + 1) : text.slice(mpdStart, mpdStart + 2048);
+  }
   const heights = [];
-  for (const [tag] of text.matchAll(/<(?:\w+:)?(?:Representation|AdaptationSet)\b[^>]*>/g)) {
+  const tagRe = /<(?:\w+:)?(?:Representation|AdaptationSet)\b/g;
+  let tm;
+  while ((tm = tagRe.exec(text)) !== null) {
+    const end = text.indexOf(">", tm.index);
+    if (end < 0) break;
+    const tag = text.slice(tm.index, end + 1);
     const h = Number(attr(tag, "height"));
     if (h) heights.push(h);
   }
