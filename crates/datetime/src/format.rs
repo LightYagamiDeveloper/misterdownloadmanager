@@ -45,7 +45,10 @@ impl<'a> From<&'a NaiveDate> for FormattedValue<'a> {
 
 impl<'a> Formatted<'a> {
     pub(crate) fn new(fmt: &str, value: FormattedValue<'a>) -> Self {
-        Self { fmt: fmt.to_owned(), value }
+        Self {
+            fmt: fmt.to_owned(),
+            value,
+        }
     }
 }
 

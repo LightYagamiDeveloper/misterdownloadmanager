@@ -1407,10 +1407,10 @@ button:focus-visible { outline: none; }
   // while this one plays, and what came in between is this one's (playedFacts). Unknown (0) for
   // one that began before this script ran.
   const began = new WeakMap();
-  const onLoadStart = (e) => {
+  const noteMediaLoadStart = (e) => {
     if (e.target instanceof HTMLMediaElement) began.set(e.target, Date.now());
   };
-  addEventListener("loadstart", onLoadStart, true);
+  addEventListener("loadstart", noteMediaLoadStart, true);
 
   // Videos inside open shadow roots (players built as web components), looked for again every
   // few seconds at most.
@@ -1438,8 +1438,8 @@ button:focus-visible { outline: none; }
   function eligible(v) {
     if (!v.isConnected || isDismissed(v)) return false;
     const r = v.getBoundingClientRect();
-    const audio = v instanceof HTMLAudioElement;
-    if (audio ? !v.controls || r.width < MIN_W || r.height < MIN_AUDIO_H : r.width < MIN_W || r.height < MIN_H) {
+    const isAudio = v instanceof HTMLAudioElement;
+    if (isAudio ? !v.controls || r.width < MIN_W || r.height < MIN_AUDIO_H : r.width < MIN_W || r.height < MIN_H) {
       return false;
     }
     // A short muted loop without controls: a moving picture, not something to save.
@@ -2307,7 +2307,7 @@ button:focus-visible { outline: none; }
     cancelAnimationFrame(scan);
     removeEventListener("pointermove", onMove, true);
     removeEventListener("keydown", onTab, true);
-    removeEventListener("loadstart", onLoadStart, true);
+    removeEventListener("loadstart", noteMediaLoadStart, true);
     root.remove();
     never = true;
     allowed = false;

@@ -287,11 +287,42 @@ async function currentRules() {
   return r;
 }
 
+function globMatcher(pattern, flags) {
+  // Linear-time glob matcher (* only). Avoids backtracking regex on config-derived patterns.
+  const safe = String(pattern).slice(0, 512).replace(/\*+/g, "*");
+  const ci = Boolean(flags && String(flags).includes("i"));
+  const norm = (s) => (ci ? String(s).toLowerCase() : String(s));
+  const parts = safe.split("*").map(norm);
+  return {
+    test(value) {
+      const t = norm(value);
+      if (parts.length === 1) return t === parts[0];
+      let pos = 0;
+      const first = parts[0];
+      if (first) {
+        if (!t.startsWith(first)) return false;
+        pos = first.length;
+      }
+      for (let i = 1; i < parts.length - 1; i++) {
+        const part = parts[i];
+        if (!part) continue;
+        const idx = t.indexOf(part, pos);
+        if (idx < 0) return false;
+        pos = idx + part.length;
+      }
+      const last = parts[parts.length - 1];
+      if (!last) return t.length >= pos;
+      if (t.length - pos < last.length) return false;
+      return t.endsWith(last);
+    },
+  };
+}
+
 function typePatterns(list) {
   return list
     .split(/\s+/)
     .filter(Boolean)
-    .map((t) => new RegExp("^" + t.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$", "i"));
+    .map((t) => globMatcher(t, "i"));
 }
 
 // A .torrent, as the app tells one (mdm_ipc::capture::is_torrent): its name or an address's
@@ -316,8 +347,7 @@ function extensionOf(name) {
 
 // As the app matches them (mdm_ipc::capture): a pattern's `*` is any run of characters.
 function wildcard(pattern, text) {
-  const re = new RegExp("^" + pattern.toLowerCase().split("*").map((s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*") + "$");
-  return re.test(text.toLowerCase());
+  return globMatcher(pattern.toLowerCase(), "").test(text.toLowerCase());
 }
 
 // An address pattern with a scheme is the whole address; without one, the rest after it.
@@ -745,10 +775,40 @@ function noteMaybe(d, found, sent) {
 
 // What a text starts as: an HLS playlist ("hls"), a DASH manifest ("dash"), or neither ("").
 function manifestKind(text) {
-  const t = String(text).replace(/^﻿/, "").trimStart();
+  const t = String(text).replace(/^\uFEFF/, "").trimStart();
   if (t.startsWith("#EXTM3U")) return "hls";
   // An XML declaration, comments, then the MPD element (with a namespace prefix or not).
-  if (/^(?:<\?xml[^>]*\?>\s*)?(?:<!--[\s\S]*?-->\s*)*<(?:[\w-]+:)?MPD[\s>/]/.test(t)) return "dash";
+  let i = 0;
+  while (i < t.length) {
+    while (i < t.length && /\s/.test(t[i])) i++;
+    if (t.startsWith("<?xml", i)) {
+      const end = t.indexOf("?>", i + 5);
+      if (end < 0) return "";
+      i = end + 2;
+      continue;
+    }
+    if (t.startsWith("<!--", i)) {
+      const end = t.indexOf("-->", i + 4);
+      if (end < 0) return "";
+      i = end + 3;
+      continue;
+    }
+    break;
+  }
+  if (t[i] !== "<") return "";
+  // Bounded, linear scan: read optional namespace prefix and local tag name only.
+  let j = i + 1;
+  const limit = Math.min(t.length, j + 256);
+  let localStart = j;
+  while (j < limit && /[A-Za-z0-9_-]/.test(t[j])) j++;
+  if (j < limit && t[j] === ":" && j > localStart) {
+    j++;
+    localStart = j;
+    while (j < limit && /[A-Za-z0-9_-]/.test(t[j])) j++;
+  }
+  const local = t.slice(localStart, j);
+  const next = t[j] || "";
+  if (local === "MPD" && (next === "" || /[\s/>]/.test(next))) return "dash";
   return "";
 }
 
@@ -992,20 +1052,113 @@ function parseHls(text, base) {
   return info;
 }
 
-// Seconds of an ISO 8601 duration (PT1H2M3.5S).
+// Seconds of an ISO 8601 duration (PT1H2M3.5S). A linear scan, not a regex: the manifest's
+// duration is remote input and the pattern has optional groups that backtrack.
 function isoSeconds(d) {
-  const m = /P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:([\d.]+)S)?/.exec(d || "") || [];
-  return (+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0);
+  const text = String(d || "");
+  let i = text.indexOf("P");
+  if (i < 0) return 0;
+  i++;
+  let total = 0;
+  let inTime = false;
+  while (i < text.length) {
+    if (text[i] === "T") {
+      inTime = true;
+      i++;
+      continue;
+    }
+    const start = i;
+    while (i < text.length && text[i] >= "0" && text[i] <= "9") i++;
+    if (i === start) break;
+    const whole = Number(text.slice(start, i));
+    let fraction = 0;
+    if (text[i] === ".") {
+      const dot = i++;
+      while (i < text.length && text[i] >= "0" && text[i] <= "9") i++;
+      fraction = Number(`0.${text.slice(dot + 1, i)}`);
+    }
+    const unit = text[i];
+    const value = whole + fraction;
+    if (unit === "D" && !inTime) total += value * 86400;
+    else if (unit === "H" && inTime) total += value * 3600;
+    else if (unit === "M" && inTime) total += value * 60;
+    else if (unit === "S" && inTime) total += value;
+    else break;
+    i++;
+  }
+  return total;
+}
+
+function findTagStart(text, localName, maxScan) {
+  // Linear, bounded scan for a namespaced XML opening tag.
+  const limit = Math.min(text.length, typeof maxScan === "number" ? maxScan : text.length);
+  let i = 0;
+  while (i < limit) {
+    const lt = text.indexOf("<", i);
+    if (lt < 0 || lt >= limit) return -1;
+    let j = lt + 1;
+    const nameStart = j;
+    while (j < limit && /[A-Za-z0-9_-]/.test(text[j])) j++;
+    let localStart = nameStart;
+    let localEnd = j;
+    if (j < limit && text[j] === ":" && j > nameStart) {
+      j++;
+      localStart = j;
+      while (j < limit && /[A-Za-z0-9_-]/.test(text[j])) j++;
+      localEnd = j;
+    }
+    if (localEnd > localStart && text.slice(localStart, localEnd) === localName) {
+      const next = text[j] || "";
+      if (next === "" || /[\s/>]/.test(next)) return lt;
+    }
+    i = lt + 1;
+  }
+  return -1;
 }
 
 // A DASH manifest, read as text (a service worker has no XML parser). Any ContentProtection is
 // encryption: Widevine, PlayReady, or CENC with a key the site gives its own player only.
 function parseDash(text) {
-  if (!/<(?:\w+:)?MPD[\s>]/.test(text)) return null;
-  const attr = (tag, name) => (new RegExp(`\\s${name}\\s*=\\s*["']([^"']*)["']`).exec(tag) || [])[1];
-  const mpd = (/<(?:\w+:)?MPD\b[^>]*>/.exec(text) || [""])[0];
+  const mpdStart = findTagStart(text, "MPD", 65536);
+  if (mpdStart < 0) return null;
+  const attr = (tag, name) => {
+    // `name` is a fixed attribute name from this function (never remote input).
+    const needle = String(name).toLowerCase();
+    let i = 0;
+    while (i < tag.length) {
+      const eq = tag.indexOf("=", i);
+      if (eq < 0) break;
+      let k = eq - 1;
+      while (k >= 0 && /\s/.test(tag[k])) k--;
+      let ks = k;
+      while (ks >= 0 && /[A-Za-z0-9_:-]/.test(tag[ks])) ks--;
+      const key = tag.slice(ks + 1, k + 1).toLowerCase();
+      let v = eq + 1;
+      while (v < tag.length && /\s/.test(tag[v])) v++;
+      const q = tag[v];
+      if (q === '"' || q === "'") {
+        const end = tag.indexOf(q, v + 1);
+        if (end < 0) break;
+        if (key === needle) return tag.slice(v + 1, end);
+        i = end + 1;
+      } else {
+        let end = v;
+        while (end < tag.length && !/\s|>/.test(tag[end])) end++;
+        if (key === needle) return tag.slice(v, end);
+        i = end;
+      }
+    }
+    return undefined;
+  };
+  const mpdEnd = text.indexOf(">", mpdStart);
+  const mpd = mpdEnd >= 0 ? text.slice(mpdStart, Math.min(mpdEnd + 1, mpdStart + 8192)) : text.slice(mpdStart, mpdStart + 2048);
   const heights = [];
-  for (const [tag] of text.matchAll(/<(?:\w+:)?(?:Representation|AdaptationSet)\b[^>]*>/g)) {
+  const tagRe = /<(?:\w+:)?(?:Representation|AdaptationSet)\b/g;
+  let tm;
+  while ((tm = tagRe.exec(text)) !== null) {
+    const end = text.indexOf(">", tm.index);
+    if (end < 0) break;
+    const tag = text.slice(tm.index, end + 1);
     const h = Number(attr(tag, "height"));
     if (h) heights.push(h);
   }
@@ -1828,7 +1981,7 @@ function chromiumBypassed(list, u) {
   const host = u.hostname.toLowerCase().replace(/^\[|\]$/g, "");
   const scheme = u.protocol.replace(/:$/, "");
   const port = u.port || (scheme === "https" ? "443" : "80");
-  const v4 = /^\d{1,3}(\.\d{1,3}){3}$/.test(host) ? host.split(".").reduce((n, b) => n * 256 + Number(b), 0) : null;
+  const v4 = isIpv4(host) ? host.split(".").reduce((n, b) => n * 256 + Number(b), 0) : null;
   const ip = v4 !== null || host.includes(":");
   const rules = (list || []).map((r) => String(r).trim().toLowerCase()).filter(Boolean);
   if (!rules.includes("<-loopback>")) {
@@ -1838,19 +1991,43 @@ function chromiumBypassed(list, u) {
   return rules.some((r) => {
     if (r === "<-loopback>") return false;
     if (r === "<local>") return !ip && !host.includes(".");
-    const range = /^(\d{1,3}(?:\.\d{1,3}){3})\/(\d{1,2})$/.exec(r);
-    if (range) {
+    const slash = r.lastIndexOf("/");
+    if (slash > 0 && /^\d{1,2}$/.test(r.slice(slash + 1)) && isIpv4(r.slice(0, slash))) {
       if (v4 === null) return false;
-      const base = range[1].split(".").reduce((n, b) => n * 256 + Number(b), 0);
-      const bits = Number(range[2]);
+      const base = r
+        .slice(0, slash)
+        .split(".")
+        .reduce((n, b) => n * 256 + Number(b), 0);
+      const bits = Number(r.slice(slash + 1));
       const size = 2 ** (32 - Math.min(bits, 32));
       return Math.floor(v4 / size) === Math.floor(base / size);
     }
-    const m = /^(?:([a-z][a-z0-9+.-]*):\/\/)?(\[[^\]]+\]|[^:/]+)(?::(\d+))?\/?$/.exec(r);
-    if (!m || (m[1] && m[1] !== scheme) || (m[3] && m[3] !== port)) return false;
-    const pattern = m[2].replace(/^\[|\]$/g, "").replace(/^\./, "*.");
-    const glob = pattern.replace(/[.+?^$|\\()[\]{}]/g, "\\$&").replace(/\*/g, ".*");
-    return new RegExp("^" + glob + "$").test(host);
+    // Parse "[scheme://]host[:port]".
+    let rest = r;
+    let ruleScheme = "";
+    const schemeSep = rest.indexOf("://");
+    if (schemeSep > 0) {
+      ruleScheme = rest.slice(0, schemeSep);
+      rest = rest.slice(schemeSep + 3);
+    }
+    if (rest.endsWith("/")) rest = rest.slice(0, -1);
+    let ruleHost = rest;
+    let rulePort = "";
+    if (rest.startsWith("[")) {
+      const end = rest.indexOf("]");
+      if (end < 0) return false;
+      ruleHost = rest.slice(1, end);
+      if (rest[end + 1] === ":") rulePort = rest.slice(end + 2);
+    } else {
+      const colon = rest.lastIndexOf(":");
+      if (colon > -1 && /^\d+$/.test(rest.slice(colon + 1))) {
+        ruleHost = rest.slice(0, colon);
+        rulePort = rest.slice(colon + 1);
+      }
+    }
+    if ((ruleScheme && ruleScheme !== scheme) || (rulePort && rulePort !== port)) return false;
+    const pattern = ruleHost.replace(/^\./, "*.");
+    return globMatcher(pattern, "").test(host);
   });
 }
 
@@ -1870,9 +2047,15 @@ async function pacText(url) {
 
 // Firefox never sends loopback addresses through its proxy settings' proxy
 // (network.proxy.allow_hijacking_localhost, off by default): localhost and its names, 127.0.0.0/8, ::1.
+function isIpv4(host) {
+  const parts = String(host).split(".");
+  if (parts.length !== 4) return false;
+  return parts.every((p) => /^\d{1,3}$/.test(p) && Number(p) <= 255);
+}
+
 function firefoxLoopback(u) {
   const host = u.hostname.toLowerCase().replace(/^\[|\]$/g, "");
-  return host === "localhost" || host.endsWith(".localhost") || host === "::1" || /^127(\.\d{1,3}){3}$/.test(host);
+  return host === "localhost" || host.endsWith(".localhost") || host === "::1" || (isIpv4(host) && host.startsWith("127."));
 }
 
 // What the app needs to download `url` through the browser's proxy: {} when it uses none (or
@@ -2575,7 +2758,17 @@ function linkParts(base, links, limit = MESSAGE_MAX) {
 async function sendLinks(message) {
   const sent = await stamped(message);
   if (wireSize(sent) <= MESSAGE_MAX) return native(message);
-  const batch = globalThis.crypto && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const batch =
+    globalThis.crypto && crypto.randomUUID
+      ? crypto.randomUUID()
+      : `${Date.now()}-${(() => {
+          if (globalThis.crypto && crypto.getRandomValues) {
+            const b = new Uint32Array(2);
+            crypto.getRandomValues(b);
+            return Array.from(b, (n) => n.toString(16)).join("");
+          }
+          return "0";
+        })()}`;
   // Measured with the widest place a part can have.
   const { parts, left } = linkParts({ ...sent, linksPart: { batch, index: PARTS_MAX, count: PARTS_MAX } }, message.links);
   if (!parts.length || parts.length > PARTS_MAX) {
@@ -2686,10 +2879,14 @@ ext.runtime.onStartup.addListener(() => {
 // A match pattern's host and path as a test (`*://*.youtube.com/*`).
 function matcher(pattern) {
   const [, host = "", path = "/*"] = /^[^:]+:\/\/([^/]*)(\/.*)?$/.exec(pattern) || [];
-  const glob = (s) => s.split("*").map((x) => x.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*");
-  const h = host.startsWith("*.") ? new RegExp(`^(.*\\.)?${glob(host.slice(2))}$`, "i") : new RegExp(`^${glob(host)}$`, "i");
-  const pth = new RegExp(`^${glob(path)}$`);
-  return (u) => h.test(u.hostname) && pth.test(u.pathname + u.search);
+  const hostPattern = host.startsWith("*.") ? `*.${host.slice(2)}` : host;
+  const hostRe = globMatcher(hostPattern.toLowerCase(), "i");
+  const pathRe = globMatcher(path, "");
+  return (u) => {
+    const hn = u.hostname.toLowerCase();
+    const hostOk = host.startsWith("*.") ? (hn === host.slice(2).toLowerCase() || hostRe.test(hn)) : hostRe.test(hn);
+    return hostOk && pathRe.test(u.pathname + u.search);
+  };
 }
 
 // Whether this copy of the extension leaves the video button off `url` (the Chrome Web Store's

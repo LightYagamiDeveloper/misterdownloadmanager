@@ -2,8 +2,8 @@
 //! modes, as IDM's. Queues on the left; on the right the selected queue's Schedule and Files in
 //! the queue, or the Download limits page. Edits stay in a draft until Apply, Start now or Close.
 
-use mdm_datetime::{Datelike, Duration as Days, NaiveDate};
 use egui::{Color32, Pos2, Rect, Sense, Ui, pos2, vec2};
+use mdm_datetime::{Datelike, Duration as Days, NaiveDate};
 
 use crate::chrome::{IconKey, ShellIcons};
 use crate::dialogs::{Outcome, question, window};
