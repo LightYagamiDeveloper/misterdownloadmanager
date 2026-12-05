@@ -2312,7 +2312,7 @@ button:focus-visible { outline: none; }
     cancelAnimationFrame(scan);
     removeEventListener("pointermove", onMove, true);
     removeEventListener("keydown", onTab, true);
-    removeEventListener("loadstart", onLoadStart, true);
+    removeEventListener("loadstart", noteMediaLoadStart, true);
     root.remove();
     never = true;
     allowed = false;

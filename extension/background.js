@@ -287,28 +287,42 @@ async function currentRules() {
   return r;
 }
 
-function globToRegex(pattern, flags) {
-  // Build a regex from a simple glob (* only). Segments are escaped; only '*' is a wildcard.
-  // Patterns come from extension/user config, not remote content.
+function globMatcher(pattern, flags) {
+  // Linear-time glob matcher (* only). Avoids backtracking regex on config-derived patterns.
   const safe = String(pattern).slice(0, 512).replace(/\*+/g, "*");
-  let out = "^";
-  for (let i = 0; i < safe.length; i++) {
-    const ch = safe[i];
-    if (ch === "*") {
-      out += "[^\\s]*";
-    } else {
-      out += ch.replace(/[.+?^${}()|[\]\\]/g, "\\$&");
-    }
-  }
-  out += "$";
-  return new RegExp(out, flags);
+  const ci = Boolean(flags && String(flags).includes("i"));
+  const norm = (s) => (ci ? String(s).toLowerCase() : String(s));
+  const parts = safe.split("*").map(norm);
+  return {
+    test(value) {
+      const t = norm(value);
+      if (parts.length === 1) return t === parts[0];
+      let pos = 0;
+      const first = parts[0];
+      if (first) {
+        if (!t.startsWith(first)) return false;
+        pos = first.length;
+      }
+      for (let i = 1; i < parts.length - 1; i++) {
+        const part = parts[i];
+        if (!part) continue;
+        const idx = t.indexOf(part, pos);
+        if (idx < 0) return false;
+        pos = idx + part.length;
+      }
+      const last = parts[parts.length - 1];
+      if (!last) return t.length >= pos;
+      if (t.length - pos < last.length) return false;
+      return t.endsWith(last);
+    },
+  };
 }
 
 function typePatterns(list) {
   return list
     .split(/\s+/)
     .filter(Boolean)
-    .map((t) => globToRegex(t, "i"));
+    .map((t) => globMatcher(t, "i"));
 }
 
 // A .torrent, as the app tells one (mdm_ipc::capture::is_torrent): its name or an address's
@@ -333,7 +347,7 @@ function extensionOf(name) {
 
 // As the app matches them (mdm_ipc::capture): a pattern's `*` is any run of characters.
 function wildcard(pattern, text) {
-  return globToRegex(pattern.toLowerCase(), "").test(text.toLowerCase());
+  return globMatcher(pattern.toLowerCase(), "").test(text.toLowerCase());
 }
 
 // An address pattern with a scheme is the whole address; without one, the rest after it.
@@ -782,9 +796,19 @@ function manifestKind(text) {
     break;
   }
   if (t[i] !== "<") return "";
-  const tag = t.slice(i + 1, i + 80);
-  const name = tag.match(/^([\w-]+:)?([A-Za-z0-9_-]+)/);
-  if (name && name[2] === "MPD") return "dash";
+  // Bounded, linear scan: read optional namespace prefix and local tag name only.
+  let j = i + 1;
+  const limit = Math.min(t.length, j + 256);
+  let localStart = j;
+  while (j < limit && /[A-Za-z0-9_-]/.test(t[j])) j++;
+  if (j < limit && t[j] === ":" && j > localStart) {
+    j++;
+    localStart = j;
+    while (j < limit && /[A-Za-z0-9_-]/.test(t[j])) j++;
+  }
+  const local = t.slice(localStart, j);
+  const next = t[j] || "";
+  if (local === "MPD" && (next === "" || /[\s/>]/.test(next))) return "dash";
   return "";
 }
 
@@ -1035,10 +1059,38 @@ function isoSeconds(d) {
   return (+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0);
 }
 
+function findTagStart(text, localName, maxScan) {
+  // Linear, bounded scan for a namespaced XML opening tag.
+  const limit = Math.min(text.length, typeof maxScan === "number" ? maxScan : text.length);
+  let i = 0;
+  while (i < limit) {
+    const lt = text.indexOf("<", i);
+    if (lt < 0 || lt >= limit) return -1;
+    let j = lt + 1;
+    const nameStart = j;
+    while (j < limit && /[A-Za-z0-9_-]/.test(text[j])) j++;
+    let localStart = nameStart;
+    let localEnd = j;
+    if (j < limit && text[j] === ":" && j > nameStart) {
+      j++;
+      localStart = j;
+      while (j < limit && /[A-Za-z0-9_-]/.test(text[j])) j++;
+      localEnd = j;
+    }
+    if (localEnd > localStart && text.slice(localStart, localEnd) === localName) {
+      const next = text[j] || "";
+      if (next === "" || /[\s/>]/.test(next)) return lt;
+    }
+    i = lt + 1;
+  }
+  return -1;
+}
+
 // A DASH manifest, read as text (a service worker has no XML parser). Any ContentProtection is
 // encryption: Widevine, PlayReady, or CENC with a key the site gives its own player only.
 function parseDash(text) {
-  if (!/<(?:\w+:)?MPD[\s>]/.test(text)) return null;
+  const mpdStart = findTagStart(text, "MPD", 65536);
+  if (mpdStart < 0) return null;
   const attr = (tag, name) => {
     // `name` is a fixed attribute name from this function (never remote input).
     const needle = String(name).toLowerCase();
@@ -1068,12 +1120,8 @@ function parseDash(text) {
     }
     return undefined;
   };
-  const mpdStart = text.search(/<(?:\w+:)?MPD\b/);
-  let mpd = "";
-  if (mpdStart >= 0) {
-    const mpdEnd = text.indexOf(">", mpdStart);
-    mpd = mpdEnd >= 0 ? text.slice(mpdStart, mpdEnd + 1) : text.slice(mpdStart, mpdStart + 2048);
-  }
+  const mpdEnd = text.indexOf(">", mpdStart);
+  const mpd = mpdEnd >= 0 ? text.slice(mpdStart, Math.min(mpdEnd + 1, mpdStart + 8192)) : text.slice(mpdStart, mpdStart + 2048);
   const heights = [];
   const tagRe = /<(?:\w+:)?(?:Representation|AdaptationSet)\b/g;
   let tm;
@@ -1949,7 +1997,7 @@ function chromiumBypassed(list, u) {
     }
     if ((ruleScheme && ruleScheme !== scheme) || (rulePort && rulePort !== port)) return false;
     const pattern = ruleHost.replace(/^\./, "*.");
-    return globToRegex(pattern, "").test(host);
+    return globMatcher(pattern, "").test(host);
   });
 }
 
@@ -2802,8 +2850,8 @@ ext.runtime.onStartup.addListener(() => {
 function matcher(pattern) {
   const [, host = "", path = "/*"] = /^[^:]+:\/\/([^/]*)(\/.*)?$/.exec(pattern) || [];
   const hostPattern = host.startsWith("*.") ? `*.${host.slice(2)}` : host;
-  const hostRe = globToRegex(hostPattern.toLowerCase(), "i");
-  const pathRe = globToRegex(path, "");
+  const hostRe = globMatcher(hostPattern.toLowerCase(), "i");
+  const pathRe = globMatcher(path, "");
   return (u) => {
     const hn = u.hostname.toLowerCase();
     const hostOk = host.startsWith("*.") ? (hn === host.slice(2).toLowerCase() || hostRe.test(hn)) : hostRe.test(hn);
