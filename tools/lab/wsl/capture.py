@@ -24,7 +24,6 @@ from PIL import Image
 
 
 def run(*args):
-    # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit, python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
     return subprocess.run(args, capture_output=True, check=False).stdout
 
 
@@ -72,7 +71,6 @@ def main(win, out, grow=0, wait=2.0):
         run("xdotool", "mousemove", str(sw - 2), str(sh // 2))
         pixels = client(win)
         if pixels is not None:
-            # nosemgrep: python.crypto.rule-hash-md5, python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1
             digest = hashlib.md5(pixels, usedforsecurity=False).digest()
             # One colour (each 4-byte pixel the same as the first): not drawn yet.
             drawn = pixels[:4] * (len(pixels) // 4) != pixels[: len(pixels) // 4 * 4]

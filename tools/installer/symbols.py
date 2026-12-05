@@ -59,7 +59,6 @@ def fetch_dump_syms(work):
             out = os.path.join(work, exe)
             with open(out, "wb") as f:
                 f.write(t.extractfile(member).read())
-        # nosemgrep: python.lang.security.audit.insecure-file-permissions.insecure-file-permissions
         os.chmod(out, 0o700)
     return out
 
@@ -79,7 +78,6 @@ def main():
             if item.endswith(":" + a):
                 path, arch = item[: -len(a) - 1], a
         cmd = [dump_syms, path] + (["-a", arch] if arch else [])
-        # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit, python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
         sym = subprocess.run(cmd, check=True, capture_output=True).stdout
         first = sym.split(b"\n", 1)[0].decode().split()
         # MODULE <os> <arch> <id> <debug file>

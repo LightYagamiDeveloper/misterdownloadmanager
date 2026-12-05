@@ -106,7 +106,6 @@ mod imp {
         // SAFETY: `wide` is a NUL-terminated UTF-16 path that outlives the call; `free` is a
         // valid u64 (the space this user may use, quotas included); the two other outputs are
         // optional and left null.
-        // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage -- audited unsafe; SAFETY comment on block
         let ok = unsafe {
             GetDiskFreeSpaceExW(
                 wide.as_ptr(),
@@ -229,7 +228,6 @@ mod imp {
             }
             // SAFETY: a non-null `value` from a Copy function is ours to release: the CFType
             // takes that reference and releases it when dropped.
-            // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage -- audited unsafe; SAFETY comment on block
             let value = unsafe { CFType::wrap_under_create_rule(value) };
             // A CFNumber (a 64-bit integer); anything else, or a negative count, is no answer.
             let bytes = value.downcast::<CFNumber>()?.to_i64()?;

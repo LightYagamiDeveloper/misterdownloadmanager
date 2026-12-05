@@ -54,7 +54,6 @@ async fn download(d: &Debrid, link: &str) -> Result<std::path::PathBuf, Error> {
 }
 
 fn tempfile_dir() -> std::path::PathBuf {
-    // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
     let d = std::env::temp_dir().join(format!(
         "mdm-debrid-test-{}-{}",
         std::process::id(),

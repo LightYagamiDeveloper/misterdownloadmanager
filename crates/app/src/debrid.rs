@@ -219,7 +219,6 @@ impl SignIn {
                 Ok((
                     http()?,
                     Credential::Token {
-                        // nosemgrep: codacy.yaml.security.hard-coded-tokens -- not a real secret; test/field value flagged by name heuristic
                         token: token.trim().to_owned(),
                     },
                 ))

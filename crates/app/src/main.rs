@@ -340,7 +340,6 @@ fn main() -> std::process::ExitCode {
     mdm_engine::naming::set_long_paths(win32::long_paths_enabled());
     // misterdownloadmanager-cli's commands (crates/cli): its launcher starts this program for
     // them. Nothing of the app's runs: no window, instance, crash monitor or crash log.
-    // nosemgrep: rust.lang.security.args-os.args-os -- CLI args parsed for normal operation, not used as security trust boundary
     if let Some(cli) = mdm_cli::launched(std::env::args_os().collect()) {
         // The default browser's User-Agent (#668): a command's download starts at once, so it
         // waits for it a moment (Windows reads it from the registry; Linux and macOS may ask the
@@ -358,14 +357,12 @@ fn main() -> std::process::ExitCode {
     }
     // The Windows uninstaller, when the user chose to remove the data too: MDM's sign-ins leave
     // the system's keychain with it (#44).
-    // nosemgrep: rust.lang.security.args.args -- CLI args parsed for normal operation, not used as security trust boundary
     if std::env::args().nth(1).as_deref() == Some("--forget-sign-ins") {
         return secrets::forget_all();
     }
     // The local time's offset, asked on a thread of its own from now on (#536).
     clock::start();
     // A server (#157): the app without a window.
-    // nosemgrep: rust.lang.security.args.args -- CLI args parsed for normal operation, not used as security trust boundary
     let all: Vec<String> = std::env::args().skip(1).collect();
     let code = if headless::asked(&all) {
         headless::main(all)
@@ -390,7 +387,6 @@ const LOG_AT_THE_END: std::time::Duration = std::time::Duration::from_secs(2);
 fn app() -> eframe::Result {
     // MDM's crash monitor (crash.rs started it): the report window when the app crashes or
     // freezes; it never becomes MDM's instance.
-    // nosemgrep: rust.lang.security.args.args -- CLI args parsed for normal operation, not used as security trust boundary
     let all: Vec<String> = std::env::args().collect();
     if let Some(m) = mdm_crash::MonitorArgs::parse(&all) {
         return crashui::monitor_main(m);
@@ -408,7 +404,6 @@ fn app() -> eframe::Result {
     }));
 
     // IDM-style command line; hand it to a running instance if there is one.
-    // nosemgrep: rust.lang.security.args.args -- CLI args parsed for normal operation, not used as security trust boundary
     let args: Vec<String> = std::env::args().skip(1).collect();
     let cmd = mdm_ipc::parse_args(&args);
     // Started by an update (update.rs): the old copy may still be closing; this one waits for

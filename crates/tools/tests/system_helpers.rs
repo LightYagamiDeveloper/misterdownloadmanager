@@ -21,7 +21,6 @@ fn main() {
         std::fs::write(root.join("bin").join(name), b"fake executable").unwrap();
     }
     let path = std::env::join_paths(["empty", "bin"].map(|n| root.join(n))).unwrap();
-    // nosemgrep: rust.lang.security.current-exe.current-exe -- executable path used for product discovery/update flow, not auth/security decision
     let status = Command::new(std::env::current_exe().unwrap())
         .env(ROOT, root)
         .env("PATH", path)

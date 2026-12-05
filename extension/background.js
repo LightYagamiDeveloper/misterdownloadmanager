@@ -491,7 +491,7 @@ const PAGE_LOADS = ["main_frame", "sub_frame", "object"];
 const startedFrom = new Map();
 
 if (ext.webRequest) {
-  const navigations = { urls: ["<all_urls>"] /* eslint-disable-line xss/no-mixed-html -- webRequest filter object, not HTML */, types: PAGE_LOADS };
+  const navigations = { urls: ["<all_urls>"], types: PAGE_LOADS };
   ext.webRequest.onBeforeRequest.addListener(
     (d) => {
       forget(startedFrom, 120000);
@@ -547,7 +547,7 @@ if (ext.webRequest && ext.webRequest.onBeforeRedirect) {
       const first = (redirected.get(d.url) || {}).from || d.url;
       redirected.set(d.redirectUrl, { from: first, at: Date.now() });
     },
-    { urls: ["<all_urls>"] /* eslint-disable-line xss/no-mixed-html -- webRequest filter object, not HTML */, types: PAGE_LOADS },
+    { urls: ["<all_urls>"], types: PAGE_LOADS },
   );
 }
 
@@ -872,7 +872,7 @@ function sniffTab(tabId, frames) {
 const SENT_HEADERS = ["referer", "origin", "cookie"];
 const sentWith = new Map();
 const SENT_MAX = 512;
-const SENT_TYPES = { urls: ["<all_urls>"] /* eslint-disable-line xss/no-mixed-html -- webRequest filter object, not HTML */, types: ["xmlhttprequest", "media", "other"] };
+const SENT_TYPES = { urls: ["<all_urls>"], types: ["xmlhttprequest", "media", "other"] };
 if (ext.webRequest && ext.webRequest.onSendHeaders) {
   try {
     ext.webRequest.onSendHeaders.addListener(
@@ -922,7 +922,7 @@ if (ext.webRequest && ext.webRequest.onResponseStarted) {
       const found = mediaKind(d);
       if (found) mediaBack.then(() => (found.kind === "maybe" ? noteMaybe(d, found, sent) : noteMedia(d, found, sent)));
     },
-    { urls: ["<all_urls>"] /* eslint-disable-line xss/no-mixed-html -- webRequest filter object, not HTML */, types: ["main_frame", "sub_frame", "xmlhttprequest", "media", "other"] },
+    { urls: ["<all_urls>"], types: ["main_frame", "sub_frame", "xmlhttprequest", "media", "other"] },
     ["responseHeaders"],
   );
 }
@@ -1052,11 +1052,41 @@ function parseHls(text, base) {
   return info;
 }
 
-// Seconds of an ISO 8601 duration (PT1H2M3.5S).
+// Seconds of an ISO 8601 duration (PT1H2M3.5S). A linear scan, not a regex: the manifest's
+// duration is remote input and the pattern has optional groups that backtrack.
 function isoSeconds(d) {
-  // eslint-disable-next-line security/detect-unsafe-regex -- fixed ISO-8601 duration shape, no nested ambiguous quantifiers
-  const m = /P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?/.exec(d || "") || [];
-  return (+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0);
+  const text = String(d || "");
+  let i = text.indexOf("P");
+  if (i < 0) return 0;
+  i++;
+  let total = 0;
+  let inTime = false;
+  while (i < text.length) {
+    if (text[i] === "T") {
+      inTime = true;
+      i++;
+      continue;
+    }
+    const start = i;
+    while (i < text.length && text[i] >= "0" && text[i] <= "9") i++;
+    if (i === start) break;
+    const whole = Number(text.slice(start, i));
+    let fraction = 0;
+    if (text[i] === ".") {
+      const dot = i++;
+      while (i < text.length && text[i] >= "0" && text[i] <= "9") i++;
+      fraction = Number(`0.${text.slice(dot + 1, i)}`);
+    }
+    const unit = text[i];
+    const value = whole + fraction;
+    if (unit === "D" && !inTime) total += value * 86400;
+    else if (unit === "H" && inTime) total += value * 3600;
+    else if (unit === "M" && inTime) total += value * 60;
+    else if (unit === "S" && inTime) total += value;
+    else break;
+    i++;
+  }
+  return total;
 }
 
 function findTagStart(text, localName, maxScan) {
@@ -1900,7 +1930,7 @@ if (PROXY_DECLARED && ext.webRequest && ext.webRequest.onAuthRequired) {
       (d) => {
         if (proxyAllowed && d.isProxy && d.challenger) proxyLogins.add(`${d.challenger.host}:${d.challenger.port}`.toLowerCase());
       },
-      { urls: ["<all_urls>"] /* eslint-disable-line xss/no-mixed-html -- webRequest filter object, not HTML */ },
+      { urls: ["<all_urls>"] },
     );
   } catch {
     // Not offered here: no login is noticed.
@@ -1915,7 +1945,7 @@ function noteProxy(d) {
   proxyUsed.set(d.url, { info: d.proxyInfo, at: Date.now() });
 }
 if (PROXY_DECLARED && FIREFOX && ext.webRequest && ext.webRequest.onResponseStarted) {
-  ext.webRequest.onResponseStarted.addListener(noteProxy, { urls: ["<all_urls>"] /* eslint-disable-line xss/no-mixed-html -- webRequest filter object, not HTML */ });
+  ext.webRequest.onResponseStarted.addListener(noteProxy, { urls: ["<all_urls>"] });
 }
 
 const hostPort = (host, port) => `${String(host).includes(":") ? `[${host}]` : host}:${port}`;
@@ -2619,7 +2649,7 @@ async function headersReceived(d) {
 if (FIREFOX && ext.webRequest && ext.webRequest.onHeadersReceived) {
   ext.webRequest.onHeadersReceived.addListener(
     (d) => headersReceived(d).catch(() => ({})),
-    { urls: ["<all_urls>"] /* eslint-disable-line xss/no-mixed-html -- webRequest filter object, not HTML */, types: PAGE_LOADS },
+    { urls: ["<all_urls>"], types: PAGE_LOADS },
     ["blocking", "responseHeaders"],
   );
 }

@@ -9,7 +9,6 @@
 pub fn allow_foreground(pid: u32) {
     use windows_sys::Win32::UI::WindowsAndMessaging::AllowSetForegroundWindow;
     // SAFETY: a plain call with a process id; it fails harmlessly for a wrong or ended one.
-    // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage -- audited unsafe; SAFETY comment on block
     unsafe {
         AllowSetForegroundWindow(pid);
     }
@@ -31,7 +30,6 @@ pub fn reg_string(machine: bool, key: &str) -> Option<String> {
     let mut size = (buf.len() * 2) as u32;
     // SAFETY: a registry read into `buf`, whose size in bytes is passed in `size`; a null value
     // name reads the key's default value.
-    // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage -- audited unsafe; SAFETY comment on block
     let rc = unsafe {
         RegGetValueW(
             root,

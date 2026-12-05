@@ -267,7 +267,6 @@ impl VideoLookupAnswer {
     /// Still looking up `token`.
     pub fn pending(token: &str) -> VideoLookupAnswer {
         VideoLookupAnswer {
-            // nosemgrep: codacy.yaml.security.hard-coded-tokens -- not a real secret; test/field value flagged by name heuristic
             token: Some(token.into()),
             ..VideoLookupAnswer::of(lookup::PENDING)
         }
@@ -379,7 +378,6 @@ mod tests {
             r#"{"state":"failed","reason":"no-ytdlp"}"#
         );
         let ready = VideoLookupAnswer {
-            // nosemgrep: codacy.yaml.security.hard-coded-tokens -- not a real secret; test/field value flagged by name heuristic
             token: Some("abc".into()),
             title: Some("A talk".into()),
             choices: vec![

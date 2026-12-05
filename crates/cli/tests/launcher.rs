@@ -9,7 +9,6 @@ use std::process::{Command, Stdio};
 const LAUNCHER: &str = env!("CARGO_BIN_EXE_misterdownloadmanager-cli");
 
 fn main() {
-    // nosemgrep: rust.lang.security.args-os.args-os -- CLI args parsed for normal operation, not used as security trust boundary
     if let Some(launch) = mdm_cli::launched(std::env::args_os().collect()) {
         let mut input = String::new();
         std::io::stdin().read_to_string(&mut input).unwrap();
@@ -25,7 +24,6 @@ fn main() {
     let launcher = dir.path().join(format!("misterdownloadmanager-cli{exe}"));
     let program = dir.path().join(format!("misterdownloadmanager{exe}"));
     std::fs::copy(LAUNCHER, &launcher).unwrap();
-    // nosemgrep: rust.lang.security.current-exe.current-exe -- executable path used for product discovery/update flow, not auth/security decision
     std::fs::copy(std::env::current_exe().unwrap(), &program).unwrap();
 
     let mut child = Command::new(&launcher)

@@ -774,7 +774,6 @@ mod tests {
 
     #[test]
     fn files_in_the_folder_inherit_one_another() {
-        // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
         let dir = std::env::temp_dir().join(format!("mdm-themes-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("base.toml"), "[colors]\naccent = \"#112233\"\n").unwrap();
@@ -796,7 +795,6 @@ mod tests {
     }
 
     fn temp_dir(name: &str) -> PathBuf {
-        // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
         let dir = std::env::temp_dir().join(format!("mdm-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();

@@ -142,7 +142,6 @@ class Segment:
 
 def seg_key(kind: str, text: str) -> str:
     """The catalog's key for a source text (the same text anywhere is translated once)."""
-    # nosemgrep: python.crypto.rule-hash-md5, python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1
     return hashlib.sha1(f"{kind}\0{text}".encode("utf-8"), usedforsecurity=False).hexdigest()[:16]
 
 

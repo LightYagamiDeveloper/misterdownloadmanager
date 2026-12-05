@@ -294,7 +294,6 @@ mod tests {
     }
 
     fn temp(name: &str) -> PathBuf {
-        // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
         let d = std::env::temp_dir().join(format!("mdm-launch-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         d

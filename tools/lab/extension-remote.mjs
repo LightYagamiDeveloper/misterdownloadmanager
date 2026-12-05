@@ -26,12 +26,8 @@ const themes = opt("themes", "light").split(",");
 const extDir = path.resolve(opt("extension", "target/extension/chromium"));
 const browser = [opt("browser"), "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "/usr/bin/google-chrome"]
   .filter(Boolean)
-  // eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
-  // nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
   .find((p) => fs.existsSync(p));
 if (!base || !code || !browser) throw new Error("--url, --code and a Chromium are needed");
-// eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
-// nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
 fs.mkdirSync(out, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failed = 0;
@@ -44,11 +40,7 @@ const check = (ok, what) => {
 async function open(lang) {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "mdm-ext-remote-"));
   // Downloads allowed (headless Chromium refuses them by default), into the profile.
-  // eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
-  // nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
   fs.mkdirSync(path.join(profile, "Default"), { recursive: true });
-  // eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
-  // nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
   fs.writeFileSync(
     path.join(profile, "Default", "Preferences"),
     JSON.stringify({ download: { default_directory: path.join(profile, "dl"), prompt_for_download: false, directory_upgrade: true } }),
@@ -148,8 +140,6 @@ try {
       await until(t.js, "document.readyState === 'complete' && !!document.getElementById('link')", "the lab's page");
       await t.page("Runtime.evaluate", { expression: "document.getElementById('link').click()", userGesture: true });
       await sleep(6000);
-      // eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
-      // nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
       const left = fs.existsSync(path.join(b.profile, "dl")) ? fs.readdirSync(path.join(b.profile, "dl")) : [];
       check(!left.some((f) => f.endsWith(path.basename(new URL(download).pathname))), "the browser didn't keep the file: the other MDM took it");
     }
@@ -168,8 +158,6 @@ try {
       await js(`document.getElementById('remote-url').value = ${JSON.stringify(base)}; true`);
       await sleep(300);
       const { data } = await page("Page.captureScreenshot", { format: "png" });
-      // eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
-      // nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
       fs.writeFileSync(path.join(out, `popup-${lang}-${theme}.png`), Buffer.from(data, "base64"));
       await b.close();
     }

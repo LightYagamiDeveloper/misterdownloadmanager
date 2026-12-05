@@ -60,7 +60,6 @@ fn start(
 }
 
 fn client() -> reqwest::Client {
-    // nosemgrep: rust.lang.security.reqwest-accept-invalid.reqwest-accept-invalid -- intentional opt-in behavior; certificate validation controlled explicitly
     reqwest::Client::builder()
         .danger_accept_invalid_certs(true)
         .redirect(reqwest::redirect::Policy::none())

@@ -718,7 +718,6 @@ fn menu_command(
             let p = m.video_pick.as_ref().ok_or(lookup::USE_WINDOW)?;
             mdm_ipc::Command {
                 video_pick: Some(mdm_ipc::VideoPick {
-                    // nosemgrep: codacy.yaml.security.hard-coded-tokens -- not a real secret; test/field value flagged by name heuristic
                     token: token(&p.token).ok_or(lookup::USE_WINDOW)?,
                     choice: p.choice,
                     store_id: store(&p.store_id),
@@ -1124,7 +1123,6 @@ fn start_detached(app: &std::path::Path) -> io::Result<std::process::Child> {
 }
 
 fn exe_dir() -> Result<PathBuf, String> {
-    // nosemgrep: rust.lang.security.current-exe.current-exe -- executable path used for product discovery/update flow, not auth/security decision
     std::env::current_exe()
         .map_err(|e| e.to_string())?
         .parent()
@@ -1166,7 +1164,6 @@ fn serve() -> io::Result<()> {
 
 /// This program, which the manifests name.
 fn this_program() -> Result<PathBuf, String> {
-    // nosemgrep: rust.lang.security.current-exe.current-exe -- executable path used for product discovery/update flow, not auth/security decision
     std::env::current_exe().map_err(|e| e.to_string())
 }
 
@@ -1418,7 +1415,6 @@ fn external_dirs(all_users: bool) -> Vec<(PathBuf, &'static str)> {
 /// app registers a copy outside it instead (unix.rs).
 #[cfg(not(windows))]
 fn mount_refused() -> Result<(), String> {
-    // nosemgrep: rust.lang.security.current-exe.current-exe -- executable path used for product discovery/update flow, not auth/security decision
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     match std::env::var_os("APPDIR").map(PathBuf::from) {
         Some(mount) if !mount.as_os_str().is_empty() && exe.starts_with(&mount) => Err(format!(
@@ -1579,7 +1575,6 @@ fn package_manifests(_: Option<&str>) -> Result<(), String> {
 }
 
 fn main() {
-    // nosemgrep: rust.lang.security.args.args -- CLI args parsed for normal operation, not used as security trust boundary
     let args: Vec<String> = std::env::args().skip(1).collect();
     let all_users = args.iter().any(|a| a == "--all-users");
     let result = match args.first().map(String::as_str).unwrap_or_default() {

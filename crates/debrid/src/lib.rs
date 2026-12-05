@@ -155,7 +155,6 @@ pub enum Credential {
     Oauth {
         client_id: String,
         client_secret: String,
-        // nosemgrep: codacy.yaml.security.hard-coded-tokens -- not a real secret; test/field value flagged by name heuristic
         refresh_token: String,
     },
     /// The user name and password the service signs in with (Mega-Debrid's `connectUser`). The
@@ -1103,7 +1102,6 @@ pub mod signin {
                 Ok(Some(Credential::Oauth {
                     client_id: cr.client_id,
                     client_secret: cr.client_secret,
-                    // nosemgrep: codacy.yaml.security.hard-coded-tokens -- not a real secret; test/field value flagged by name heuristic
                     refresh_token: t.refresh_token,
                 }))
             }

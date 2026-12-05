@@ -102,7 +102,6 @@ def main():
     version = re.search(r'(?m)^version\s*=\s*"([^"]+)"',
                         open(os.path.join(os.path.dirname(__file__), "..", "..", "Cargo.toml"),
                              encoding="utf-8").read()).group(1)
-    # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit, python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
     out = subprocess.run([os.path.join(folder, "misterdownloadmanager-mcp" + exe), "--version"],
                          capture_output=True, text=True, timeout=60)
     if out.returncode or version not in out.stdout:
@@ -117,9 +116,7 @@ def main():
         os.makedirs(data)
         os.makedirs(os.path.dirname(dest))
         env = dict(os.environ, MDM_DATA_DIR=data, MDM_DOWNLOADS=os.path.dirname(dest))
-        # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit, python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
         out = subprocess.run(
-            # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit, python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
             [os.path.join(folder, "misterdownloadmanager" + exe), "--cli", "--json", "get", url,
              "-o", dest, "--checksum", "sha256:" + hashlib.sha256(body).hexdigest()],
             capture_output=True, text=True, timeout=300, env=env)

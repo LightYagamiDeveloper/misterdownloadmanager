@@ -49,12 +49,8 @@ try {
   execFileSync("sleep", ["2"]);
 } catch {}
 fs.rmSync(profile, { recursive: true, force: true });
-// eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
-// nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
 fs.mkdirSync(profile, { recursive: true });
 const pref = (k, v) => `user_pref(${JSON.stringify(k)}, ${JSON.stringify(v)});`;
-// eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
-// nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
 fs.writeFileSync(
   path.join(profile, "user.js"),
   [
@@ -64,8 +60,6 @@ fs.writeFileSync(
     pref("extensions.webextensions.uuids", JSON.stringify({ [ID]: UUID })),
   ].join(NL),
 );
-// eslint-disable-next-line security/detect-insecure-randomness -- non-security use in local tooling
-// nosemgrep: rules.lgpl.javascript.crypto.rule-node-insecure-random-generator
 const port = 9300 + Math.floor(Math.random() * 500);
 // With a window on the lab's desktop: the switch takes a real click (xdotool), which nothing
 // else gives an extension's page (permissions.request wants a user input handler).

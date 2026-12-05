@@ -26,8 +26,6 @@ const themes = opt("themes", "light").split(",");
 const width = Number(opt("width", "390"));
 const height = Number(opt("height", "844"));
 if (!base) throw new Error("--url is required");
-// eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
-// nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
 fs.mkdirSync(out, { recursive: true });
 
 const candidates = [
@@ -41,8 +39,6 @@ const candidates = [
   "/usr/bin/google-chrome",
   "/snap/bin/chromium",
 ].filter(Boolean);
-// eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
-// nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
 const browser = candidates.find((p) => fs.existsSync(p));
 if (!browser) throw new Error("no Chromium found (--browser)");
 const profile = opt("keep-profile") || fs.mkdtempSync(path.join(os.tmpdir(), "mdm-remote-page-"));
@@ -118,8 +114,6 @@ try {
   };
   const shot = async (name) => {
     const { data } = await page("Page.captureScreenshot", { format: "png" });
-    // eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
-    // nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
     fs.writeFileSync(path.join(out, `${name}.png`), Buffer.from(data, "base64"));
   };
   const look = async (lang, theme) => {

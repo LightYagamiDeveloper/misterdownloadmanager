@@ -8,7 +8,6 @@
 use std::path::{Path, PathBuf};
 
 fn main() {
-    // nosemgrep: rust.lang.security.args.args -- CLI args parsed for normal operation, not used as security trust boundary
     let dir = PathBuf::from(std::env::args().nth(1).expect("the 4x3 flags folder"));
     let codes = mdm_geo::countries();
     // FLAGS (lib.rs) says how many cells the app may use.

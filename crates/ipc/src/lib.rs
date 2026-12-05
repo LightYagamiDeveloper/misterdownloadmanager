@@ -393,7 +393,6 @@ pub fn portable_dir() -> Option<PathBuf> {
 }
 
 fn portable_dir_now() -> Option<PathBuf> {
-    // nosemgrep: rust.lang.security.current-exe.current-exe -- executable path used for product discovery/update flow, not auth/security decision
     let dir = std::env::current_exe().ok()?.parent()?.join("data");
     if !dir.is_dir() {
         return None;
@@ -502,7 +501,6 @@ fn exchange(cmd: &Command, wait: Duration) -> Result<String, SendError> {
         .map_err(|e| not_running(e.to_string()))?;
     s.set_read_timeout(Some(wait)).ok();
     let line = serde_json::to_string(&Envelope {
-        // nosemgrep: codacy.yaml.security.hard-coded-tokens -- not a real secret; test/field value flagged by name heuristic
         token: ep.token,
         cmd: cmd.clone(),
     })
@@ -525,7 +523,6 @@ pub fn serve(tx: Sender<Incoming>, wake: impl Fn() + Send + Sync + 'static) -> s
         }
         let json = serde_json::to_vec(&Endpoint {
             port,
-            // nosemgrep: codacy.yaml.security.hard-coded-tokens -- not a real secret; test/field value flagged by name heuristic
             token: token.clone(),
             pid: std::process::id(),
         })

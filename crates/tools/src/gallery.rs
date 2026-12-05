@@ -858,7 +858,6 @@ mod tests {
         });
         // Each path listed once, in the order reported, a file saved as well as there included.
         let shared = Mutex::new(Shared::default());
-        // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
         let saved = std::env::temp_dir().join("mdm-gallery-known-once.jpg");
         let text = format!(
             "# /g/a.jpg

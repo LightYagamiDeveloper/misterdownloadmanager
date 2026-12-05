@@ -63,8 +63,6 @@ const closeVideo = () => run("wmctrl", ["-c", "Download video from a page"]);
 const ytdlpPids = () => run("pgrep", ["-f", "^python3 /usr/local/bin/yt-dlp"]).split(NL).filter(Boolean);
 const argOf = (pid) => {
   try {
-    // eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
-    // nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
     return fs.readFileSync(`/proc/${pid}/cmdline`, "utf8").split(NUL).filter(Boolean).pop();
   } catch {
     return null;
@@ -73,14 +71,10 @@ const argOf = (pid) => {
 
 const profile = path.join(process.env.HOME, "lab/chrome-streams");
 fs.rmSync(profile, { recursive: true, force: true });
-// eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
-// nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
 fs.mkdirSync(path.join(profile, "Default"), { recursive: true });
 // With --user-data-dir, Chrome on Linux reads host manifests from <user-data-dir>/NativeMessagingHosts
 // (not ~/.config/google-chrome/): the one MDM registered, copied there.
 const hosts = path.join(profile, "NativeMessagingHosts");
-// eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
-// nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
 fs.mkdirSync(hosts, { recursive: true });
 const registered = path.join(process.env.HOME, ".config/google-chrome/NativeMessagingHosts/com.misterdownloadmanager.host.json");
 fs.copyFileSync(registered, path.join(hosts, "com.misterdownloadmanager.host.json"));
@@ -149,8 +143,6 @@ try {
       }
       await sleep(200);
     }
-    // eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
-    // nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
     if (pid) await until("yt-dlp's lookup", 90000, async () => !fs.existsSync(`/proc/${pid}`)).catch(() => {});
     const done = secs();
     const asked = (await labLog()).filter((e) => e.referer === page || e.path === "/page" || e.path === manifest);
@@ -200,8 +192,6 @@ try {
   say(`ERROR ${e.message}`);
 } finally {
   proc.kill();
-  // eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool operates on explicit local operator-provided paths
-  // nosemgrep: javascript.pathtraversal.rule-non-literal-fs-filename
   fs.writeFileSync(path.join(process.env.HOME, "lab/streams-chrome.txt"), out.join(NL) + NL);
 }
 process.exit(0);

@@ -387,7 +387,6 @@ mod tests {
     /// `wal` writes them; a folder that didn't change isn't listed again.
     #[test]
     fn the_files_reader_sees_a_theme_added() {
-        // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
         let dir = std::env::temp_dir().join(format!("mdm-lookwatch-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let themes = dir.join("themes");

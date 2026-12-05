@@ -1166,7 +1166,6 @@ mod tests {
     #[test]
     fn a_folder_saved_into_becomes_the_categorys() {
         use crate::model::Category;
-        // nosemgrep: rust.lang.security.temp-dir.temp-dir -- temp path used for non-security operational purpose, not trust boundary
         let root = std::env::temp_dir();
         let downloads = root.join("Downloads");
         let downloads = downloads.as_path();

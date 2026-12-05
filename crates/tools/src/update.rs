@@ -46,7 +46,6 @@ impl Install {
         if mdm_ipc::portable_dir().is_some() {
             return Install::PortableZip;
         }
-        // nosemgrep: rust.lang.security.current-exe.current-exe -- executable path used for product discovery/update flow, not auth/security decision
         let Some(exe) = std::env::current_exe().ok() else {
             return Install::Source;
         };
