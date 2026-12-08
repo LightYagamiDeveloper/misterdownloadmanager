@@ -4,9 +4,7 @@ use std::{fmt, marker::PhantomData};
 
 use jiff::{Timestamp, civil, tz::TimeZone as JiffTimeZone};
 
-use crate::{
-    Duration, FixedOffset, Formatted, FormattedValue, Local, SecondsFormat, Utc, utc_ts,
-};
+use crate::{Duration, FixedOffset, Formatted, FormattedValue, Local, SecondsFormat, Utc, utc_ts};
 
 /// A timestamp in an instant-like time zone.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -37,11 +35,19 @@ impl<Tz> DateTime<Tz> {
     }
 
     pub fn offset(&self) -> FixedOffset {
-        FixedOffset(self.ts.to_zoned_datetime(JiffTimeZone::system()).offset().seconds())
+        FixedOffset(
+            self.ts
+                .to_zoned_datetime(JiffTimeZone::system())
+                .offset()
+                .seconds(),
+        )
     }
 
     pub fn with_timezone<Tz2>(&self, _tz: &Tz2) -> DateTime<Tz2> {
-        DateTime { ts: self.ts, zone: PhantomData }
+        DateTime {
+            ts: self.ts,
+            zone: PhantomData,
+        }
     }
 
     pub fn and_utc(&self) -> DateTime<Utc> {
@@ -97,7 +103,10 @@ impl DateTime<Utc> {
     pub fn from_timestamp(secs: i64, nsecs: u32) -> Option<Self> {
         Timestamp::from_second(secs)
             .ok()
-            .and_then(|ts| ts.checked_add(jiff::SignedDuration::from_nanos(nsecs as i64)).ok())
+            .and_then(|ts| {
+                ts.checked_add(jiff::SignedDuration::from_nanos(nsecs as i64))
+                    .ok()
+            })
             .map(Self::from)
     }
 
@@ -114,7 +123,10 @@ impl DateTime<Local> {
 
 impl<Tz> From<Timestamp> for DateTime<Tz> {
     fn from(ts: Timestamp) -> Self {
-        Self { ts, zone: PhantomData }
+        Self {
+            ts,
+            zone: PhantomData,
+        }
     }
 }
 
@@ -159,7 +171,9 @@ impl NaiveDateTime {
     pub fn elapsed(&self) -> std::time::Duration {
         let now = Timestamp::now();
         let then = utc_ts(self.0);
-        std::time::Duration::from_secs(now.as_second().saturating_sub(then.as_second()).max(0) as u64)
+        std::time::Duration::from_secs(
+            now.as_second().saturating_sub(then.as_second()).max(0) as u64
+        )
     }
 }
 
@@ -195,7 +209,9 @@ impl NaiveDate {
             return None;
         }
         let year = i16::try_from(year).ok()?;
-        civil::Date::new(year, month as i8, day as i8).ok().map(Self)
+        civil::Date::new(year, month as i8, day as i8)
+            .ok()
+            .map(Self)
     }
 
     pub fn and_hms_opt(self, h: u32, m: u32, s: u32) -> Option<NaiveDateTime> {
@@ -207,12 +223,16 @@ impl NaiveDate {
     }
 
     pub fn with_day(self, day: u32) -> Option<Self> {
-        civil::Date::new(self.0.year(), self.0.month(), day as i8).ok().map(Self)
+        civil::Date::new(self.0.year(), self.0.month(), day as i8)
+            .ok()
+            .map(Self)
     }
 
     pub fn with_year(self, year: i32) -> Option<Self> {
         let year = i16::try_from(year).ok()?;
-        civil::Date::new(year, self.0.month(), self.0.day()).ok().map(Self)
+        civil::Date::new(year, self.0.month(), self.0.day())
+            .ok()
+            .map(Self)
     }
 
     pub fn format(&self, fmt: &str) -> Formatted<'_> {
@@ -260,7 +280,9 @@ impl NaiveTime {
         if h > 23 || m > 59 || s > 59 {
             return None;
         }
-        civil::Time::new(h as i8, m as i8, s as i8, 0).ok().map(Self)
+        civil::Time::new(h as i8, m as i8, s as i8, 0)
+            .ok()
+            .map(Self)
     }
 
     pub(crate) fn on(self, date: NaiveDate) -> NaiveDateTime {
@@ -272,4 +294,3 @@ impl NaiveTime {
         ))
     }
 }
-
