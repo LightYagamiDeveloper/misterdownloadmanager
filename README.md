@@ -1,4 +1,5 @@
 # Mister Download Manager
+![Linguaggio](https://img.shields.io/badge/Linguaggio-Rust-dea584) ![Licenza](https://img.shields.io/badge/Licenza-GPL--3.0-blue) ![CI](https://img.shields.io/github/actions/workflow/status/LightYagamiDeveloper/misterdownloadmanager/ci.yml?branch=main&label=CI) ![Versione](https://img.shields.io/badge/Versione-0.5.2-blue)
 
 <p align="center">
   <img src="docs/images/logo.png" alt="Mister Download Manager's logo" width="160">
