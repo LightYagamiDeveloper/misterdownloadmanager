@@ -1,4 +1,34 @@
+---
+repo: LightYagamiDeveloper/misterdownloadmanager
+tags: [roadmap]
+---
 # Roadmap
+
+## Obiettivo
+Download manager open source scritto da zero in Rust per Windows, macOS e Linux, mantenuto come copia derivata di Mister Download Manager di Ahmed Nefzaoui.
+
+## In corso
+- PR #15 aperta: Node 26 per i test dell'estensione.
+- Allineamento alla release upstream 0.5.2.
+
+## Problemi noti
+- Non compila in locale: manca cmake e `samply-symbols` è rotto.
+- La ROADMAP e i link delle issue sono ancora quelli dell'upstream (`anefzaoui/misterdownloadmanager`).
+- Dipendenze vendorizzate da aggiornare.
+
+## Blocchi
+- Installare cmake o aggiornare le dipendenze vendorizzate.
+- Build Rust lunga e pesante su questa macchina.
+- Decisione di Light su quanto mantenere il fork rispetto all'upstream.
+
+## Prossimi passi della copia
+1. Far compilare il progetto in locale.
+2. Riportare ROADMAP e link al repository del fork.
+3. Major arretrate: da definire con `cargo outdated`.
+
+La roadmap sotto è quella dell'upstream:
+
+---
 
 What's done for version 0.5.2, what's being built, and what's planned. Each item links to its
 issue, where the details and the discussion are. Released changes are in
