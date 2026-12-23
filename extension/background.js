@@ -834,7 +834,7 @@ async function sniff(url) {
     return "";
   } finally {
     // The rest is never read.
-    if (reader) reader.cancel().catch(() => {});
+    if (reader) reader.cancel().catch(() => { /* best effort: the error changes nothing here */ });
   }
 }
 
@@ -859,7 +859,7 @@ function sniffTab(tabId, frames) {
   };
   const next = (sniffing.get(tabId) || Promise.resolve()).then(run, run);
   sniffing.set(tabId, next);
-  next.finally(() => sniffing.get(tabId) === next && sniffing.delete(tabId)).catch(() => {});
+  next.finally(() => sniffing.get(tabId) === next && sniffing.delete(tabId)).catch(() => { /* best effort: the error changes nothing here */ });
   return next;
 }
 
@@ -953,7 +953,7 @@ function keepMedia() {
   if (!session || keeping) return;
   keeping = setTimeout(() => {
     keeping = null;
-    session.set({ media: [...media] }).catch(() => {});
+    session.set({ media: [...media] }).catch(() => { /* best effort: the error changes nothing here */ });
   }, 200);
 }
 const mediaBack = session
@@ -974,7 +974,7 @@ const mediaBack = session
           });
         }
       })
-      .catch(() => {})
+      .catch(() => { /* best effort: the error changes nothing here */ })
   : Promise.resolve();
 
 // The stream a frame's player loaded first (its master playlist), else the tab's.
@@ -1304,7 +1304,7 @@ async function bytesAt(url, start, len) {
     return null;
   } finally {
     // The rest is never read.
-    if (reader) reader.cancel().catch(() => {});
+    if (reader) reader.cancel().catch(() => { /* best effort: the error changes nothing here */ });
   }
 }
 
@@ -2232,7 +2232,7 @@ async function candidate(item, url, clicked = false) {
 
 // Why it stays with the browser, said (the popup, MDM's log).
 function leftAlone(c, item, url) {
-  if (c && c.left) noteLeft(c.left, c.name, firstUrl(item) || url, item.incognito, false).catch(() => {});
+  if (c && c.left) noteLeft(c.left, c.name, firstUrl(item) || url, item.incognito, false).catch(() => { /* best effort: the error changes nothing here */ });
 }
 
 // Offer the download to the app under `name`; true if it took it. `nameGuessed`: `name` is only
@@ -2253,12 +2253,12 @@ async function offer(item, url, name, nameGuessed = false) {
     storeId: item.cookieStoreId,
   });
   if (reply.ok) {
-    await ext.storage.local.remove("declined").catch(() => {});
+    await ext.storage.local.remove("declined").catch(() => { /* best effort: the error changes nothing here */ });
   } else {
     // Refused by Options in the app (changed since the extension asked, or a rule only the app
     // checks, as a redirect's end): the host logged it; the popup says it.
     const why = declinedOf(reply);
-    if (why) await noteLeft(why, name, first, item.incognito, true).catch(() => {});
+    if (why) await noteLeft(why, name, first, item.incognito, true).catch(() => { /* best effort: the error changes nothing here */ });
   }
   return Boolean(reply.ok);
 }
@@ -2334,8 +2334,8 @@ async function drop(item) {
   } catch {
     // Gone already.
   }
-  ext.downloads.erase({ id }).catch(() => {});
-  closeLeftTab([firstUrl(item), item.url, item.finalUrl].filter(Boolean)).catch(() => {});
+  ext.downloads.erase({ id }).catch(() => { /* best effort: the error changes nothing here */ });
+  closeLeftTab([firstUrl(item), item.url, item.finalUrl].filter(Boolean)).catch(() => { /* best effort: the error changes nothing here */ });
 }
 
 // A download left to the browser keeps the name it has, or the one another extension gives it
@@ -2411,7 +2411,7 @@ if (SAFARI) {
     }
     const taken = await offer(item, url, name).catch(() => false);
     if (taken) drop(item);
-    else if (paused) ext.downloads.resume(item.id).catch(() => {});
+    else if (paused) ext.downloads.resume(item.id).catch(() => { /* best effort: the error changes nothing here */ });
   });
 }
 
@@ -2642,7 +2642,7 @@ async function headersReceived(d) {
   const taken = await offer(item, d.url, c.name).catch(() => false);
   if (!taken) return {};
   // A frame's or an <embed>'s file leaves its page where it is.
-  if (d.type === "main_frame") closeDownloadTab(d.tabId, [first, d.url]).catch(() => {});
+  if (d.type === "main_frame") closeDownloadTab(d.tabId, [first, d.url]).catch(() => { /* best effort: the error changes nothing here */ });
   return { cancel: true };
 }
 
@@ -2788,7 +2788,7 @@ async function sendLinks(message) {
 const SECTIONS = ["not-installed", "forbidden", "not-running", "host-failed", "too-large", "update-app", "options"];
 function explain(why) {
   const at = SECTIONS.includes(why) ? why : "host-failed";
-  ext.tabs.create({ url: `${HELP}#${at}` }).catch(() => {});
+  ext.tabs.create({ url: `${HELP}#${at}` }).catch(() => { /* best effort: the error changes nothing here */ });
 }
 
 // The right-click menu's items, clicked (named: tools/extension/e2e.mjs calls it in Chromium,
@@ -2918,7 +2918,7 @@ async function injectOpenTabs() {
       if (excludes.some((m) => m(u))) continue;
       ext.scripting
         .executeScript({ target: { tabId: tab.id, allFrames: Boolean(entry.all_frames) }, files: entry.js })
-        .catch(() => {});
+        .catch(() => { /* best effort: the error changes nothing here */ });
     }
   }
 }
@@ -3172,7 +3172,7 @@ async function pageMessage(m, sender) {
     const r = await storedRules();
     if ((!r || Date.now() - r.at > 60000) && Date.now() - rulesAskedAt > 60000) {
       rulesAskedAt = Date.now();
-      refreshRules().catch(() => {});
+      refreshRules().catch(() => { /* best effort: the error changes nothing here */ });
     }
     return { ok: true };
   }

@@ -63,7 +63,7 @@
     if (area === "local" && changes.rules) learn(changes.rules.newValue);
   };
   if (SAFARI) {
-    ext.storage.local.get({ rules: null }).then((v) => learn(v.rules), () => {});
+    ext.storage.local.get({ rules: null }).then((v) => learn(v.rules), () => { /* no stored rules: the defaults stand */ });
     ext.storage.onChanged.addListener(onStorage);
     // Safari's background script sees no downloads, so nothing else would ask the app for
     // Options' rules once they are old: changed types, or capture turned back on, would never

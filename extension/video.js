@@ -815,7 +815,7 @@
   try {
     ext.storage.local.get({ hideVideoFullscreen: false }).then((v) => {
       hideFullscreen = Boolean(v.hideVideoFullscreen);
-    }).catch(() => {});
+    }).catch(() => { /* best effort: the error changes nothing here */ });
     ext.storage.onChanged.addListener((changes, area) => {
       if (area === "local" && changes.hideVideoFullscreen) {
         hideFullscreen = Boolean(changes.hideVideoFullscreen.newValue);
@@ -2283,7 +2283,7 @@ button:focus-visible { outline: none; }
           next[host] = place;
           return ext.storage.local.set({ positions: next });
         })
-        .catch(() => {});
+        .catch(() => { /* best effort: the error changes nothing here */ });
     } catch {
       teardown();
     }

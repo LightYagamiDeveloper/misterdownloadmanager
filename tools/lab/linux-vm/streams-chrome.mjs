@@ -124,7 +124,7 @@ try {
   const labLog = async () => await (await fetch(`${LAB}/_log`)).json();
   const check = async (what, page, manifest, cookie, trigger) => {
     closeVideo();
-    await until("earlier yt-dlp lookups to end", 90000, async () => ytdlpPids().length === 0).catch(() => {});
+    await until("earlier yt-dlp lookups to end", 90000, async () => ytdlpPids().length === 0).catch(() => { /* best effort: the error changes nothing here */ });
     await sleep(1000);
     await fetch(`${LAB}/_log`, { method: "DELETE" });
     const before = new Set(ytdlpPids());
@@ -143,7 +143,7 @@ try {
       }
       await sleep(200);
     }
-    if (pid) await until("yt-dlp's lookup", 90000, async () => !fs.existsSync(`/proc/${pid}`)).catch(() => {});
+    if (pid) await until("yt-dlp's lookup", 90000, async () => !fs.existsSync(`/proc/${pid}`)).catch(() => { /* best effort: the error changes nothing here */ });
     const done = secs();
     const asked = (await labLog()).filter((e) => e.referer === page || e.path === "/page" || e.path === manifest);
     const seen = asked.map((e) => `${e.path}${e.query ? "?" + e.query : ""} ${e.status}${(e.cookie || "").includes(cookie) ? " +cookie" : ""}${e.referer === page ? " +referrer" : ""}`);
@@ -184,7 +184,7 @@ try {
         `(() => { const li = [...document.querySelectorAll("#media-list li")].find((x) => x.querySelector(".name").textContent === ${JSON.stringify(name)}); if (!li || !li.querySelector("button")) return false; li.querySelector("button").click(); return true; })()`,
         s,
       );
-      setTimeout(() => cdp.send("Target.closeTarget", { targetId: tid }).catch(() => {}), 20000);
+      setTimeout(() => cdp.send("Target.closeTarget", { targetId: tid }).catch(() => { /* best effort: the error changes nothing here */ }), 20000);
       return `list: ${rows.join("; ")}${clicked ? "" : "; no Download for " + name}`;
     });
   }

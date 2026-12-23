@@ -134,7 +134,7 @@ try {
     }
     await sleep(200);
   }
-  if (pid) await until("yt-dlp's lookup", 90000, async () => !fs.existsSync(`/proc/${pid}`)).catch(() => {});
+  if (pid) await until("yt-dlp's lookup", 90000, async () => !fs.existsSync(`/proc/${pid}`)).catch(() => { /* best effort: the error changes nothing here */ });
   const asked = (await (await fetch(`${LAB}/_log`)).json()).filter((e) => e.referer === page || e.path === manifest);
   const seen = asked.map((e) => `${e.path}${e.query ? "?" + e.query : ""} ${e.status}${(e.cookie || "").includes(cookie) ? " +cookie" : ""}${e.referer === page ? " +referrer" : ""}`);
   const ok = windowAt && given && new URL(given).pathname === manifest && asked.some((e) => e.path === manifest);
