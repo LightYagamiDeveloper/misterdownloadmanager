@@ -21,6 +21,6 @@ one() {
   freeze=$(echo "$f" | grep -c 'stopped responding')
   echo "$label $1: first frame ${first} ms, GL ready -> first window $(( $(ms "$op") - $(ms "$gl") )) ms, freezes $freeze"
 }
-for i in $(seq $runs); do one fresh; done
-for i in $(seq $runs); do one warm; done
+for _ in $(seq $runs); do one fresh; done
+for _ in $(seq $runs); do one warm; done
 stop

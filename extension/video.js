@@ -717,7 +717,7 @@
   // range (#755: "VP9 · 60 fps · HDR"), its sound's bitrate. The type goes without saying when
   // it is MP4 and the codec is said (every merged video is an MP4). An older app's choice (no
   // height) says it all in its label: nothing more.
-  function qualityMeta(c, t) {
+  function qualityMeta(c) {
     if (!c || typeof c !== "object") return "";
     // The sound's rows say what they are in their label; their bitrate when the app says it.
     // (fps, kbps, codecs and HDR are the same in every language.)
@@ -2058,7 +2058,7 @@ button:focus-visible { outline: none; }
       const rate = Number(c.kbps) > 0 ? `${Math.round(c.kbps)} kbps` : /\bVBR\b/.test(String(c.label || "")) ? "VBR" : "";
       return { q: String(c.ext || "").toUpperCase(), f: [rate, c.original === true ? t("video_original") : ""].filter(Boolean).join(" · ") };
     }
-    return { q: qualityName(c, t), f: qualityMeta(c, t) };
+    return { q: qualityName(c, t), f: qualityMeta(c) };
   }
 
   // The first line: what one click downloads ("Download best · 1080p MP4 · 60 fps · 412 MB"),
@@ -2278,11 +2278,10 @@ button:focus-visible { outline: none; }
       ext.storage.local
         .get({ positions: {} })
         .then(({ positions }) => {
-          delete positions[host];
-          positions[host] = place;
-          const sites = Object.keys(positions);
-          for (const s of sites.slice(0, Math.max(0, sites.length - 200))) delete positions[s];
-          return ext.storage.local.set({ positions });
+          const kept = Object.entries(positions).filter(([s]) => s !== host).slice(-199);
+          const next = Object.fromEntries(kept);
+          next[host] = place;
+          return ext.storage.local.set({ positions: next });
         })
         .catch(() => {});
     } catch {

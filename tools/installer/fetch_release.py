@@ -38,9 +38,9 @@ def _get(url, token, accept):
         if e.code not in (301, 302, 303, 307, 308):
             raise
         target = e.headers["Location"]
-    req = urllib.request.Request(target, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=300) as r:
-        return r.read()
+        req = urllib.request.Request(target, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=300) as r:
+            return r.read()
 
 
 def _once(repo, tag, name, token):

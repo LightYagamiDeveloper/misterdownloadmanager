@@ -26,9 +26,10 @@ function num(n, digits) {
 }
 function size(n) {
   if (n == null) return '?';
-  if (n < 1048576) return unit('{n} KB', num(n / 1024, n < 10240 ? 1 : 0));
-  if (n < 1073741824) return unit('{n} MB', num(n / 1048576, 1));
-  return unit('{n} GB', num(n / 1073741824, 2));
+  const MB = 1024 * 1024, GB = MB * 1024;
+  if (n < MB) return unit('{n} KB', num(n / 1024, n < 10240 ? 1 : 0));
+  if (n < GB) return unit('{n} MB', num(n / MB, 1));
+  return unit('{n} GB', num(n / GB, 2));
 }
 function speed(n) {
   if (n < 1048576) return unit('{n} KB/sec', num(n / 1024, 1));

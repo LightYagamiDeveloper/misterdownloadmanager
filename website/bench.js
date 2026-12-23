@@ -114,7 +114,7 @@
       var stats = clients.map(function (c) { return sc.clients[c].stats[metric]; });
       var far = clients.map(function (c) { return Math.max.apply(null, values(sc, c, metric).concat([0])); });
       onView(box, function () {
-      var chart = echarts.init(box, null, { renderer: "svg" });
+      var chart = window.echarts.init(box, null, { renderer: "svg" });
       charts.push(chart);
       chart.setOption(motion({
         grid: { left: 44, right: 70, top: 8, bottom: 26 },
@@ -204,7 +204,7 @@
       });
     });
     onView(box, function () {
-    var chart = echarts.init(box, null, { renderer: "svg" });
+    var chart = window.echarts.init(box, null, { renderer: "svg" });
     charts.push(chart);
     var names = { startup_ms: "Startup (command → first request)", transfer_ms: "Transfer (first request → last byte)",
                   finish_ms: "Finish (last byte → file ready)" };
@@ -236,7 +236,7 @@
       return data.scenarios.map(function (s) { var st = s.clients[c].stats[m]; return st ? st.median : null; });
     };
     onView(box, function () {
-    var chart = echarts.init(box, null, { renderer: "svg" });
+    var chart = window.echarts.init(box, null, { renderer: "svg" });
     charts.push(chart);
     var first = function (i) { return i * 80; }, second = function (i) { return 600 + i * 80; };
     chart.setOption(motion({
