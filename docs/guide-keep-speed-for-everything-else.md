@@ -22,8 +22,8 @@ own; you don't need to turn the Speed Limiter on.
 To remove it, open the same window and untick **Limit all downloads together
 to**.
 
-![Speed Limiter settings: the maximum speed for all downloads](images/help/speed-limiter.webp)
-*Downloads → Speed Limiter → Settings...: one speed for all of MDM.*
+![Speed Limiter settings: the maximum speed for all downloads](images/help/speed-limiter.webp) *Downloads
+→ Speed Limiter → Settings...: one speed for all of MDM.*
 
 ## Cap each file instead
 

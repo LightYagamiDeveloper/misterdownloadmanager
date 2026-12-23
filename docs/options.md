@@ -10,9 +10,8 @@ Some buttons are greyed. They belong to features that aren't built yet.
 
 ## General
 
-![Options on its General page: start with the system, the clipboard, browser integration and the browsers MDM takes downloads from](images/help/options-general.webp)
-*General: how MDM starts, and what it takes from the clipboard and the
-browsers.*
+![Options on its General page: start with the system, the clipboard, browser integration and the browsers MDM takes downloads from](images/help/options-general.webp) *General:
+how MDM starts, and what it takes from the clipboard and the browsers.*
 
 - **Launch Mister Download Manager on startup** — start MDM when you sign in to
   Windows. It starts in the notification area, its window hidden, with its
@@ -63,8 +62,8 @@ See [Browser integration](browser-integration.md).
 
 ## File types
 
-![Options on its File types page: the file types the browser hands to MDM and the sites it leaves alone](images/help/options-file-types.webp)
-*File types: what the browser hands over, and the sites left alone.*
+![Options on its File types page: the file types the browser hands to MDM and the sites it leaves alone](images/help/options-file-types.webp) *File
+types: what the browser hands over, and the sites left alone.*
 
 - **Automatically start downloading the following file types** — the file types
   the browser hands over (and the clipboard picks up). Separate them by spaces;
@@ -84,13 +83,13 @@ See [Browser integration](browser-integration.md).
   `dl.example.com`, as does `*.example.com`), `*` matches anything as in the
   Download panels' list (`*.example.*`), and the files its pages link to on
   another server (a download server or a CDN), told by the page the download
-  came from. A download with no page known is matched by its own address.
-  **Default** puts the original list back.
+  came from. A download with no page known is matched by its own address. **Default**
+  puts the original list back.
 
 ## Save to
 
-![Options on its Save to page: a category, its file types and its folder](images/help/options-save-to.webp)
-*Save to: each category's file types and folder.*
+![Options on its Save to page: a category, its file types and its folder](images/help/options-save-to.webp) *Save
+to: each category's file types and folder.*
 
 - **Category** — choose a category to see and change its settings below.
 - **New** — make your own category. **Edit...** changes the selected one: its
@@ -126,8 +125,8 @@ final file's place, so there is nothing to put together at the end.
 
 ## Downloads
 
-![Options on its Downloads page: the start download dialog, Download complete and duplicate links](images/help/options-downloads.webp)
-*Downloads: which windows show, and what a duplicate link does.*
+![Options on its Downloads page: the start download dialog, Download complete and duplicate links](images/help/options-downloads.webp) *Downloads:
+which windows show, and what a duplicate link does.*
 
 - **Customize "Download progress" dialog → Edit...** — **Show download progress
   dialog when a download starts**: on by default. Untick it and a download no
@@ -164,8 +163,8 @@ final file's place, so there is nothing to put together at the end.
 
 ## Connection
 
-![Options on its Connection page: connections per download, the network adapter and per-server exceptions](images/help/options-connection.webp)
-*Connection: how many connections, through which network adapter.*
+![Options on its Connection page: connections per download, the network adapter and per-server exceptions](images/help/options-connection.webp) *Connection:
+how many connections, through which network adapter.*
 
 - **Default max. conn. number** — how many connections each download may use,
   from 1 to 32 (8 by default). Type the number or use the arrows.
@@ -288,8 +287,8 @@ Socks: no proxy, the system's, or your own.*
 
 ## Sites Logins
 
-![Options on its Sites Logins page: a list of sites with their user names](images/help/options-logins.webp)
-*Sites Logins: a user name and password per site.*
+![Options on its Sites Logins page: a list of sites with their user names](images/help/options-logins.webp) *Sites
+Logins: a user name and password per site.*
 
 User names and passwords for sites that ask for them. **New** adds a row: the
 site (with a path if the login is only for part of it), the user name and the
@@ -313,16 +312,16 @@ Windows. **Options → Accounts** says where they are. A
 - **From browser** — yt-dlp reads the chosen browser's cookies on this computer
   (Firefox, Chrome, Edge, Brave, Opera, Vivaldi, Chromium, Whale; Safari on
   macOS) for every video it looks up or downloads, pasted addresses included.
-  When the extension passed the page's own cookies, those are used instead.
-  **Profile (optional)**: a profile's name or folder (**...** chooses one);
-  empty, the one used last. Chrome, Edge and Brave lock their cookies on
-  Windows: Firefox works. See
+  When the extension passed the page's own cookies, those are used instead. **Profile
+  (optional)**: a profile's name or folder (**...** chooses one); empty, the one
+  used last. Chrome, Edge and Brave lock their cookies on Windows: Firefox
+  works. See
   [Sites that want you signed in](video.md#sites-that-want-you-signed-in).
 
 ## Accounts
 
-![Options on its Accounts page: debrid service accounts](images/help/options-accounts.webp)
-*Accounts: your debrid accounts.*
+![Options on its Accounts page: debrid service accounts](images/help/options-accounts.webp) *Accounts:
+your debrid accounts.*
 
 Your debrid service accounts (Real-Debrid, AllDebrid, Premiumize, TorBox,
 Mega-Debrid; experimental): **Add...** signs in by code in the browser, with
@@ -332,8 +331,8 @@ order accounts are asked. See [Debrid service accounts](debrid.md).
 
 ## Sounds
 
-![Options on its Sounds page: a sound for each event](images/help/options-sounds.webp)
-*Sounds: a sound for each event.*
+![Options on its Sounds page: a sound for each event](images/help/options-sounds.webp) *Sounds:
+a sound for each event.*
 
 Play a sound for **Download complete**, **Download failed**, **Queue processing
 started** and **Queue processing stopped/finished**. Tick an event, select it,
@@ -341,8 +340,8 @@ click **Browse...** to choose a `.wav` file, and **Play** to hear it.
 
 ## Regional
 
-![Options on its Regional page: the system's way of writing dates and times, or your own](images/help/options-regional.webp)
-*Regional: dates and times as the system writes them, or your own way.*
+![Options on its Regional page: the system's way of writing dates and times, or your own](images/help/options-regional.webp) *Regional:
+dates and times as the system writes them, or your own way.*
 
 How dates and times are written in the list of downloads and the Scheduler.
 
@@ -355,8 +354,8 @@ How dates and times are written in the list of downloads and the Scheduler.
 
 ## Archives
 
-![Options on its Archives page: extracting archives when they are downloaded, and Link grabber's look-ups](images/help/options-archives.webp)
-*Archives: extract when downloaded, and where the files go.*
+![Options on its Archives page: extracting archives when they are downloaded, and Link grabber's look-ups](images/help/options-archives.webp) *Archives:
+extract when downloaded, and where the files go.*
 
 Archives (zip, 7z, rar, tar, gz, xz), and [Link grabber](link-grabber.md).
 
@@ -396,8 +395,8 @@ Control MDM from your phone or another computer on the local network: see
 - **Port** — 8463 by default.
 - **Status** — what it is doing, the address to open on the phone, and the
   certificate's fingerprint.
-- **Paired devices** — **Pair a device...** shows a QR code and a code;
-  **Remove** unpairs the device selected, at once.
+- **Paired devices** — **Pair a device...** shows a QR code and a code; **Remove**
+  unpairs the device selected, at once.
 
 ## Elsewhere
 
@@ -408,9 +407,8 @@ A few settings live outside this window:
 - **Tasks → Torrent settings...** — sharing and file associations, and whether
   the browser hands `.torrent` downloads to MDM. See
   [Torrents](torrents.md#torrent-settings).
-- **View → Dark Mode support**, **Always dark**, **Theme**, **Draw with**,
-  **Interface size** and **Language**. See
-  [Getting started](getting-started.md#themes) and
+- **View → Dark Mode support**, **Always dark**, **Theme**, **Draw with**, **Interface
+  size** and **Language**. See [Getting started](getting-started.md#themes) and
   [Troubleshooting](troubleshooting.md).
 - **Help → Check for updates...** — **Check for updates at every start** is in
   that window.

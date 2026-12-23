@@ -121,12 +121,12 @@ on Codex, in an exec you yield from, the way Step 3 runs the poll.
   makes it obvious; skip it otherwise.
 - `--dev-url`: the origin from 1; omit it and the boot probes.
 - `--selector`: a unique class first, then a landmark tag plus class, an id last
-  (every variant mounts a copy of the element, so an id repeats in the DOM).
-  **The request names a repeated component in plural** ("the pricing cards"):
-  target the container that holds the set, so one scoped stylesheet restyles
-  every instance. One read of the source file that renders the element is
-  allowed when the selector is not obvious; `--dry-run` resolves and reports
-  without starting anything when it is not certain.
+  (every variant mounts a copy of the element, so an id repeats in the DOM). **The
+  request names a repeated component in plural** ("the pricing cards"): target
+  the container that holds the set, so one scoped stylesheet restyles every
+  instance. One read of the source file that renders the element is allowed when
+  the selector is not obvious; `--dry-run` resolves and reports without starting
+  anything when it is not certain.
 - `--boot`: runs the lane's boot (PRODUCT.md and DESIGN.md loaded again for the
   helper, missing files tolerated, dev URL found, bottom bar hidden for the
   helper's lifetime) and reuses a helper that is already running. Its result
@@ -182,8 +182,8 @@ accept.
 This replies done (the browser mounts the variants) and then blocks until the
 user's choice arrives, so run it the way your harness runs a long wait: **Claude
 Code** in the foreground with your tool's longest timeout (600000 ms), so you
-are paused until the choice arrives; **Codex** in a yielded foreground exec;
-**Cursor** in a background terminal with notify on
+are paused until the choice arrives; **Codex** in a yielded foreground exec; **Cursor**
+in a background terminal with notify on
 `"type":"(accept|discard|variant_mount_failed|exit)"`. Never pass a short
 `--timeout=`. While it runs there is nothing else to do: never sleep and never
 poll its output on a timer; a harness that backgrounds it wakes you when it
@@ -204,13 +204,12 @@ components, and their accept is mechanical), `mode: "insert"`,
 
 ## Step 4: Accept and close
 
-The call from Step 3 returns the user's choice. **`discard`**: nothing to do.
-**`accept`**: `_acceptResult.carbonize: true` is the normal case, and the
-cleanup is live.md's **Required after accept**, unchanged: move the accepted
-variant's rules into the stylesheet that already owns the element with real
-selectors, bake the chosen knob values in, unwrap the element and drop every
-`data-impeccable-*` attribute, delete the inline `<style>` block and both
-`impeccable-carbonize` markers, then
+The call from Step 3 returns the user's choice. **`discard`**: nothing to do. **`accept`**:
+`_acceptResult.carbonize: true` is the normal case, and the cleanup is live.md's **Required
+after accept**, unchanged: move the accepted variant's rules into the stylesheet
+that already owns the element with real selectors, bake the chosen knob values
+in, unwrap the element and drop every `data-impeccable-*` attribute, delete the
+inline `<style>` block and both `impeccable-carbonize` markers, then
 `.claude/skills/impeccable/scripts/impeccable live-complete --id SESSION_ID` and
 confirm `phase: "completed"`. (`baked: true` appears only when the accept was
 run with `--bake`; then the helper already made the variant permanent and no
@@ -223,8 +222,8 @@ Close without being asked, the moment the choice is handled:
 ```
 
 Stopping removes the injected script and reloads the page once: the user sees
-the accepted design with no overlay chrome, still served by their dev server.
-**Never kill or restart the dev server**, including one you started in Step 2.
+the accepted design with no overlay chrome, still served by their dev server. **Never
+kill or restart the dev server**, including one you started in Step 2.
 
 - **The user asks for more variants before you closed**: skip the close, run
   Step 2 again for the next element (the helper is reused), and close after the

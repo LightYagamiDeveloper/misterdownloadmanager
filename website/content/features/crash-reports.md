@@ -16,11 +16,11 @@ help: crash-reports.md
 
 ## A crash or a freeze doesn't go unnoticed
 
-A second copy of MDM watches the first. When MDM crashes, the report window says
-**Mister Download Manager closed unexpectedly**. When its window hasn't answered
-for 8 seconds, it says **Mister Download Manager stopped responding**, and **End
-and restart MDM** closes the frozen copy and starts a fresh one. If MDM comes
-back by itself, the window says so.
+A second copy of MDM watches the first. When MDM crashes, the report window says **Mister
+Download Manager closed unexpectedly**. When its window hasn't answered for 8
+seconds, it says **Mister Download Manager stopped responding**, and **End and
+restart MDM** closes the frozen copy and starts a fresh one. If MDM comes back
+by itself, the window says so.
 
 The report names what happened and where in MDM's code, so the problem can be
 found and fixed. It works on Windows, Linux and macOS.

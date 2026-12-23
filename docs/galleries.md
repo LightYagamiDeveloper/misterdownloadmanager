@@ -84,8 +84,8 @@ before.
   `PATH` and in the usual package-manager folders, including Homebrew's, as it
   does yt-dlp. A program you chose yourself comes first, then MDM's own copy;
   the system's is used when neither is there, and your package manager keeps it
-  up to date. If yours is too old for a site, **Use MDM's own copy** in
-  **Helpers...** downloads MDM's (Windows and Linux x86-64), used from then on.
+  up to date. If yours is too old for a site, **Use MDM's own copy** in **Helpers...**
+  downloads MDM's (Windows and Linux x86-64), used from then on.
 - **Your own copy:** **Helpers...** (in the gallery window or the video window)
   lists yt-dlp, ffmpeg and gallery-dl, and **Use another program...** takes your
   own copy of each instead of MDM's.

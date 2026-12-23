@@ -225,8 +225,8 @@ Example whole-file exception, for a file that is out of scope entirely:
   with the agent's environment and network access (in the Copilot cloud agent
   too, once `.github/hooks/impeccable.json` is committed), and that the launcher
   checks a downloaded engine against
-  `.claude/skills/impeccable/scripts/engine-checksums.txt` before its first run;
-  **never** call it sandboxed.
+  `.claude/skills/impeccable/scripts/engine-checksums.txt` before its first run; **never**
+  call it sandboxed.
 - The hook never blocks an edit; it emits a post-edit reminder. (A Cursor
   project still on the old `preToolUse` gate can block a write until its
   manifest is migrated.) Disabling stops the reminders.

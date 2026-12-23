@@ -32,12 +32,12 @@ unticked.
 ## Sorted into packages
 
 The volumes of one split archive (`movie.part1.rar`, `movie.part2.rar` and so
-on) form one package, the other links of a page another, and the rest go into
-**Various files**. Tick a package to take all its links. Each package has its
-own folder, an archive password, and **Extract when done**.
+on) form one package, the other links of a page another, and the rest go into **Various
+files**. Tick a package to take all its links. Each package has its own folder,
+an archive password, and **Extract when done**.
 
-**Start** adds the ticked links to the **Main download queue** and starts it;
-**Add to queue** adds them without starting.
+**Start** adds the ticked links to the **Main download queue** and starts it; **Add
+to queue** adds them without starting.
 
 ## Checked before you download
 
@@ -46,13 +46,13 @@ then shows its real name and size, and whether it is **Online**, **Offline
 (404)**, **Needs a login** or **Busy, try later**. Offline links come unticked,
 so you don't queue what isn't there. Links to web pages are hidden by default.
 
-Some file hosts count a look-up as a download: turn the look-ups off in
-**Options → Archives**.
+Some file hosts count a look-up as a download: turn the look-ups off in **Options
+→ Archives**.
 
 ## Archives unpacked when they arrive
 
-![Options on its Archives page: extracting archives when they are downloaded, and Link grabber's look-ups](images/help/options-archives.webp)
-*Options → Archives: extract every archive, or only the packages that ask.*
+![Options on its Archives page: extracting archives when they are downloaded, and Link grabber's look-ups](images/help/options-archives.webp) *Options
+→ Archives: extract every archive, or only the packages that ask.*
 
 MDM extracts ZIP (encrypted ones too), TAR, TAR.GZ, TAR.XZ, GZ and XZ itself. 7z
 and RAR need 7-Zip, a free program: RAR's own extraction code can't be part of a

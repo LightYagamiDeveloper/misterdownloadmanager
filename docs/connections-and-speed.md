@@ -13,8 +13,8 @@ download in the list.
 
 The **Download status** tab shows:
 
-- **Status** — **Connecting...**, **Receiving data...**, **Paused**,
-  **Complete** or the error.
+- **Status** — **Connecting...**, **Receiving data...**, **Paused**, **Complete**
+  or the error.
 - **File size**, **Downloaded** and **Transfer rate**.
 - **Time left**.
 - **Resume capability** — **Yes** if the server lets MDM continue the download
@@ -97,11 +97,11 @@ hidden tabs**; closing the window and opening it again brings them back too.
 Choose **Open**, **Open with...**, **Open folder** or **Close**. On Windows you
 can also drag the small box at the bottom right into Explorer, an email or a
 chat to drop the file there. As when you drag a file in Explorer, a folder on
-the same drive gets the file moved there and another drive gets a copy (hold
-**Shift** to move it, **Ctrl** to copy it). The download follows a moved file:
-the list and **Open** find it in its new place. The window shows above your
-other programs until you click it, without taking the keyboard from the one
-you're typing in.
+the same drive gets the file moved there and another drive gets a copy (hold **Shift**
+to move it, **Ctrl** to copy it). The download follows a moved file: the list
+and **Open** find it in its new place. The window shows above your other
+programs until you click it, without taking the keyboard from the one you're
+typing in.
 
 Tick **Don't show this dialog again** to stop seeing it. It can be turned back
 on in **Options → Downloads → Show download complete dialog**.
@@ -141,8 +141,8 @@ it goes.
 - To continue a stopped download, select it and click **Resume** on the toolbar
   (or **File → Download Now**).
 - Before continuing, MDM checks that the file on the server is still the same.
-  If it changed, the download stops with **the file changed on the server**. Use
-  **Redownload** to start again from the beginning.
+  If it changed, the download stops with **the file changed on the server**. Use **Redownload**
+  to start again from the beginning.
 - If **Resume capability** is **No**, the server can't send a file in parts. MDM
   then downloads it over one connection, and a download that stops has to start
   over.

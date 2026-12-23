@@ -23,9 +23,8 @@ To keep them on the stick:
 2. Under **Category**, choose **General**.
 3. In **Default download directory for "General" category**, click **Browse**
    and choose a folder on the stick, for example `E:\Downloads`.
-4. Choose the next category (**Compressed**, **Documents**, **Music**,
-   **Programs**, **Video**, **Torrents**) and do the same, for example
-   `E:\Downloads\Video`.
+4. Choose the next category (**Compressed**, **Documents**, **Music**, **Programs**, **Video**, **Torrents**)
+   and do the same, for example `E:\Downloads\Video`.
 5. Click **OK**.
 
 ![Options, Save to: a category's folder](images/help/usb-save-to.webp) *Point

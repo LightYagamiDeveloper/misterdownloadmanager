@@ -64,8 +64,8 @@ Each package has its folder, the archives' password, **Extract when done**
 (ticked by itself when the package holds an archive) and **Delete archives after
 extracting**. The password is kept in memory only, never written to disk.
 
-![Link grabber listing the links of a page in packages, with their names, sizes and whether they are online](images/help/link-grabber.webp)
-*Link grabber: untick what you don't want, then Add to queue.*
+![Link grabber listing the links of a page in packages, with their names, sizes and whether they are online](images/help/link-grabber.webp) *Link
+grabber: untick what you don't want, then Add to queue.*
 
 An encrypted archive without its password opens the **Archive password** window.
 Hover over the download in the list to read what happened: how many files were

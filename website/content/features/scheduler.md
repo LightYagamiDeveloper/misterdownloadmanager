@@ -16,20 +16,20 @@ help: queues-and-scheduler.md
 
 ## Downloads that wait their turn
 
-A queue is a list of downloads that run in order, a few at a time. Click
-**Download Later** in **Download File Info**, or right-click downloads in the
-list and choose **Add to queue**. The **Q** column marks them, and **Queues** in
-the categories pane shows each queue on its own.
+A queue is a list of downloads that run in order, a few at a time. Click **Download
+Later** in **Download File Info**, or right-click downloads in the list and
+choose **Add to queue**. The **Q** column marks them, and **Queues** in the
+categories pane shows each queue on its own.
 
-A queue runs four downloads at once by default. Set another number on its
-**Files in the queue** tab, or 1 to fetch them one by one. A download that fails
-moves to the end and is tried again 30 seconds later. Besides the **Main
-download queue**, you can make as many queues as you like.
+A queue runs four downloads at once by default. Set another number on its **Files
+in the queue** tab, or 1 to fetch them one by one. A download that fails moves
+to the end and is tried again 30 seconds later. Besides the **Main download
+queue**, you can make as many queues as you like.
 
 ## Started and stopped by the clock
 
-On a queue's **Schedule** tab, tick **Start download at** and choose a time,
-**Once at** a date or **Daily** on the days you tick. **Stop download at** halts
+On a queue's **Schedule** tab, tick **Start download at** and choose a time, **Once
+at** a date or **Daily** on the days you tick. **Stop download at** halts
 whatever is left, for example before work in the morning. A queue can also start
 whenever MDM starts.
 
@@ -42,8 +42,8 @@ MDM can open a file, such as a sound or a script, exit, or turn the computer off
 with **Shut down**, **Sleep** or **Hibernate**. A 30-second countdown comes
 first, so if you are still at the computer, **Cancel** stops it.
 
-![The Scheduler's choices for when the queue is done, Turn off computer when done among them](images/help/overnight-done.webp)
-*When the queue is done: open a file, quit MDM, or turn the computer off.*
+![The Scheduler's choices for when the queue is done, Turn off computer when done among them](images/help/overnight-done.webp) *When
+the queue is done: open a file, quit MDM, or turn the computer off.*
 
 ## Woken up for the queue
 

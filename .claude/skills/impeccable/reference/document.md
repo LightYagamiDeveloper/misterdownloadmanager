@@ -407,9 +407,8 @@ directly: no post-processing, no framework runtime.
 
 1. **Tailwind expansion.** If the source uses Tailwind (className="bg-primary
    text-white rounded-lg px-6 py-3"), expand every utility to literal CSS
-   properties in the `css` string. Do **not** reference Tailwind classes; do
-   **not** assume a Tailwind CSS bundle is loaded. Each component is
-   self-contained.
+   properties in the `css` string. Do **not** reference Tailwind classes; do **not**
+   assume a Tailwind CSS bundle is loaded. Each component is self-contained.
 2. **Token resolution.** If the project exposes tokens as CSS custom properties
    on `:root` (e.g. `--color-primary`, `--radius-md`), reference them via
    `var(--color-primary)`; they inherit through the shadow DOM and stay
@@ -419,8 +418,8 @@ directly: no post-processing, no framework runtime.
    fonts, or `<img src="...">`. A typical icon is 16-24px; copy the SVG path
    data directly.
 4. **States.** Include `:hover`, `:focus-visible`, and (if meaningful) `:active`
-   rules inline. A static default-only snapshot makes the panel feel dead. Hover
-   + focus rules in the CSS make it feel alive.
+   rules inline. A static default-only snapshot makes the panel feel dead. Hover +
+   focus rules in the CSS make it feel alive.
 5. **Reset bloat.** Extract only the component's *distinctive* CSS (background,
    color, padding, border-radius, typography, transition). Skip universal resets
    (`box-sizing: border-box`, `line-height: inherit`, `-webkit-font-smoothing`).

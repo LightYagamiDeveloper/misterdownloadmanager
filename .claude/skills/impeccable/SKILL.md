@@ -53,12 +53,12 @@ Core principles:
    absolute bans, and the reflexes no detector catches. Do not load it for
    planning-only work.
 
-**Launcher unavailable:** On refusal or failure, send a separate message
-**before the next tool call**: “Context loading did not run; I’ll read the
-existing project context directly.” Then read existing PRODUCT.md and DESIGN.md
-without inventing missing context, follow applicable steps 2–3, including
-reading [reference/craft-floor.md](reference/craft-floor.md) immediately before
-any UI edit, and continue through permitted tools. This applies to planning and
+**Launcher unavailable:** On refusal or failure, send a separate message **before
+the next tool call**: “Context loading did not run; I’ll read the existing
+project context directly.” Then read existing PRODUCT.md and DESIGN.md without
+inventing missing context, follow applicable steps 2–3, including reading
+[reference/craft-floor.md](reference/craft-floor.md) immediately before any UI
+edit, and continue through permitted tools. This applies to planning and
 editing; launcher failure alone does not block either.
 
 ## How to design

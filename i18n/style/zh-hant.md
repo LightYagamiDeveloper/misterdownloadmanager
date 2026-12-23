@@ -1,3 +1,5 @@
+# Chinese (Traditional)
+
 <!--
   How Chinese (Traditional) writes Mister Download Manager: sent with every
   translation request in this language (lingo.style). Learned from reviews in

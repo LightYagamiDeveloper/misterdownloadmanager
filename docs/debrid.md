@@ -7,8 +7,8 @@ and captchas. With your account in MDM, a link from a host your service supports
 is unlocked through the service, then downloaded by MDM like any file: all its
 connections, pause and resume.
 
-MDM supports five services: **Real-Debrid**, **AllDebrid**, **Premiumize**,
-**TorBox** and **Mega-Debrid**.
+MDM supports five services: **Real-Debrid**, **AllDebrid**, **Premiumize**, **TorBox**
+and **Mega-Debrid**.
 
 > **Experimental:** built from each service's public API documentation, not yet
 > confirmed with a real paid account. AllDebrid's answers were also checked

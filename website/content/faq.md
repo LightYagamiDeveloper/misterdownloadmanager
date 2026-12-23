@@ -180,14 +180,14 @@ parts of a file at all.
 
 Yes. MDM writes its progress as it goes, so after a lost connection, a crash or
 a restart it carries on where it stopped. Before resuming it checks that the
-file on the server hasn't changed. When a download address has expired,
-**Refresh download address** lets you give it a fresh one and keep the data. See
+file on the server hasn't changed. When a download address has expired, **Refresh
+download address** lets you give it a fresh one and keep the data. See
 [Resume a broken download](/help/guide-resume-broken-download.html).
 
 ### Can I limit the download speed? {#speed-limit}
 
-Yes: for one download from its progress window, or for everything with
-**Downloads → Speed Limiter**. See
+Yes: for one download from its progress window, or for everything with **Downloads
+→ Speed Limiter**. See
 [Keep some speed for everything else](/help/guide-keep-speed-for-everything-else.html).
 
 ### Can it download overnight or on a schedule? {#schedule}

@@ -26,8 +26,8 @@ In the window:
    like.
 3. **Send on GitHub** opens GitHub's **Crash report** form in your browser,
    already filled in, along with the folder that holds the report. Drag the
-   report's file into the form, check it, and submit. You need a GitHub account.
-   **Nothing is sent by itself.**
+   report's file into the form, check it, and submit. You need a GitHub account. **Nothing
+   is sent by itself.**
 4. If someone already reported the same problem, the window says so (**Already
    reported as issue #…**). **Open the reported issue** opens it and puts your
    report on the clipboard, so you can add it as a comment.

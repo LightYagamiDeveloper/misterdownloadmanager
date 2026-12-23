@@ -57,8 +57,8 @@ ID, or your own. It is asked over HTTPS (the default) or TLS, so nobody on the
 way sees or changes the names you look up, or plainly over TCP. **Test** shows
 how long it takes to answer.
 
-![Options on its Connection page: connections per download, per-server exceptions, Download limits and the DNS list](images/help/options-connection.webp)
-*Options → Connection: the DNS list at the bottom.*
+![Options on its Connection page: connections per download, per-server exceptions, Download limits and the DNS list](images/help/options-connection.webp) *Options
+→ Connection: the DNS list at the bottom.*
 
 If the DNS can't be reached, the download stops with a message naming it, unless
 you allow falling back to the system's DNS. Your hosts file and local names stay

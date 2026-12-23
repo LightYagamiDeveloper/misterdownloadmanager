@@ -47,10 +47,10 @@ up the other differences.
 <!--@coming 0.5-->
 
 An import opens **Link grabber**, which sorts the links into packages: the
-volumes of one archive together, the links of one page together, the rest in
-**Various files**. Each link is looked up for its real name, its size and
-whether the server still has it, and the ones that are gone come unticked. A
-link already in your list goes under **Already in the list**, unticked.
+volumes of one archive together, the links of one page together, the rest in **Various
+files**. Each link is looked up for its real name, its size and whether the
+server still has it, and the ones that are gone come unticked. A link already in
+your list goes under **Already in the list**, unticked.
 
 **Add to queue** adds the ticked links to the **Main download queue**, as the
 import always did, and **Start** starts the queue as well. An `.ef2` file still

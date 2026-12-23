@@ -18,9 +18,9 @@ adapter and speed limits apply as usual. It solves no challenge: a site that
 still wants one answered refuses again, and MDM says *this site lets only
 browsers through*; Alt+click the link to leave the download to the browser.
 
-The extension works in **Google Chrome**, **Microsoft Edge**, **Brave**,
-**Opera** and **Vivaldi**, in **Firefox** 140 or later, and in **Safari** 17 or
-later on a Mac (see [Safari](#safari-macos)).
+The extension works in **Google Chrome**, **Microsoft Edge**, **Brave**, **Opera**
+and **Vivaldi**, in **Firefox** 140 or later, and in **Safari** 17 or later on a
+Mac (see [Safari](#safari-macos)).
 
 Browsers built on them work too: Chromium and Helium take the extension as
 Chrome does, Brave Origin as Brave does, Zen and LibreWolf as Firefox does. On
@@ -44,8 +44,8 @@ to, and the extension itself.
    opens the steps for loading it without the store; **Don't ask again** stops
    the window.
 
-![Add Mister Download Manager to your browser: each browser found, with a button to its store page](images/help/browser-offer.webp)
-*MDM's own window opens each browser's store page for you.*
+![Add Mister Download Manager to your browser: each browser found, with a button to its store page](images/help/browser-offer.webp) *MDM's
+own window opens each browser's store page for you.*
 
 ### Firefox
 
@@ -60,11 +60,11 @@ window opens that page for you.)
 
 Install the extension from its page in the Chrome Web Store,
 [Mister Download Manager](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp):
-click **Add to Chrome**. In Edge the button is **Get**: Edge first asks to
-**Allow extensions from other stores** (click **Allow**), then **Add
-extension**. The browser keeps it updated. MDM's **Add Mister Download Manager
-to your browser** window opens that page in each browser for you, and Chrome may
-offer it by itself at its next start once MDM is installed.
+click **Add to Chrome**. In Edge the button is **Get**: Edge first asks to **Allow
+extensions from other stores** (click **Allow**), then **Add extension**. The
+browser keeps it updated. MDM's **Add Mister Download Manager to your browser**
+window opens that page in each browser for you, and Chrome may offer it by
+itself at its next start once MDM is installed.
 
 To load it by hand instead (a browser that can't use the store, or a build of
 your own): its files are in the `extension` folder where MDM is installed:
@@ -85,12 +85,12 @@ button to the toolbar to see at a glance whether the browser reaches MDM.
 
 [Helium](https://helium.computer/) installs the extension from the same page in
 the Chrome Web Store: click **Add to Chrome**. Helium fetches extensions through
-its own services, so this works only while they're allowed. If Helium says
-**Extension downloads are disabled**, open `helium://settings/privacy/services`
-(**Settings → Privacy and security → Helium services**), turn on **Allow
-connecting to Helium services** and **Proxy extension downloads and updates**,
-and click **Add to Chrome** again. With those off, load the extension by hand
-instead, as above (`chrome://extensions` works in Helium too).
+its own services, so this works only while they're allowed. If Helium says **Extension
+downloads are disabled**, open `helium://settings/privacy/services` (**Settings
+→ Privacy and security → Helium services**), turn on **Allow connecting to
+Helium services** and **Proxy extension downloads and updates**, and click **Add
+to Chrome** again. With those off, load the extension by hand instead, as above
+(`chrome://extensions` works in Helium too).
 
 MDM's setup registers the helper where Helium looks for it, on Windows, Linux
 and macOS. On Linux and macOS MDM also offers the extension to Helium, through
@@ -130,8 +130,8 @@ works differs from the other browsers:
   starting by itself, and every rule in Options.
 - **A click on a link to a file type MDM takes** goes to MDM. A download the
   page starts by itself (a script, or a link with no file name in its address
-  that the server answers with a file) stays with Safari: use right-click →
-  **Download with Mister Download Manager** for those.
+  that the server answers with a file) stays with Safari: use right-click → **Download
+  with Mister Download Manager** for those.
 - **Not available:** sharing the browser's proxy or VPN, and a download from a
   form.
 
@@ -178,8 +178,8 @@ When you click a download, the extension checks MDM's Options:
   sites (or **On click**), it can't pass your sign-in on, so it leaves those
   sites' downloads to the browser.
 
-![Options, General: Use advanced browser integration and the list of browsers MDM takes downloads from](images/help/options-integration.webp)
-*1 must be on, and 2 your browser ticked.*
+![Options, General: Use advanced browser integration and the list of browsers MDM takes downloads from](images/help/options-integration.webp) *1
+must be on, and 2 your browser ticked.*
 
 When the browser keeps a download, the extension's button says which of these
 left it there, with the file's name, and MDM's log has a line for each one
@@ -208,12 +208,12 @@ download back to the browser.
 
 <!-- steps -->
 
-1. ![Download File Info in MDM for a file clicked in the browser](images/help/catch-file-info.webp)
-   *Click a download link in the browser: Download File Info opens in MDM.*
-2. ![The progress window of a download coming in over several connections](images/help/catch-progress.webp)
-   *Start Download: the progress window shows it coming in.*
-3. ![Download complete, with Open, Open with..., Open folder and Close](images/help/catch-complete.webp)
-   *Download complete: Open the file, or Open folder.*
+1. ![Download File Info in MDM for a file clicked in the browser](images/help/catch-file-info.webp) *Click
+   a download link in the browser: Download File Info opens in MDM.*
+2. ![The progress window of a download coming in over several connections](images/help/catch-progress.webp) *Start
+   Download: the progress window shows it coming in.*
+3. ![Download complete, with Open, Open with..., Open folder and Close](images/help/catch-complete.webp) *Download
+   complete: Open the file, or Open folder.*
 
 Downloads from a private window use that window's cookies, never the normal
 ones, and aren't kept in MDM's list after it closes.
@@ -310,14 +310,13 @@ saved with. A file the site sends through a program's address (`stream.php`,
 `remote_control.php`, `videoplayback`, a bare number) has no name of its own:
 it's named after the page (`The page.mp4`; a title's site name at its end, as in
 `The page | Example`, is left out), or after the `file=` name in its address
-when there is one, with the type its server says it is (MP4, not PHP). With
-**Prefix media file names with the page title** on, a file with a name of its
-own is named after the page, then that name (`The page - clip.mp4`). Click
-**Download** beside one: a stream opens MDM's **Download video from a page**
-window, which reads its qualities (yt-dlp does the work); a file goes to MDM's
-list like any other download. Your cookies for its server, the page as the
-referrer and your browser's User-Agent go with it, as they do for a link you
-click.
+when there is one, with the type its server says it is (MP4, not PHP). With **Prefix
+media file names with the page title** on, a file with a name of its own is
+named after the page, then that name (`The page - clip.mp4`). Click **Download**
+beside one: a stream opens MDM's **Download video from a page** window, which
+reads its qualities (yt-dlp does the work); a file goes to MDM's list like any
+other download. Your cookies for its server, the page as the referrer and your
+browser's User-Agent go with it, as they do for a link you click.
 
 Pieces of a stream (its segments) are never listed. A copy-protected stream
 (DRM: Widevine, PlayReady, FairPlay, as most paid streaming services use) is
@@ -341,28 +340,28 @@ stream (its referrer and origin, else the page as the referrer).
 
 Select part of a page and right-click it for **Download selected links with
 Mister Download Manager**, or right-click the page for **Download all links with
-Mister Download Manager**: the links open in
-**[Link grabber](link-grabber.md)**, sorted into packages, where you tick the
-ones you want. A page with tens of thousands of links works too: the extension
-sends a long list in parts, and Link grabber shows it once they are all in.
+Mister Download Manager**: the links open in **[Link grabber](link-grabber.md)**,
+sorted into packages, where you tick the ones you want. A page with tens of
+thousands of links works too: the extension sends a long list in parts, and Link
+grabber shows it once they are all in.
 
 If MDM can't be reached when you choose one of these, the help page opens at the
 section that explains why.
 
 ## The download button over videos
 
-![The Download video button over a YouTube video in Chrome](images/help/video-button.webp)
-*The button over a video. Drag it where you like; it stays there.*
+![The Download video button over a YouTube video in Chrome](images/help/video-button.webp) *The
+button over a video. Drag it where you like; it stays there.*
 
 Point at a video on a web page and a small tab appears at its top corner: MDM's
 logo and a green **Download video** part, an arrow for its list and **✕** to
 hide it on this video. It follows Windows' light or dark mode. As it appears,
 MDM looks the video up (when MDM is running), and the button then names the best
 quality it found (**1080p**, **4K**). Click it and that quality downloads at
-once, with only its progress window; MDM's main window stays where it is (with
-**Do not start downloading, only add files to the queue** on in Options, it goes
-in the queue instead). Clicking while MDM is still looking works too: it takes
-the best quality as soon as it is known. A video that plays a plain file (not a
+once, with only its progress window; MDM's main window stays where it is (with **Do
+not start downloading, only add files to the queue** on in Options, it goes in
+the queue instead). Clicking while MDM is still looking works too: it takes the
+best quality as soon as it is known. A video that plays a plain file (not a
 stream) needs no look-up: the button shows its picture size and downloads the
 file itself. When nothing could be looked up (MDM wasn't running, yt-dlp isn't
 installed, the page is a playlist, or you send downloads to another MDM), a
@@ -427,9 +426,8 @@ arrow and **✕**. In fullscreen it follows the video when the player allows it.
 - **Turn it off, or see the sites it stays off**: **Options → General →
   Customize MDM Download panels in browsers → Edit...**.
 
-![The Download panels settings: the button on or off, and the sites it never shows on](images/help/download-panels.webp)
-*Options → General → Edit...: turn the button off, or list sites it never shows
-on.*
+![The Download panels settings: the button on or off, and the sites it never shows on](images/help/download-panels.webp) *Options
+→ General → Edit...: turn the button off, or list sites it never shows on.*
 
 The button follows the rest of the integration: it doesn't show when **Use
 advanced browser integration** is off or the browser is unticked.
@@ -445,8 +443,8 @@ When the link redirects, or the page it leads to starts the download by script
 when it starts within ten seconds. **Options → General → Keys...** says so, and
 holds **Also take files the browser would open**.
 
-To keep a site's downloads in the browser for good, use the toolbar button's
-**Never take downloads from**, or add the site to **Don't start downloading
+To keep a site's downloads in the browser for good, use the toolbar button's **Never
+take downloads from**, or add the site to **Don't start downloading
 automatically from the following sites**. To keep a file type in the browser,
 take it off the file types list.
 
@@ -461,8 +459,8 @@ toolbar button shows a red **!**. See
 [The browser and MDM aren't connected](browser-help.md), or run **Options →
 General → Test browser integration...**.
 
-![Options, General with Test browser integration...](images/help/test-integration.webp)
-*Test browser integration... says whether the browser reaches MDM.*
+![Options, General with Test browser integration...](images/help/test-integration.webp) *Test
+browser integration... says whether the browser reaches MDM.*
 
 ## Next steps
 

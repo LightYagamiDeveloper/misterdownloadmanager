@@ -34,14 +34,13 @@ Turn it on in **Options → Remote**, then click **Pair a device...**. Scan the 
 code with the phone's camera, or type the address and the 8-digit code. A code
 works once, for ten minutes.
 
-![Options: Remote, with the address to open, the certificate's fingerprint and the paired devices](images/options-remote.webp)
-*Options → Remote: the address, the certificate's fingerprint and the paired
-devices.*
+![Options: Remote, with the address to open, the certificate's fingerprint and the paired devices](images/options-remote.webp) *Options
+→ Remote: the address, the certificate's fingerprint and the paired devices.*
 
 The first time, the phone's browser warns about the certificate. That is
-expected: MDM made it on your computer, and no public authority knows it.
-**Options → Remote** shows its fingerprint to compare. Add the page to the
-phone's home screen to keep it one tap away.
+expected: MDM made it on your computer, and no public authority knows it. **Options
+→ Remote** shows its fingerprint to compare. Add the page to the phone's home
+screen to keep it one tap away.
 
 ## Only your devices, only at home
 

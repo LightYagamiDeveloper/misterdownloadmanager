@@ -7,11 +7,10 @@ priority: 0.3
 
 ## Report a vulnerability
 
-Use GitHub's private
-**[Report a vulnerability]({{REPO}}/security/advisories/new)** form. Only the
-maintainers can read it. Say what you found, how to reproduce it, and which
-version you used (**Help → About** shows it). Please don't open a public issue
-for security problems.
+Use GitHub's private **[Report a vulnerability]({{REPO}}/security/advisories/new)**
+form. Only the maintainers can read it. Say what you found, how to reproduce it,
+and which version you used (**Help → About** shows it). Please don't open a
+public issue for security problems.
 
 You'll get an answer as soon as possible. A fix is released before the details
 are made public, and you're credited in the advisory and the release notes

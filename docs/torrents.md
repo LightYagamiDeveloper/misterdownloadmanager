@@ -31,24 +31,24 @@ column, and can be queued and scheduled like them.
 
 <!-- steps -->
 
-1. ![Add torrent with a torrent's files as a folder tree, the folder they go to, and Download Now](images/help/torrent-add.webp)
-   *Untick what you don't want, then Download Now.*
-2. ![A torrent's progress window on its Files tab](images/help/torrent-files.webp)
-   *Its progress window: each file and how much of it is here.*
-3. ![The Pieces tab: a square for each piece, filled once it's here](images/help/torrent-pieces.webp)
-   *Pieces: the torrent's map, filling in.*
+1. ![Add torrent with a torrent's files as a folder tree, the folder they go to, and Download Now](images/help/torrent-add.webp) *Untick
+   what you don't want, then Download Now.*
+2. ![A torrent's progress window on its Files tab](images/help/torrent-files.webp) *Its
+   progress window: each file and how much of it is here.*
+3. ![The Pieces tab: a square for each piece, filled once it's here](images/help/torrent-pieces.webp) *Pieces:
+   the torrent's map, filling in.*
 
 You can also paste a magnet link into **Add URL**, or drop a magnet link or a
 `.torrent` file on the drop target (**Tasks → Show drop target**). If a torrent
 is already in the list, MDM says so instead of adding it twice.
 
-A `.torrent` file's web address works too: paste it into **Add URL** or
-**Torrent**, or let the browser hand the download over. MDM fetches the file,
-with the browser's cookies when the browser sent it, and **Add torrent** shows
-what it holds. The browser hands `.torrent` downloads over when `TORRENT` is in
-**Options → File types** and **Open magnet links and .torrent files with Mister
-Download Manager** is on in [Torrent settings](#torrent-settings). `TORRENT` is
-in the list by default; a list you had before it came keeps what it had, so add
+A `.torrent` file's web address works too: paste it into **Add URL** or **Torrent**,
+or let the browser hand the download over. MDM fetches the file, with the
+browser's cookies when the browser sent it, and **Add torrent** shows what it
+holds. The browser hands `.torrent` downloads over when `TORRENT` is in **Options
+→ File types** and **Open magnet links and .torrent files with Mister Download
+Manager** is on in [Torrent settings](#torrent-settings). `TORRENT` is in the
+list by default; a list you had before it came keeps what it had, so add
 `TORRENT` to it yourself. While that setting is off, the browser keeps
 `.torrent` downloads and opens them in your own torrent program, and the
 extension's button says why. **Download with Mister Download Manager** on a link
@@ -90,10 +90,10 @@ usual status, a torrent's window has five tabs:
 
 The tabs stay once the torrent has finished, for as long as it is shared.
 
-The **Speed Limiter** tab of a torrent's window has, besides its download limit,
-**Limit uploading** to a speed of your choice. That limit is kept with the
-torrent: it applies again whenever the torrent runs or shares. A torrent can't
-be held under 16 KBytes/sec either way.
+The **Speed Limiter** tab of a torrent's window has, besides its download limit, **Limit
+uploading** to a speed of your choice. That limit is kept with the torrent: it
+applies again whenever the torrent runs or shares. A torrent can't be held under
+16 KBytes/sec either way.
 
 ## Torrent commands
 
@@ -107,9 +107,9 @@ Right-click a torrent in the list and open **Torrent**:
 - **Reannounce** — asks the torrent's trackers for peers again now, instead of
   waiting for their next round. It works while the torrent runs or is shared.
 - **Add trackers...** — adds trackers, one address a line (`http`, `https` or
-  `udp`). They are kept with the torrent, after the ones it has, and the
-  **Trackers** tab shows them. A tracker on your computer or your local network
-  is refused: MDM never contacts those ([why](torrent-security.md)).
+  `udp`). They are kept with the torrent, after the ones it has, and the **Trackers**
+  tab shows them. A tracker on your computer or your local network is refused:
+  MDM never contacts those ([why](torrent-security.md)).
 - **Download in order** — downloads the torrent's files from their start (see
   below). Click it again to go back to the rarest pieces first.
 - **First and last pieces first** — with **Download in order**, each file's
@@ -147,11 +147,11 @@ for what you want to watch now.
 ## RSS feeds
 
 Many sites publish their new torrents as an RSS or Atom feed. MDM can watch
-feeds, list what they hold, and add the new torrents you want by itself. Choose
-**Tasks → RSS feeds...**, or click the arrow next to **Add Torrent**.
+feeds, list what they hold, and add the new torrents you want by itself. Choose **Tasks
+→ RSS feeds...**, or click the arrow next to **Add Torrent**.
 
-![RSS feeds: the feeds MDM follows and their items](images/help/rss-feeds.webp)
-*RSS feeds, and the rules that pick what to download.*
+![RSS feeds: the feeds MDM follows and their items](images/help/rss-feeds.webp) *RSS
+feeds, and the rules that pick what to download.*
 
 **Feeds** tab:
 
@@ -200,8 +200,8 @@ MB of a feed.
 
 Choose **Tasks → Torrent settings...** (or the arrow next to **Add Torrent**):
 
-![Torrent settings: sharing, limits and what others can see](images/help/torrent-settings.webp)
-*Tasks → Torrent settings...*
+![Torrent settings: sharing, limits and what others can see](images/help/torrent-settings.webp) *Tasks
+→ Torrent settings...*
 
 - **Keep sharing torrents after they finish** — off by default: a finished
   torrent stops, like any download. Turn it on to keep uploading to other peers
@@ -225,19 +225,19 @@ Choose **Tasks → Torrent settings...** (or the arrow next to **Add Torrent**):
   Windows lets only you change that choice: when you turn the setting on and
   Windows still opens them with another program, MDM says which and opens its
   own **Default apps** page, where you set **MAGNET** and **.torrent** to Mister
-  Download Manager. Firefox can keep a choice of its own for magnet links: when
-  **magnet** is listed in its **Settings → General → Applications**, set its
-  action to Mister Download Manager (shown as the default once Windows has it)
-  or to **Always ask**. The setup can turn it on for you. It also decides
-  whether the browser hands `.torrent` downloads to MDM: off, they stay with the
-  browser for your own torrent program, even with `TORRENT` in **Options → File
-  types**. It starts as you chose in the setup; a portable copy, or an MDM
-  updated from an earlier version, starts with it on when your system already
-  opens `.torrent` files with this MDM (or you had ticked it), off otherwise.
-  From then on it stays as you leave it. On Linux it makes MDM your desktop's
-  default app for them; on macOS, their default app (Finder offers MDM in **Open
-  With** for `.torrent` files either way, and a double-click opens them in MDM
-  when no other app is their default).
+  Download Manager. Firefox can keep a choice of its own for magnet links: when **magnet**
+  is listed in its **Settings → General → Applications**, set its action to
+  Mister Download Manager (shown as the default once Windows has it) or to **Always
+  ask**. The setup can turn it on for you. It also decides whether the browser
+  hands `.torrent` downloads to MDM: off, they stay with the browser for your
+  own torrent program, even with `TORRENT` in **Options → File types**. It
+  starts as you chose in the setup; a portable copy, or an MDM updated from an
+  earlier version, starts with it on when your system already opens `.torrent`
+  files with this MDM (or you had ticked it), off otherwise. From then on it
+  stays as you leave it. On Linux it makes MDM your desktop's default app for
+  them; on macOS, their default app (Finder offers MDM in **Open With** for
+  `.torrent` files either way, and a double-click opens them in MDM when no
+  other app is their default).
 
 The same window has the network switches (incoming connections, the port, UPnP,
 the DHT, a SOCKS5 proxy) and the blocklist: see

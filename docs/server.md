@@ -81,9 +81,9 @@ names are refused, so that no web page can reach MDM through a name of its own.
 ## On Unraid
 
 [docker/unraid.xml](../docker/unraid.xml) is a template: copy it to
-`/boot/config/plugins/dockerMan/templates-user/` on the flash drive, then
-**Docker → Add Container** and pick **misterdownloadmanager**. It maps `/config`
-to `appdata`, `/downloads` to a share, the port 8463, and runs as `nobody:users`
+`/boot/config/plugins/dockerMan/templates-user/` on the flash drive, then **Docker
+→ Add Container** and pick **misterdownloadmanager**. It maps `/config` to
+`appdata`, `/downloads` to a share, the port 8463, and runs as `nobody:users`
 (99:100), as Unraid's shares expect. The image must be built first (above), on
 the server or pushed to a registry you use. If the container's log says a folder
 belongs to another user, give it to `nobody:users` once:

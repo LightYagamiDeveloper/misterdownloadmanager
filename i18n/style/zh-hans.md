@@ -1,3 +1,5 @@
+# Chinese (Simplified)
+
 <!--
   How Chinese (Simplified) writes Mister Download Manager: sent with every
   translation request in this language (lingo.style). Learned from reviews in

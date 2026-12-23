@@ -290,11 +290,11 @@ Everything below ships together, in version 0.5.0.
   media list, read only when asked
   ([#171](https://github.com/anefzaoui/misterdownloadmanager/issues/171))
 - ✅ The extension in the
-  [Chrome Web Store](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp):
-  **Add to Chrome** beside **Add to Firefox** on the website, in the help, the
-  FAQ and the README; MDM's **Add Mister Download Manager to your browser**
-  window opens the store in Chrome, Edge, Brave, Opera and Vivaldi, with the
-  manual install as the fallback
+  [Chrome Web Store](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp): **Add
+  to Chrome** beside **Add to Firefox** on the website, in the help, the FAQ and
+  the README; MDM's **Add Mister Download Manager to your browser** window opens
+  the store in Chrome, Edge, Brave, Opera and Vivaldi, with the manual install
+  as the fallback
 - ✅ Themes, the groundwork: every colour and size the controls are drawn with
   comes from one theme, and theme files can change them; the classic look is
   unchanged
@@ -330,8 +330,8 @@ Everything below ships together, in version 0.5.0.
   ([#45](https://github.com/anefzaoui/misterdownloadmanager/issues/45))
 - ✅ A minimized MDM keeps working: queues, the Scheduler, download limits, the
   kill switch and saving the list no longer wait for the window to be restored
-- ✅ Download video: every button fits its text in every language (German
-  **ffmpeg installieren** was cut), right to left too
+- ✅ Download video: every button fits its text in every language (German **ffmpeg
+  installieren** was cut), right to left too
   ([#172](https://github.com/anefzaoui/misterdownloadmanager/issues/172))
 - ✅ The engine tests that failed now and then on a busy computer (a refused
   connection coming back, the learned connection limit, a dead address) wait for
@@ -770,10 +770,9 @@ These ship in the next version.
 - ✅ Bangla: a web page is a **পেজ**, never a পৃষ্ঠা (a book's page) — "এই পেজে",
   "পেজটি", "পেজের ঠিকানা" — and a checksum a **চেকসাম** (thanks to
   [@Seyamalam](https://github.com/Seyamalam))
-- ✅ Bangla: spelled the Bangla Academy way — a link is a **লিংক**, a category a
-  **শ্রেণি**, "already" is **ইতোমধ্যে** and a plural takes **-গুলো**, as the
-  style guide settles them (thanks to
-  [@Seyamalam](https://github.com/Seyamalam))
+- ✅ Bangla: spelled the Bangla Academy way — a link is a **লিংক**, a category a **শ্রেণি**,
+  "already" is **ইতোমধ্যে** and a plural takes **-গুলো**, as the style guide
+  settles them (thanks to [@Seyamalam](https://github.com/Seyamalam))
 - ✅ Bangla: a menu or button's shortcut is its letter in brackets — "ফাইল(&F)",
   "থামান(&T)" — not "&" on a Bangla letter no key can press (thanks to
   [@Seyamalam](https://github.com/Seyamalam))
@@ -1126,8 +1125,8 @@ These ship in the next version.
   5500, older AMD Radeon cards) draws with OpenGL, then with Direct3D 12 on
   Windows' own software renderer (WARP) once OpenGL fails there: it can't start,
   is too old, shows no first window, or MDM freezes inside its driver (read from
-  the freeze report); remembered, **View → Draw with** says why, and choosing
-  **OpenGL** tries it again
+  the freeze report); remembered, **View → Draw with** says why, and choosing **OpenGL**
+  tries it again
   ([#847](https://github.com/anefzaoui/misterdownloadmanager/issues/847))
 - ✅ Chinese, Japanese and Korean: interface text is at least 12 px (the theme's
   `font.cjk`) and is drawn by the same DirectWrite rasterizer as Latin, so it
@@ -1206,18 +1205,17 @@ These ship in the next version.
   connection while it looks the page up or downloads a live stream itself,
   instead of an empty table
   ([#793](https://github.com/anefzaoui/misterdownloadmanager/issues/793))
-- ✅ After the last byte, the progress window says **Verifying… (45%)** or
-  **Merging… (45%)** and the list's Status column, wider by default, **Checking
-  45%** or **Merging 45%** (the whole words in its tip), the bar showing it in
-  the accent colour, no transfer rate and no connection still receiving, and
-  **Finishing…** rather than **Connecting…**; a finished download's map of parts
-  has no gaps
+- ✅ After the last byte, the progress window says **Verifying… (45%)** or **Merging…
+  (45%)** and the list's Status column, wider by default, **Checking 45%** or **Merging
+  45%** (the whole words in its tip), the bar showing it in the accent colour,
+  no transfer rate and no connection still receiving, and **Finishing…** rather
+  than **Connecting…**; a finished download's map of parts has no gaps
   ([#736](https://github.com/anefzaoui/misterdownloadmanager/issues/736))
 - ✅ Windows: the file dragged out of **Download complete** is moved or copied as
   Explorer does it (moved on the same drive or with Shift, copied to another
   drive or with Ctrl), no longer always copied, and its download follows a moved
-  file to its new place; where MDM can't learn the new place, **Open** and
-  **Open folder** say the file was moved elsewhere
+  file to its new place; where MDM can't learn the new place, **Open** and **Open
+  folder** say the file was moved elsewhere
   ([#869](https://github.com/anefzaoui/misterdownloadmanager/issues/869))
 - ✅ Windows: a graphics card whose OpenGL is older than 3.0 and that has no
   Direct3D 12 (Intel's first HD Graphics) no longer draws MDM's windows as
@@ -1316,10 +1314,10 @@ These ship in the next version.
   batch, Link grabber's links) show one summary once all are done, with how many
   finished and which failed, Open folder and Show in list; a single download
   keeps its window
-  ([#766](https://github.com/anefzaoui/misterdownloadmanager/issues/766)).
-  **Snooze** in Download complete keeps it away for 30 minutes, 1 hour, 8 hours
-  or until MDM restarts, and Options → Downloads says until when, with Resume
-  now ([#741](https://github.com/anefzaoui/misterdownloadmanager/issues/741))
+  ([#766](https://github.com/anefzaoui/misterdownloadmanager/issues/766)). **Snooze**
+  in Download complete keeps it away for 30 minutes, 1 hour, 8 hours or until
+  MDM restarts, and Options → Downloads says until when, with Resume now
+  ([#741](https://github.com/anefzaoui/misterdownloadmanager/issues/741))
 - ✅ WinGet in the install steps: the README, the help and the website's download
   page give `winget install AhmedNefzaoui.MisterDownloadManager` and
   `winget upgrade`

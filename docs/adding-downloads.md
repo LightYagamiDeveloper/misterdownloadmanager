@@ -21,9 +21,9 @@ the same window, **Download File Info**, where you choose where the file goes.
 MDM takes `http://`, `https://`, `ftp://`, `ftps://`, `ftpes://` and `magnet:`
 addresses. Anything else gets **Invalid address**.
 
-![Enter new address to download, with the Address box, Use authorization and OK](images/help/add-url.webp)
-*The numbers are the steps above: 3 the address, 4 a login if the server needs
-one, 5 OK.*
+![Enter new address to download, with the Address box, Use authorization and OK](images/help/add-url.webp) *The
+numbers are the steps above: 3 the address, 4 a login if the server needs one, 5
+OK.*
 
 If the address is a video's page (YouTube, Vimeo, TikTok and others), the video
 window opens instead. See [Video downloads](video.md). A magnet link opens **Add
@@ -91,10 +91,10 @@ they are asked for, so their size is unknown until they arrive and they can't be
 resumed: a cut-off download starts again.
 
 **Files that aren't shared with everyone.** Right-click the link in the browser
-and choose **Download with Mister Download Manager**, or use Drive's own
-**Download** button: the extension passes your browser's Google sign-in with the
-download. MDM never asks for or keeps your password. Without a sign-in, MDM says
-the file **needs you to sign in**.
+and choose **Download with Mister Download Manager**, or use Drive's own **Download**
+button: the extension passes your browser's Google sign-in with the download.
+MDM never asks for or keeps your password. Without a sign-in, MDM says the file **needs
+you to sign in**.
 
 **When Drive won't give a file.** Drive limits how often a file can be
 downloaded: after many downloads in a day it answers "too many users have viewed
@@ -139,8 +139,8 @@ File Info**:
   blank when the browser handed the download over with its name and size, since
   MDM didn't need to ask the server.
 
-![Download File Info for a ZIP file: its address, the Compressed category, the folder it goes to, its size, and the Download Later, Start Download and Cancel buttons](images/help/download-file-info.webp)
-*1 the category, 2 where the file goes, 3 start now, 4 or put it in a queue.*
+![Download File Info for a ZIP file: its address, the Compressed category, the folder it goes to, its size, and the Download Later, Start Download and Cancel buttons](images/help/download-file-info.webp) *1
+the category, 2 where the file goes, 3 start now, 4 or put it in a queue.*
 
 Then choose:
 
@@ -149,9 +149,9 @@ Then choose:
 - **Cancel** (or **Esc**) — add nothing.
 
 By default MDM starts downloading while this window is open, so no time is lost
-while you decide. **Cancel** drops what it fetched. You can turn this off in
-**Options → Downloads → Start downloading immediately while displaying "Download
-File Info" dialog**.
+while you decide. **Cancel** drops what it fetched. You can turn this off in **Options
+→ Downloads → Start downloading immediately while displaying "Download File
+Info" dialog**.
 
 If the folder doesn't exist yet, MDM asks **Do you want to create it?** before
 it starts.
@@ -159,25 +159,24 @@ it starts.
 ## Download Later
 
 **Download Later** puts the download in a queue instead of starting it. By
-default MDM asks which one: pick the queue under **Add to queue**, and tick
-**Start the queue now** if you want it to run straight away. **Cancel** leaves
-the download in the list, in no queue.
+default MDM asks which one: pick the queue under **Add to queue**, and tick **Start
+the queue now** if you want it to run straight away. **Cancel** leaves the
+download in the list, in no queue.
 
-To skip that question and always use the **Main download queue**, turn off
-**Options → Downloads → Show queue selection panel on pressing "Download Later"
-button**.
+To skip that question and always use the **Main download queue**, turn off **Options
+→ Downloads → Show queue selection panel on pressing "Download Later" button**.
 
 More about queues in [Queues and the Scheduler](queues-and-scheduler.md).
 
 ## From the clipboard
 
 With **Options → General → Offer to download links copied to the clipboard**
-ticked (it is, unless you turned it off), when you copy a link to a file type in
-**Options → File types** (ZIP, EXE, MP4, PDF and many more), **Download File
-Info** opens with it filled in, ready for **Start Download**. Links to other
-pages are left alone. With **Options → Downloads → Show start download dialog**
-off, the download starts at once instead. Only links copied while MDM runs are
-taken, never one that was already there.
+ticked (it is, unless you turned it off), when you copy a link to a file type in **Options
+→ File types** (ZIP, EXE, MP4, PDF and many more), **Download File Info** opens
+with it filled in, ready for **Start Download**. Links to other pages are left
+alone. With **Options → Downloads → Show start download dialog** off, the
+download starts at once instead. Only links copied while MDM runs are taken,
+never one that was already there.
 
 Copied several links at once, a list or a whole forum post? Choose **Tasks → Add
 batch download from clipboard** (**Ctrl+B**, also in the tray icon's menu). MDM
@@ -214,8 +213,8 @@ For files whose names differ only by a number or a letter, such as
    size 2) and waits in **To** for the last number.
 2. In **Address**, write the address with one asterisk where the number or
    letter changes: `https://example.com/photo*.jpg`.
-3. Under **Replace asterisk to**, choose **Numbers** or **Letters**, then
-   **From** and **To**.
+3. Under **Replace asterisk to**, choose **Numbers** or **Letters**, then **From**
+   and **To**.
 4. For numbers, set **Wildcard size** to the number of digits. With 3, the files
    are `photo001.jpg`, `photo002.jpg` and so on.
 5. If the server needs a login, tick **Use authorization**.
@@ -225,8 +224,8 @@ The downloads go to a queue. As with Download Later, MDM asks which queue unless
 you turn off **Options → Downloads → Show queue selection panel on closing batch
 download dialogs**.
 
-![Batch download: an address with an asterisk, what replaces it, and the first, second and last file](images/help/batch.webp)
-*One asterisk in the address, then numbers or letters from–to.*
+![Batch download: an address with an asterisk, what replaces it, and the first, second and last file](images/help/batch.webp) *One
+asterisk in the address, then numbers or letters from–to.*
 
 ## A list of links
 
@@ -242,8 +241,8 @@ To add every link in a text file:
 3. Untick the addresses you don't want (**Check all** and **Uncheck all** help),
    then click **Add to queue**.
 
-![Link grabber listing the links of a page in packages, with their names, sizes and whether they are online](images/help/link-grabber.webp)
-*Link grabber: untick what you don't want, then Add to queue.*
+![Link grabber listing the links of a page in packages, with their names, sizes and whether they are online](images/help/link-grabber.webp) *Link
+grabber: untick what you don't want, then Add to queue.*
 
 The downloads join the **Main download queue**, ready to start (**Start** starts
 it too). **Tasks → Import → From IDM export file** reads an `.ef2` file, with

@@ -71,8 +71,8 @@ exist, inconsistently used), 3=Good (minor hard-coded values), 4=Excellent
 
 ### 4. Platform Conformance (CRITICAL)
 
-Score against the loaded platform reference(s), including their slop tests.
-**Check for**:
+Score against the loaded platform reference(s), including their slop tests. **Check
+for**:
 
 - **Broken system gestures**: edge-swipe back disabled (iOS), predictive Back
   hijacked (Android)

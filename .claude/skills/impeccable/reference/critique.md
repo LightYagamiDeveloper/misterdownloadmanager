@@ -235,9 +235,9 @@ Present the Nielsen's 10 heuristics scores as a table:
 | 10 | Help and Documentation | ? | |
 | **Total** | | **??/[applicable max]** | **[Rating band]** |
 
-The applicable maximum is 4 times the number of heuristics you actually scored:
-**/40** when all ten apply, **/32** when two are `n/a`. Never print `/40` over a
-partial set.
+The applicable maximum is 4 times the number of heuristics you actually scored: **/40**
+when all ten apply, **/32** when two are `n/a`. Never print `/40` over a partial
+set.
 
 Be honest with scores. A 4 means genuinely excellent. Most real interfaces score
 20-32 out of 40.
@@ -648,9 +648,9 @@ Use plain language. If domain terms are unavoidable, define them inline.
 
 ##### 5. The Visual Noise Floor
 
-**Problem**: Every element has the same visual weight; nothing stands out.
-**Fix**: Establish clear hierarchy: one primary element, 2–3 secondary,
-everything else muted.
+**Problem**: Every element has the same visual weight; nothing stands out. **Fix**:
+Establish clear hierarchy: one primary element, 2–3 secondary, everything else
+muted.
 
 ##### 6. The Inconsistent Pattern
 
@@ -659,8 +659,8 @@ Standardize interaction patterns. Same type of action = same type of UI.
 
 ##### 7. The Multi-Task Demand
 
-**Problem**: Interface requires processing multiple simultaneous inputs (reading
-+ deciding + navigating). **Fix**: Sequence the steps. Let the user do one thing
+**Problem**: Interface requires processing multiple simultaneous inputs (reading +
+deciding + navigating). **Fix**: Sequence the steps. Let the user do one thing
 at a time.
 
 ##### 8. The Context Switch

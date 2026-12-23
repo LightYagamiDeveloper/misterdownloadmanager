@@ -12,8 +12,8 @@ it in, the way it downloads any file.
 
 - Give the video's page address to **Add URL** (**Ctrl+N**). MDM recognises
   video pages and opens the video window, already looking the page up.
-- Or choose **Tasks → Download video from a page...**, paste the address into
-  **Page address** and click **Look up**.
+- Or choose **Tasks → Download video from a page...**, paste the address into **Page
+  address** and click **Look up**.
 
 Any other page address that turns out to be a web page, not a file, is offered
 to the video window too. On a site yt-dlp has no reader of its own for, the
@@ -24,12 +24,12 @@ page names it.
 
 <!-- steps -->
 
-1. ![Download video from a page, with the Page address box and Look up](images/help/video-lookup.webp)
-   *Paste the page's address and click Look up.*
-2. ![The video window after Look up: the qualities with their sizes, Save to, File name and Subtitles](images/help/video-qualities.webp)
-   *Pick a quality, then Download Now.*
-3. ![A video's progress window while yt-dlp brings it in](images/help/video-progress.webp)
-   *It downloads like any other file, in its own row and window.*
+1. ![Download video from a page, with the Page address box and Look up](images/help/video-lookup.webp) *Paste
+   the page's address and click Look up.*
+2. ![The video window after Look up: the qualities with their sizes, Save to, File name and Subtitles](images/help/video-qualities.webp) *Pick
+   a quality, then Download Now.*
+3. ![A video's progress window while yt-dlp brings it in](images/help/video-progress.webp) *It
+   downloads like any other file, in its own row and window.*
 
 ## yt-dlp and ffmpeg
 
@@ -39,9 +39,9 @@ so a cut connection resumes, and uses your proxy settings:
 
 - **yt-dlp** (about 23 MB) looks the page up and finds where the video and its
   sound come from; MDM downloads them
-  ([How a video comes down](#how-a-video-comes-down)). The first time, click
-  **Install yt-dlp**. MDM checks the download against the signature yt-dlp's
-  developers publish before it uses it.
+  ([How a video comes down](#how-a-video-comes-down)). The first time, click **Install
+  yt-dlp**. MDM checks the download against the signature yt-dlp's developers
+  publish before it uses it.
 - **ffmpeg** (about 80 MB) joins a video and its sound when a site keeps them
   apart, which most sites do for the higher qualities, and turns the sound into
   an MP3, Opus or FLAC file. Click **Install ffmpeg** when MDM offers it. MDM
@@ -72,16 +72,16 @@ line too. MDM doesn't update a program you chose: keep it up to date yourself
 (yt-dlp: `yt-dlp -U`, or your package manager). **Use MDM's own copy** goes back
 to the one MDM downloads and checks.
 
-![The video helpers window: yt-dlp and ffmpeg, each with its version and Use another program...](images/help/video-helpers.webp)
-*Helpers...: use your own yt-dlp or ffmpeg instead.*
+![The video helpers window: yt-dlp and ffmpeg, each with its version and Use another program...](images/help/video-helpers.webp) *Helpers...:
+use your own yt-dlp or ffmpeg instead.*
 
 ### A JavaScript runtime for YouTube {#javascript-runtime}
 
 YouTube hides most of a video's qualities behind small puzzles that yt-dlp
 solves with a JavaScript runtime: **Deno**, **Node.js** or **Bun**. Without one,
-the list is short, sometimes only the sound and a low quality, and MDM says so:
-*YouTube needs a JavaScript runtime to list its video qualities*. Other sites
-don't need one.
+the list is short, sometimes only the sound and a low quality, and MDM says so: *YouTube
+needs a JavaScript runtime to list its video qualities*. Other sites don't need
+one.
 
 Install one of them, either works, then look the video up again. MDM finds Deno,
 Node.js (also one installed with nvm) and Bun by itself. If it still says so,
@@ -192,9 +192,8 @@ the language spoken and their translations into English and your interface
 language are listed; sites like YouTube offer a machine translation into every
 language they know.
 
-![The Subtitles list of the video window, with Put them into the video](images/help/video-subtitles.webp)
-*Choose the subtitles; tick Put them into the video to keep them inside the
-file.*
+![The Subtitles list of the video window, with Put them into the video](images/help/video-subtitles.webp) *Choose
+the subtitles; tick Put them into the video to keep them inside the file.*
 
 - Saved beside the video, they get its name and the language: `My video.fr.srt`.
   Players such as VLC and MPV pick them up on their own. With ffmpeg they're
@@ -207,10 +206,10 @@ MDM offers the same choice again for the next video when it has that language.
 
 A site may refuse subtitles when it's asked too often: YouTube does, most of all
 for its translated captions. The video is saved all the same. MDM asks for the
-subtitles once more after 20 seconds, and if they still don't come, the
-**Download complete** window and the download's log say which ones are missing
-and why. Try them again later. When subtitles meant to go inside the video only
-come on that second try, they're saved beside it instead.
+subtitles once more after 20 seconds, and if they still don't come, the **Download
+complete** window and the download's log say which ones are missing and why. Try
+them again later. When subtitles meant to go inside the video only come on that
+second try, they're saved beside it instead.
 
 ## Chapters
 
@@ -233,8 +232,8 @@ Paste the address of a playlist (`youtube.com/playlist?list=…`) or a channel's
 videos (`youtube.com/@name/videos`) and click **Look up**. Instead of one
 video's qualities, the window lists the list's videos, each with its length.
 
-![The video window listing a playlist's videos, each with its length and a box to tick, and one quality for all](images/help/video-playlist.webp)
-*A playlist: every video ticked, one quality for all.*
+![The video window listing a playlist's videos, each with its length and a box to tick, and one quality for all](images/help/video-playlist.webp) *A
+playlist: every video ticked, one quality for all.*
 
 - A playlist is listed whole, as its videos come in: the line above the list
   says how far it is ("Listing the videos: 1,200 of 6,000"). **Stop listing**
@@ -248,17 +247,17 @@ video's qualities, the window lists the list's videos, each with its length.
   all** and **Select none**. Private and deleted videos are greyed out and can't
   be ticked.
 - **Quality** applies to every video: **Best quality**, **Up to** a height (each
-  video at that height, or the nearest below it), **Audio only, original**,
-  **Audio only MP3**, **Audio only OPUS** or **Audio only FLAC**. Without
-  ffmpeg, only the qualities that come with their sound are offered, and no MP3,
-  Opus or FLAC.
+  video at that height, or the nearest below it), **Audio only, original**, **Audio
+  only MP3**, **Audio only OPUS** or **Audio only FLAC**. Without ffmpeg, only
+  the qualities that come with their sound are offered, and no MP3, Opus or
+  FLAC.
 - The videos go into a folder named after the list, inside **Save to**, each
   under its own title.
 
 **Download Now** adds each video as its own download and starts the main queue,
 which runs as many at once as you set in the
-[Scheduler](queues-and-scheduler.md) (**Download N files at the same time**).
-**Later** adds them without starting. Adding more than 500 at once asks first.
+[Scheduler](queues-and-scheduler.md) (**Download N files at the same time**). **Later**
+adds them without starting. Adding more than 500 at once asks first.
 
 MDM lists at most 20,000 videos of one list.
 
@@ -332,8 +331,8 @@ that way, MDM looks it up once more without your cookies, as a private window
 would, and the download's log says so. A private, members' or age-restricted
 video keeps them.
 
-![Options, Sites Logins: Cookies for video sites, From browser: Firefox](images/help/options-logins.webp)
-*Cookies for video sites: off, or a browser and its profile.*
+![Options, Sites Logins: Cookies for video sites, From browser: Firefox](images/help/options-logins.webp) *Cookies
+for video sites: off, or a browser and its profile.*
 
 Sign in to the site in that browser first. MDM never logs or shows the cookies;
 the download's log names only the browser they came from.

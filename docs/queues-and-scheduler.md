@@ -2,9 +2,9 @@
 
 [← Back to docs index](README.md)
 
-A **queue** is a list of downloads that run in order, a few at a time. The
-**Scheduler** starts and stops queues by the clock, and decides what happens
-when a queue is done.
+A **queue** is a list of downloads that run in order, a few at a time. The **Scheduler**
+starts and stops queues by the clock, and decides what happens when a queue is
+done.
 
 ## Queues
 
@@ -47,8 +47,8 @@ Open it with **Scheduler** on the toolbar or **Downloads → Scheduler**.
 Right-clicking a queue and choosing **Schedule** or **Edit queue** opens it on
 that queue.
 
-![The Scheduler: the queues on the left with Download limits, the selected queue's Schedule tab on the right](images/help/scheduler.webp)
-*1 the queues, 2 Download limits, 3 the queue's schedule, 4 its files.*
+![The Scheduler: the queues on the left with Download limits, the selected queue's Schedule tab on the right](images/help/scheduler.webp) *1
+the queues, 2 Download limits, 3 the queue's schedule, 4 its files.*
 
 The queues are on the left, with **Download limits** below them. The right side
 shows the selected queue on two tabs, **Schedule** and **Files in the queue**.
@@ -147,8 +147,7 @@ sudo pmset repeat wakeorpoweron MTWRFSU 22:59:00
   program. **...** picks the file.
 - **Hang up modem when done** — ends a dial-up connection, if you use one.
 - **Exit Mister Download Manager when done**.
-- **Turn off computer when done** — choose **Shut down**, **Sleep** or
-  **Hibernate**.
+- **Turn off computer when done** — choose **Shut down**, **Sleep** or **Hibernate**.
   - MDM first shows a 30-second countdown. **Cancel** stops it; **Turn off now**
     goes ahead at once.
   - **Force processes to terminate** closes programs that would otherwise hold

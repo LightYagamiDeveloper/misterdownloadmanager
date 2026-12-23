@@ -62,8 +62,8 @@ for it): install it with your system's packages or pip.
 | `...-linux-x86_64.AppImage` | Runs on most distributions: make it executable (`chmod +x`) and run it. It updates itself in place (**Help → Check for updates**). |
 | `...-linux-x86_64.tar.gz` | The plain programs, for any distribution. |
 
-![MDM's main window on Ubuntu 24.04's GNOME desktop: the categories and a list of downloads, each with the desktop's icon for its type](images/main-linux.webp)
-*MDM on Ubuntu's GNOME desktop, with the desktop's own file icons.*
+![MDM's main window on Ubuntu 24.04's GNOME desktop: the categories and a list of downloads, each with the desktop's icon for its type](images/main-linux.webp) *MDM
+on Ubuntu's GNOME desktop, with the desktop's own file icons.*
 
 Browser integration is set up by MDM itself at each start (the browsers
 installed then are found); add the extension as in
@@ -73,8 +73,8 @@ installed then are found); add the extension as in
 Dark Mode support and Launch on startup work on GNOME (Ubuntu's), KDE Plasma,
 Xfce and Cinnamon.
 
-![The window that offers the browser extension on Linux: Google Chrome and Mozilla Firefox, each with Add the extension](images/browser-offer-linux.webp)
-*MDM finds the browsers installed and offers each one its extension.*
+![The window that offers the browser extension on Linux: Google Chrome and Mozilla Firefox, each with Add the extension](images/browser-offer-linux.webp) *MDM
+finds the browsers installed and offers each one its extension.*
 
 In a Wayland session the windows go through XWayland or Wayland (below). Not
 there yet on Linux: screen readers (Orca) don't read MDM's windows; browsers
@@ -91,13 +91,13 @@ screen) and hide its window in the notification area. That is GNOME and KDE
 Plasma, which tell X11 programs the screen's scale, and any desktop whose
 screens aren't scaled. On a scaled screen where nothing tells X11 programs the
 scale (Hyprland, labwc, sway and other wlroots compositors), the compositor
-would scale MDM's windows up, blurry, so MDM uses Wayland's own windows there.
-**View → Window system** picks **X11 (XWayland)** or **Wayland** instead, from
-the next start, for every way MDM starts (**Automatic** goes back to MDM's
-choice); `MDM_WAYLAND=1` or `MDM_WAYLAND=0` decides for one start. If the system
-lacks a library X11 windows need (such as libxkbcommon-x11, which the .deb and
-.rpm bring but the AppImage and the tar.gz can't), MDM opens on Wayland instead;
-with no window system it can use, it names what's missing and the command that
+would scale MDM's windows up, blurry, so MDM uses Wayland's own windows there. **View
+→ Window system** picks **X11 (XWayland)** or **Wayland** instead, from the next
+start, for every way MDM starts (**Automatic** goes back to MDM's choice);
+`MDM_WAYLAND=1` or `MDM_WAYLAND=0` decides for one start. If the system lacks a
+library X11 windows need (such as libxkbcommon-x11, which the .deb and .rpm
+bring but the AppImage and the tar.gz can't), MDM opens on Wayland instead; with
+no window system it can use, it names what's missing and the command that
 installs it.
 
 The windows are the ones described in this help, with the desktop's fonts, file
@@ -107,13 +107,12 @@ icons and title bars:
 
 - ![Add URL on Linux, with its address box](images/add-url-linux.webp) *Add
   URL.*
-- ![A download's progress window on Linux: its speed, time left and connections](images/progress-linux.webp)
-  *A download's progress.*
-- ![Add torrent on Linux, with the torrent's files](images/add-torrent-linux.webp)
-  *Add torrent.*
+- ![A download's progress window on Linux: its speed, time left and connections](images/progress-linux.webp) *A
+  download's progress.*
+- ![Add torrent on Linux, with the torrent's files](images/add-torrent-linux.webp) *Add
+  torrent.*
 - ![The Scheduler on Linux](images/scheduler-linux.webp) *The Scheduler.*
-- ![Options on its Connection page, on Linux](images/options-linux.webp)
-  *Options.*
+- ![Options on its Connection page, on Linux](images/options-linux.webp) *Options.*
 
 And on the other desktops it was checked on:
 
@@ -221,8 +220,8 @@ The zips hold the same programs as the setup: the app,
 You can change it at any time in **View → Language**. More in
 [Languages](languages.md).
 
-![The language list on first start: every language with its flag, its own name and its English name](images/help/first-language.webp)
-*Pick your language. View → Language changes it later.*
+![The language list on first start: every language with its flag, its own name and its English name](images/help/first-language.webp) *Pick
+your language. View → Language changes it later.*
 
 ## The video helpers
 
@@ -232,13 +231,13 @@ download them (recommended)** and they download in the background, about 100 MB,
 once. **Not now** leaves them for later: the video window offers them when you
 first need them. More in [Videos](video.md).
 
-![MDM offers yt-dlp and ffmpeg on its first start, with Yes, download them (recommended) and Not now](images/help/first-helpers.webp)
-*Yes downloads both helpers in the background, once.*
+![MDM offers yt-dlp and ffmpeg on its first start, with Yes, download them (recommended) and Not now](images/help/first-helpers.webp) *Yes
+downloads both helpers in the background, once.*
 
 ## The main window
 
-![The main window: the menu bar, the toolbar, the categories on the left and the download list on the right](images/help/main-window.webp)
-*1 the menu bar, 2 the toolbar, 3 the categories, 4 the download list.*
+![The main window: the menu bar, the toolbar, the categories on the left and the download list on the right](images/help/main-window.webp) *1
+the menu bar, 2 the toolbar, 3 the categories, 4 the download list.*
 
 From top to bottom:
 
@@ -248,24 +247,24 @@ From top to bottom:
     show the drop target; import and export the list; exit.
   - **File** — the selected download: **Stop Download**, **Remove**, **Download
     Now**, **Redownload**.
-  - **Downloads** — **Pause All**, **Stop All**, **Delete All Completed**,
-    **Find**, the **Scheduler**, queues, the **Speed Limiter** and **Options**.
-  - **View** — show or hide the categories, sort the list (**Arrange files**),
-    **Dark Mode support**, **Always dark**, **Theme**, **Interface size** (every
-    window larger, 100 % to 200 %; **Ctrl +**, **Ctrl −** and **Ctrl 0** too),
-    **Text** (Windows: smooth or classic letters), **Draw with** (OpenGL, or
-    Direct3D on Windows, Vulkan on Linux, Metal on macOS) and **Language**.
+  - **Downloads** — **Pause All**, **Stop All**, **Delete All Completed**, **Find**,
+    the **Scheduler**, queues, the **Speed Limiter** and **Options**.
+  - **View** — show or hide the categories, sort the list (**Arrange files**), **Dark
+    Mode support**, **Always dark**, **Theme**, **Interface size** (every window
+    larger, 100 % to 200 %; **Ctrl +**, **Ctrl −** and **Ctrl 0** too), **Text**
+    (Windows: smooth or classic letters), **Draw with** (OpenGL, or Direct3D on
+    Windows, Vulkan on Linux, Metal on macOS) and **Language**.
   - **Help** — help pages and tutorials (on the website, in your language when
     it has it), **Keyboard shortcuts**, **Report a problem**, **Check for
     updates**, **About**, **Tell a friend** and **Support MDM** (its creator's
     GitHub Sponsors page: optional, nothing in MDM changes).
-- **Toolbar.** **Add URL**, **Add Torrent**, **Resume**, **Stop**, **Stop All**,
-  **Delete**, **Delete Completed**, **Options**, **Scheduler**, **Start Queue**,
-  **Stop Queue**. The small arrow next to **Add Torrent**, **Start Queue** and
-  **Stop Queue** opens more choices.
-- **Categories** (left). Choose what the list shows: **All Downloads**,
-  **Unfinished**, **Finished** and **Queues**, each with its categories. Drag
-  the gap between the pane and the list to make it wider.
+- **Toolbar.** **Add URL**, **Add Torrent**, **Resume**, **Stop**, **Stop All**, **Delete**, **Delete
+  Completed**, **Options**, **Scheduler**, **Start Queue**, **Stop Queue**. The
+  small arrow next to **Add Torrent**, **Start Queue** and **Stop Queue** opens
+  more choices.
+- **Categories** (left). Choose what the list shows: **All Downloads**, **Unfinished**, **Finished**
+  and **Queues**, each with its categories. Drag the gap between the pane and
+  the list to make it wider.
 - **Download list** (right). One row per download. See
   [The download list](download-list.md).
 
@@ -274,11 +273,11 @@ From top to bottom:
 MDM follows your system: when Windows (or your desktop's light/dark preference
 on Linux and macOS) is set to dark mode, so is MDM. To keep MDM light whatever
 the system does, turn off **View → Dark Mode support**. To keep it dark whatever
-the system does, for example on a desktop that reports no preference, turn on
-**View → Always dark**.
+the system does, for example on a desktop that reports no preference, turn on **View
+→ Always dark**.
 
-![The View menu open, with Dark Mode support and Always dark](images/help/view-dark-mode.webp)
-*1 Dark Mode support follows the system; 2 Always dark keeps MDM dark.*
+![The View menu open, with Dark Mode support and Always dark](images/help/view-dark-mode.webp) *1
+Dark Mode support follows the system; 2 Always dark keeps MDM dark.*
 
 ## Themes
 
@@ -319,19 +318,16 @@ the system does, for example on a desktop that reports no preference, turn on
   greys for structure, emerald fills that always carry near-black text rather
   than white, 6-point corners on every control, and Metro's one-colour icons.
 
-![View → Theme open: Classic, Native, High contrast, Metro, Adwaita, Breeze, Luna, Aero, Aqua and Emerald, and Open themes folder](images/help/view-theme.webp)
-*View → Theme switches at once, keeping the layout.*
+![View → Theme open: Classic, Native, High contrast, Metro, Adwaita, Breeze, Luna, Aero, Aqua and Emerald, and Open themes folder](images/help/view-theme.webp) *View
+→ Theme switches at once, keeping the layout.*
 
 <!-- pictures -->
 
-- ![The main window's toolbar and categories in the Classic theme](images/help/theme-classic.webp)
-  *Classic*
-- ![The main window's toolbar and categories in the High contrast theme](images/help/theme-high-contrast.webp)
-  *High contrast*
-- ![The main window's toolbar and categories in the Adwaita theme](images/help/theme-adwaita.webp)
-  *Adwaita*
-- ![The main window's toolbar and categories in the Breeze theme](images/help/theme-breeze.webp)
-  *Breeze*
+- ![The main window's toolbar and categories in the Classic theme](images/help/theme-classic.webp) *Classic*
+- ![The main window's toolbar and categories in the High contrast theme](images/help/theme-high-contrast.webp) *High
+  contrast*
+- ![The main window's toolbar and categories in the Adwaita theme](images/help/theme-adwaita.webp) *Adwaita*
+- ![The main window's toolbar and categories in the Breeze theme](images/help/theme-breeze.webp) *Breeze*
 
 Each has a light and a dark side: **Dark Mode support** and **Always dark**
 choose between them as before. Theme files you put in the themes folder (**View
@@ -351,21 +347,21 @@ notification area, nor behind the ^ hidden icons — the window minimizes to the
 taskbar instead, so downloads continue and there is a way back. An icon behind ^
 can be clicked to bring the window back, and starting MDM again always does. On
 macOS the window closes into the Dock, as Mac apps' windows do: click MDM's icon
-in the Dock (or in the menu bar) to bring it back, and quit with **Cmd+Q** or
-**Mister Download Manager → Quit**.
+in the Dock (or in the menu bar) to bring it back, and quit with **Cmd+Q** or **Mister
+Download Manager → Quit**.
 
 On Linux this needs a tray, which most desktops have (KDE Plasma, Xfce,
 Cinnamon, Ubuntu's GNOME or GNOME with the AppIndicator extension, waybar's
 tray). On a desktop without one (some tiling window managers), closing the
 window quits MDM, since there would be nowhere to bring it back from.
 
-![MDM's icon in the top bar of Ubuntu's GNOME, its menu open: Open Mister Download Manager, Add new download, Add batch download, Downloads in progress, Speed Limiter, Scheduler, the main queue, Options and Exit](images/tray-linux.webp)
-*The tray icon's menu on Ubuntu's GNOME.*
+![MDM's icon in the top bar of Ubuntu's GNOME, its menu open: Open Mister Download Manager, Add new download, Add batch download, Downloads in progress, Speed Limiter, Scheduler, the main queue, Options and Exit](images/tray-linux.webp) *The
+tray icon's menu on Ubuntu's GNOME.*
 
 - Click the tray icon to bring the window back.
 - Right-click it for **Add new download**, **Add batch download**, **Downloads
-  in progress**, **Speed Limiter**, **Scheduler**, the main download queue,
-  **Options** and **Exit**.
+  in progress**, **Speed Limiter**, **Scheduler**, the main download queue, **Options**
+  and **Exit**.
 - **Downloads in progress** lists the running downloads. Choose one to see its
   progress window.
 
@@ -373,8 +369,8 @@ Minimize hides the main window there too, while **Minimize to the notification
 area** is on in **Options → General**. It is on by default; where the tray has
 no icon, Minimize sends the window to the taskbar instead.
 
-A download's progress window can go there as well, with its Minimize or with its
-**Hide to the notification area** button: a short dash with an arrow down to the
+A download's progress window can go there as well, with its Minimize or with its **Hide
+to the notification area** button: a short dash with an arrow down to the
 corner.
 
 On Windows that button is in the window's title bar, left of Minimize, and in

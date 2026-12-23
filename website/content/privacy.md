@@ -15,8 +15,8 @@ priority: 0.4
 - This **website** counts visits with **Statcounter**, which sets a cookie and
   sees your IP address; it runs only on the website, never in the app.
 - The app talks to **the servers you download from**, to **GitHub** to check for
-  updates when it starts (you can turn that off), and to GitHub again for
-  **yt-dlp and ffmpeg** if you download videos.
+  updates when it starts (you can turn that off), and to GitHub again for **yt-dlp
+  and ffmpeg** if you download videos.
 - **Torrents** are peer to peer: other people in a torrent's swarm see your IP
   address, as with every torrent client.
 - The **browser extension** talks only to Mister Download Manager on your own
@@ -101,9 +101,9 @@ From version 0.5.0, only if you choose them:
   left out.
 - **A torrent IP blocklist**, if you give one: MDM fetches it from the address
   you entered, again every 7 days.
-- **Your own devices, for the remote control.** Off until you turn it on in
-  **Options → Remote**: then MDM answers, over HTTPS on your local network, only
-  the phones and computers you paired with its code.
+- **Your own devices, for the remote control.** Off until you turn it on in **Options
+  → Remote**: then MDM answers, over HTTPS on your local network, only the
+  phones and computers you paired with its code.
 
 The server's country that **Download File Info** and the progress window show
 comes from a table inside MDM: no address is sent anywhere to look it up.
@@ -157,9 +157,9 @@ Vivaldi and Firefox:
   the page's address and its site's cookies.
 - It notes where page loads' redirects started and ended (in memory, for two
   minutes), so MDM gets the address you clicked, not only where it led.
-- A small script in every page notes only the links you click while holding
-  **Alt**, so those downloads stay with the browser; the addresses are kept in
-  memory for a few seconds.
+- A small script in every page notes only the links you click while holding **Alt**,
+  so those downloads stay with the browser; the addresses are kept in memory for
+  a few seconds.
 - Every message to MDM also says which browser it comes from (its name, as the
   browser tells it) and the extension's version.
 - It stores its own settings (paused or not, MDM's file types and excluded
@@ -170,20 +170,19 @@ Vivaldi and Firefox:
   anyone else.
 
 Its permissions, and why: *downloads* to see and hand over downloads; *cookies*
-so signed-in downloads work in MDM; *nativeMessaging* to talk to MDM;
-*contextMenus* for the right-click items; *storage* for its settings;
-*webRequest* to see forms submitted and video streams loaded (it changes
-nothing); *declarativeNetRequestWithHostAccess* (Chrome, Edge and other Chromium
-browsers) to have the files the browser would open (a PDF) downloaded instead,
-for the types MDM takes; in Firefox, *webRequestBlocking* does that; *scripting*
-to read a page's links when you ask, and to add the video button to pages
-already open when the extension is installed; *proxy* to read which proxy the
-browser uses, so downloads taken from a browser behind a VPN or proxy extension
-go through it too, only while you have that switched on in the popup (it never
-changes the browser's proxy; in Firefox it is optional, asked for when you
-switch it on; Chrome and the other Chromium browsers can't make it optional, and
-count it under the access to all sites); access to all sites because downloads
-and videos can come from any site.
+so signed-in downloads work in MDM; *nativeMessaging* to talk to MDM; *contextMenus*
+for the right-click items; *storage* for its settings; *webRequest* to see forms
+submitted and video streams loaded (it changes nothing); *declarativeNetRequestWithHostAccess*
+(Chrome, Edge and other Chromium browsers) to have the files the browser would
+open (a PDF) downloaded instead, for the types MDM takes; in Firefox, *webRequestBlocking*
+does that; *scripting* to read a page's links when you ask, and to add the video
+button to pages already open when the extension is installed; *proxy* to read
+which proxy the browser uses, so downloads taken from a browser behind a VPN or
+proxy extension go through it too, only while you have that switched on in the
+popup (it never changes the browser's proxy; in Firefox it is optional, asked
+for when you switch it on; Chrome and the other Chromium browsers can't make it
+optional, and count it under the access to all sites); access to all sites
+because downloads and videos can come from any site.
 
 ## This website
 

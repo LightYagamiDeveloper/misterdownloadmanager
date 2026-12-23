@@ -1,3 +1,5 @@
+# Latvian
+
 <!--
   How Latvian writes Mister Download Manager: sent with every translation
   request in this language (lingo.style). Learned from reviews in the model's
@@ -15,9 +17,9 @@
 - Use concise noun phrases for labels and column titles. Latvian has no
   articles; omit them, and avoid prepositions unless they clarify the meaning.
   (Faila nosaukums; Statuss)
-- Use natural Latvian progress and status wording rather than copying English
-  -ing forms. Use an ellipsis for an ongoing action; handle changing numbers
-  with Latvian plural forms or a number-neutral construction. (Notiek pārbaude…;
+- Use natural Latvian progress and status wording rather than copying English -ing
+  forms. Use an ellipsis for an ongoing action; handle changing numbers with
+  Latvian plural forms or a number-neutral construction. (Notiek pārbaude…;
   Notiek {n} lejupielādes)
 - Write error messages in natural Latvian. A fragment can follow a colon; retain
   the error placeholder unchanged. (Nevarēja atvērt: {error})

@@ -15,8 +15,8 @@ its open branches and the category or queue you were looking at.
 
 ## Columns
 
-![The download list with its columns: Source, File Name, Q, Size, Status, Time left, Transfer rate and more](images/help/list-columns.webp)
-*Click a column title to sort; its funnel filters.*
+![The download list with its columns: Source, File Name, Q, Size, Status, Time left, Transfer rate and more](images/help/list-columns.webp) *Click
+a column title to sort; its funnel filters.*
 
 | Column | What it shows |
 | --- | --- |
@@ -40,8 +40,8 @@ its open branches and the category or queue you were looking at.
 - **Move a column:** drag its title sideways.
 - **Resize a column:** drag the line between two titles; double-click it to fit
   the column to its contents.
-- **Choose columns:** right-click any column title and tick the ones you want.
-  **Reset columns** in the same menu puts them back as they first were.
+- **Choose columns:** right-click any column title and tick the ones you want. **Reset
+  columns** in the same menu puts them back as they first were.
 
 MDM remembers the columns, their widths and the sort order.
 
@@ -50,8 +50,8 @@ MDM remembers the columns, their widths and the sort order.
 Each column title has a faint funnel. Click it to filter the list by that
 column:
 
-- **Source**, **Q** and **Status** offer a few values to tick, such as only
-  **Error** under **Status**, or only **Not in a queue** under **Q**.
+- **Source**, **Q** and **Status** offer a few values to tick, such as only **Error**
+  under **Status**, or only **Not in a queue** under **Q**.
 - The other columns take text: type a word, and only rows whose cell contains it
   stay.
 
@@ -62,19 +62,18 @@ column title and choose **Clear all filters**. Filters last until you close MDM.
 
 The pane on the left has four branches:
 
-![The Categories pane: All Downloads with a category per file type, Unfinished, Finished and Queues](images/help/list-categories.webp)
-*All Downloads, Unfinished, Finished and Queues, each by category.*
+![The Categories pane: All Downloads with a category per file type, Unfinished, Finished and Queues](images/help/list-categories.webp) *All
+Downloads, Unfinished, Finished and Queues, each by category.*
 
 - **All Downloads** — everything, with a node per category below it.
 - **Unfinished** — downloads that aren't complete yet, by category.
 - **Finished** — complete downloads, by category.
 - **Queues** — each queue; select one to see only its downloads.
 
-Each download falls into a category by its file type: **General**,
-**Compressed**, **Documents**, **Music**, **Programs** or **Video**. Torrents
-have their own **Torrents** category. Each category has its own folder, by
-default inside your Downloads folder (`Downloads\Compressed`, `Downloads\Video`
-and so on; General uses `Downloads` itself).
+Each download falls into a category by its file type: **General**, **Compressed**, **Documents**, **Music**, **Programs**
+or **Video**. Torrents have their own **Torrents** category. Each category has
+its own folder, by default inside your Downloads folder (`Downloads\Compressed`,
+`Downloads\Video` and so on; General uses `Downloads` itself).
 
 Right-click a category for:
 
@@ -91,8 +90,8 @@ Right-click a category for:
   From then on, files of its types go to another category that has them, or to
   General.
 
-![A category's properties: its name, file types and folder](images/help/category-properties.webp)
-*Right-click a category → Properties: its name, file types and folder.*
+![A category's properties: its name, file types and folder](images/help/category-properties.webp) *Right-click
+a category → Properties: its name, file types and folder.*
 
 To bring the built-in categories back as they came, with their names, file types
 and folders, use **Options → Save to → Restore the built-in categories**. Your
@@ -110,8 +109,8 @@ addresses (`.txt`, `.ef2`) to import it. The list is outlined while something
 you can drop is over it. On macOS and Linux, files can be dropped (links from a
 browser only on Windows).
 
-Right-click the list's blank space for **Add new download**, **Select all**,
-**Arrange files**, **Clear all filters** and **Delete All Completed**.
+Right-click the list's blank space for **Add new download**, **Select all**, **Arrange
+files**, **Clear all filters** and **Delete All Completed**.
 
 ## Opening a download
 
@@ -127,10 +126,10 @@ On Windows, drag a finished download from the list onto a folder in Explorer, a
 program (a player, an archive tool) or a chat to drop its file there. Select
 several to drag them all; downloads that haven't finished stay behind. As when
 you drag files in Explorer, a folder on the same drive gets them moved and
-another drive gets copies (hold **Shift** to move them, **Ctrl** to copy them,
-**Alt** for shortcuts). A download follows its moved file: the list and **Open**
-find it in its new place. On macOS and Linux, use **Open folder** and drag the
-file from there.
+another drive gets copies (hold **Shift** to move them, **Ctrl** to copy them, **Alt**
+for shortcuts). A download follows its moved file: the list and **Open** find it
+in its new place. On macOS and Linux, use **Open folder** and drag the file from
+there.
 
 The right-click menu has everything you can do with a download: **Open**, **Open
 with...**, **Open folder**, **Move/Rename**, **Redownload**, **Resume
@@ -151,8 +150,8 @@ tell you how its last attempt went.
   See [Resume a broken download](guide-resume-broken-download.md).
 - **Open** — open the file.
 
-![File Properties: the file's name, address, folder, size, status and description](images/help/properties.webp)
-*File Properties: change the address or the folder of a download.*
+![File Properties: the file's name, address, folder, size, status and description](images/help/properties.webp) *File
+Properties: change the address or the folder of a download.*
 
 **Move/Rename** (**Ctrl+M**) moves or renames the file of a finished download,
 or of one that hasn't started yet. With several downloads selected it asks for a
@@ -180,16 +179,15 @@ is in [Keyboard shortcuts](keyboard-shortcuts.md).
 
 ## Finding a download
 
-Press **Ctrl+F** (or **Downloads → Find**), type part of the name and click
-**Find**. **F3** jumps to the next match. You can also search descriptions and
-addresses. Step by step in
-[Find a download in a long list](guide-find-in-long-list.md).
+Press **Ctrl+F** (or **Downloads → Find**), type part of the name and click **Find**. **F3**
+jumps to the next match. You can also search descriptions and addresses. Step by
+step in [Find a download in a long list](guide-find-in-long-list.md).
 
 Typing the start of a name while the list has the focus jumps to the first
 download whose name starts with it.
 
-![Find file: a name to look for, with where to look](images/help/find.webp)
-*Downloads → Find (Ctrl+F).*
+![Find file: a name to look for, with where to look](images/help/find.webp) *Downloads
+→ Find (Ctrl+F).*
 
 ## Deleting downloads
 
@@ -209,16 +207,16 @@ Click **Yes** to delete, or **No** to keep everything.
 already ticked, for that time only. After a plain **Delete**, MDM remembers your
 answer and ticks the box the same way next time.
 
-After deleting, the next download in the list is selected, so you can press
-**Delete** again.
+After deleting, the next download in the list is selected, so you can press **Delete**
+again.
 
 A download that is running isn't deleted. Stop it first.
 
 **Delete Completed** on the toolbar (or **Downloads → Delete All Completed**)
 removes every finished download from the list, with the same question.
 
-![Confirm deletion of downloads, with Also delete the file from disk](images/help/delete-confirm.webp)
-*Tick Also delete the file from disk only if you want the file gone too.*
+![Confirm deletion of downloads, with Also delete the file from disk](images/help/delete-confirm.webp) *Tick
+Also delete the file from disk only if you want the file gone too.*
 
 ## Next steps
 

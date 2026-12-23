@@ -74,8 +74,7 @@ one row per text, in three columns separated by tabs:
 context source translation
 ```
 
-- **source** is the English text; leave it as it is. Change only
-  **translation**.
+- **source** is the English text; leave it as it is. Change only **translation**.
 - A row with a `#, machine` line above it was translated by machine. When you
   have checked it (and corrected it if needed), delete that `#, machine` line.
   From then on the row is yours: machine translation never replaces it, and a

@@ -36,8 +36,8 @@ when MDM is installed.
    by itself.
 5. On Linux and macOS, MDM sets browser integration up itself each time it
    starts: start MDM once. **Test browser integration** says what went wrong if
-   it couldn't, such as **The helper program the browsers start is missing**:
-   **Set it up** puts it back.
+   it couldn't, such as **The helper program the browsers start is missing**: **Set
+   it up** puts it back.
 6. Restart the browser after setting it up.
 7. **Zen, Helium, Brave Origin or another browser built on Firefox or Chromium,
    as your only browser on Linux or macOS?** Older versions of MDM set browser

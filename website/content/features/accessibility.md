@@ -27,12 +27,11 @@ reader on Linux or macOS, please
 
 ## No mouse needed
 
-The keys are the ones Windows users already know. **Ctrl+N** adds a download,
-**Ctrl+F** finds one, **Enter** opens it and **Alt+Enter** shows its
-**Properties**. **F10** or **Alt** opens the menus, and the underlined letters
-run their items. **Shift+F10** or the **Menu** key opens the selected download's
-menu. **Tab** moves between the **Categories** tree and the list, and the tree
-answers the arrow keys.
+The keys are the ones Windows users already know. **Ctrl+N** adds a download, **Ctrl+F**
+finds one, **Enter** opens it and **Alt+Enter** shows its **Properties**. **F10**
+or **Alt** opens the menus, and the underlined letters run their items. **Shift+F10**
+or the **Menu** key opens the selected download's menu. **Tab** moves between
+the **Categories** tree and the list, and the tree answers the arrow keys.
 
 In dialogs, **Tab** moves between controls, the arrows go through radio groups
 and tab strips, **Ctrl+Tab** changes tabs, and typing a name jumps to it in any
@@ -62,9 +61,9 @@ be set by its text. In dark mode, grey notes and error texts will have the 4.5:1
 contrast WCAG asks for. **View → Theme** adds **High contrast**: black and
 white, a bright accent, every edge drawn, text at 7:1 or more (see
 [themes](/themes.html)). **View → Interface size** will make every window
-larger, from 100 % to 200 % on top of the system's display scale, with **Ctrl
-+**, **Ctrl −** and **Ctrl 0** in any MDM window, as in a browser; a window
-larger than the screen scrolls the rest.
+larger, from 100 % to 200 % on top of the system's display scale, with **Ctrl +**, **Ctrl
+−** and **Ctrl 0** in any MDM window, as in a browser; a window larger than the
+screen scrolls the rest.
 
-![The main window's toolbar and categories in the High contrast theme](images/help/theme-high-contrast.webp)
-*The High contrast theme.*
+![The main window's toolbar and categories in the High contrast theme](images/help/theme-high-contrast.webp) *The
+High contrast theme.*

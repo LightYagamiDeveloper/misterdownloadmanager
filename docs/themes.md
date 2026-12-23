@@ -15,11 +15,11 @@ choose its light or dark side, as for the classic look
 
 The built-in themes are **Classic** (MDM's own look, the default), **Native**
 (your system's accent colour and contrast), **High contrast**, and the style
-themes **Metro**, **Adwaita**, **Breeze**, **Luna**, **Aero**, **Aqua** and
-**Emerald**, each with its own control shapes and icons, and on Windows its own
-title bar. [Getting started](getting-started.md#themes) describes each one; the
-website's [Themes page](https://misterdownloadmanager.com/themes.html) shows
-them all, light and dark.
+themes **Metro**, **Adwaita**, **Breeze**, **Luna**, **Aero**, **Aqua** and **Emerald**,
+each with its own control shapes and icons, and on Windows its own title bar.
+[Getting started](getting-started.md#themes) describes each one; the website's
+[Themes page](https://misterdownloadmanager.com/themes.html) shows them all,
+light and dark.
 
 ## Where theme files go
 
@@ -35,8 +35,8 @@ folder:
 | [Portable copy](portable.md) | `data\themes` beside the program |
 
 Within two seconds a new file shows in **View → Theme**, under the built-in
-themes, by the `name` it gives itself. After you edit a file, pick it again in
-**View → Theme** to see the change.
+themes, by the `name` it gives itself. After you edit a file, pick it again in **View
+→ Theme** to see the change.
 
 A theme can be one file (`harbour.toml`) or a folder of its own
 (`harbour/theme.toml`) when it brings icons.

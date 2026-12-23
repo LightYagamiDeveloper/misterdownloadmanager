@@ -22,19 +22,19 @@ unlocks it through your account, then downloads it with all its connections,
 pause and resume. When the direct link expires, MDM asks the service for a new
 one.
 
-**Download File Info** says which account a link goes through, such as
-**Download through Real-Debrid (your account)**. Untick it to download that one
-link directly. The command line's `get` uses your accounts too, and `--direct`
-skips them.
+**Download File Info** says which account a link goes through, such as **Download
+through Real-Debrid (your account)**. Untick it to download that one link
+directly. The command line's `get` uses your accounts too, and `--direct` skips
+them.
 
 ## Sign in once
 
-**Options → Accounts → Add...** takes **Real-Debrid**, **AllDebrid**,
-**Premiumize** and **Mega-Debrid**. Real-Debrid and AllDebrid sign in with a
-code you confirm in the browser, or with your API token; Premiumize with its API
-key; Mega-Debrid with your user name and password, or an application's API key.
-MDM shows the account's name and whether it is premium. With several accounts, a
-link goes through the first one whose service supports its host.
+**Options → Accounts → Add...** takes **Real-Debrid**, **AllDebrid**, **Premiumize**
+and **Mega-Debrid**. Real-Debrid and AllDebrid sign in with a code you confirm
+in the browser, or with your API token; Premiumize with its API key; Mega-Debrid
+with your user name and password, or an application's API key. MDM shows the
+account's name and whether it is premium. With several accounts, a link goes
+through the first one whose service supports its host.
 
 ## Torrents without peers
 

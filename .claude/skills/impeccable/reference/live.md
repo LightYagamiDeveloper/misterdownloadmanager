@@ -488,12 +488,11 @@ Budget scales with the element's VISUAL weight (count visual children, not DOM
 depth):
 
 - **Leaf / tiny** (button, icon, bare heading): **0 params.**
-- **Small composition** (simple card, labeled input, ≤ ~5 visual children):
-  **0-1**.
+- **Small composition** (simple card, labeled input, ≤ ~5 visual children): **0-1**.
 - **Medium composition** (section, nav cluster, 6-15 children): **target 2**; 1
   if simple.
-- **Large composition** (hero, full region, 16+ children or sub-sections):
-  **target 2-3, up to 4** when independent axes are all authored in CSS.
+- **Large composition** (hero, full region, 16+ children or sub-sections): **target
+  2-3, up to 4** when independent axes are all authored in CSS.
 
 **Hard cap: four** per variant. For named sub-commands, the action reference's
 MUST params are non-negotiable when expressible; respect the cap, no duplicate
@@ -536,8 +535,8 @@ if the dev server lacks HMR. Then poll again immediately.
 
 ### Aborting an in-flight session
 
-If wrap or generation fails after the browser flipped to GENERATING, tell the
-**browser** so its bar resets:
+If wrap or generation fails after the browser flipped to GENERATING, tell the **browser**
+so its bar resets:
 `.claude/skills/impeccable/scripts/impeccable live-poll --reply EVENT_ID error "Short reason"`.
 Never use `live-accept --discard` for this (pure file mutator, browser never
 sees it, bar sticks on dots); `--discard` is only source-side cleanup for a

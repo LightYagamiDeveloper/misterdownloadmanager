@@ -3,21 +3,20 @@
 [← Back to docs index](README.md)
 
 The same list is in MDM under **Help → Keyboard shortcuts**, and the menus show
-each command's keys beside it. On a Mac, **⌘** (Command) takes the place of
-**Ctrl**: **⌘N** adds a download.
+each command's keys beside it. On a Mac, **⌘** (Command) takes the place of **Ctrl**: **⌘N**
+adds a download.
 
 Everything can be done from the keyboard, and MDM works with screen readers
 (such as Narrator and NVDA on Windows): its windows, dialogs and menus tell them
 what each control is and its state, and the download list reads each download's
 name, status and size. The **Categories** pane reads as a tree (each category
 with its count, open or shut, selected or not), the toolbar as a toolbar of
-buttons, the strip under the list as a status bar (NVDA reads it with
-**NVDA+End**), and the menu bar and every right-click menu as menus whose items
-can be run from there. **Tab** goes round the toolbar, the **Categories** tree
-and the download list; in each, the screen reader says the button, category or
-download the keys are on, and follows them as the arrows move. On Linux, screen
-readers (Orca) don't read MDM's windows yet; the keyboard works there as
-everywhere.
+buttons, the strip under the list as a status bar (NVDA reads it with **NVDA+End**),
+and the menu bar and every right-click menu as menus whose items can be run from
+there. **Tab** goes round the toolbar, the **Categories** tree and the download
+list; in each, the screen reader says the button, category or download the keys
+are on, and follows them as the arrows move. On Linux, screen readers (Orca)
+don't read MDM's windows yet; the keyboard works there as everywhere.
 
 ## Adding and finding
 
@@ -56,14 +55,13 @@ everywhere.
 | **Home** / **End** | Select the first / last download |
 | **Tab** / **Shift+Tab** | Move between the toolbar, the Categories tree and the download list |
 
-In the **Categories** tree, **Up** / **Down** choose a node, **Left** /
-**Right** close and open a branch, and **Home** / **End** go to the first / last
-node.
+In the **Categories** tree, **Up** / **Down** choose a node, **Left** / **Right**
+close and open a branch, and **Home** / **End** go to the first / last node.
 
 ## The toolbar
 
-**Tab** reaches the toolbar from the download list (**Shift+Tab** from the
-**Categories** tree).
+**Tab** reaches the toolbar from the download list (**Shift+Tab** from the **Categories**
+tree).
 
 | Keys | What they do |
 | --- | --- |
@@ -108,8 +106,8 @@ A window larger than the screen at a big interface size scrolls.
 | Type a name | Jump to the item that starts with it, in a list or a drop-down |
 | **Delete** | Remove the selected item of a list (a login, an exception, a queue: asks first) |
 
-In **Add URL**'s address and **Download File Info**'s **Save As**, **Up** /
-**Down** go through the addresses and folders used before.
+In **Add URL**'s address and **Download File Info**'s **Save As**, **Up** / **Down**
+go through the addresses and folders used before.
 
 Right-click any text box for **Undo**, **Cut**, **Copy**, **Paste**, **Delete**
 and **Select all**. A read-only value (an address, a path, a version) copies

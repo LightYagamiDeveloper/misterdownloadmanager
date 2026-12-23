@@ -18,17 +18,16 @@ help: torrents.md
 
 Click **Add Torrent** on the toolbar to open a `.torrent` file, or use the arrow
 next to it for **Add magnet link...**. A magnet link pasted into **Add URL**
-works too. Torrents land in the same list as your other downloads, marked
-**Torrent** in the **Source** column, and go into queues and the Scheduler like
-them.
+works too. Torrents land in the same list as your other downloads, marked **Torrent**
+in the **Source** column, and go into queues and the Scheduler like them.
 
 The torrent engine is written in Rust, and every piece is checked against the
 torrent's fingerprint, so a peer can't slip in altered data.
 
 ## Only the files you want
 
-![Add torrent with a torrent's files as a folder tree, the folder they go to, and Download Now](images/help/torrent-add.webp)
-*Untick what you don't want, then Download Now.*
+![Add torrent with a torrent's files as a folder tree, the folder they go to, and Download Now](images/help/torrent-add.webp) *Untick
+what you don't want, then Download Now.*
 
 **Add torrent** shows the torrent's files as a folder tree. Untick what you
 don't need; **Selected** shows how many files and how much data are left.
@@ -54,9 +53,9 @@ see.
 
 - **Download in order**, to watch a video while it downloads, with each file's
   first and last pieces early. Other torrents fetch the rarest pieces first.
-- **Torrent commands** in the right-click menu: **Recheck files**,
-  **Reannounce**, **Add trackers...** and **Copy magnet link**. Files can be
-  ticked and unticked while it runs.
+- **Torrent commands** in the right-click menu: **Recheck files**, **Reannounce**, **Add
+  trackers...** and **Copy magnet link**. Files can be ticked and unticked while
+  it runs.
 - **Limits**: stop sharing at a share ratio or after some minutes, and cap what
   torrents send, all together or one by one.
 - **The network is yours to choose**: incoming connections, UPnP, a fixed port,

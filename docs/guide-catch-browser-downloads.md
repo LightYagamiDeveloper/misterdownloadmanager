@@ -20,12 +20,12 @@ Once it is set up, a download link goes like this:
 
 <!-- steps -->
 
-1. ![Download File Info in MDM for a file clicked in the browser](images/help/catch-file-info.webp)
-   *Click a download link in the browser: Download File Info opens in MDM.*
-2. ![The progress window of a download coming in over several connections](images/help/catch-progress.webp)
-   *Start Download: the progress window shows it coming in.*
-3. ![Download complete, with Open, Open with..., Open folder and Close](images/help/catch-complete.webp)
-   *Download complete: Open the file, or Open folder.*
+1. ![Download File Info in MDM for a file clicked in the browser](images/help/catch-file-info.webp) *Click
+   a download link in the browser: Download File Info opens in MDM.*
+2. ![The progress window of a download coming in over several connections](images/help/catch-progress.webp) *Start
+   Download: the progress window shows it coming in.*
+3. ![Download complete, with Open, Open with..., Open folder and Close](images/help/catch-complete.webp) *Download
+   complete: Open the file, or Open folder.*
 
 ## In Firefox
 
@@ -81,8 +81,8 @@ You don't need to start MDM first: if it isn't running, it starts by itself.
 - **One browser only:** **Options → General → Capture downloads from the
   following browsers**. Untick the ones MDM should leave alone.
 
-![Options, File types: the file types MDM takes from the browser, and the sites it leaves alone](images/help/catch-file-types.webp)
-*1 the file types MDM takes, 2 the sites it leaves to the browser.*
+![Options, File types: the file types MDM takes from the browser, and the sites it leaves alone](images/help/catch-file-types.webp) *1
+the file types MDM takes, 2 the sites it leaves to the browser.*
 
 Everything MDM doesn't take stays with the browser.
 

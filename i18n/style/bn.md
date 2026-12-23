@@ -1,3 +1,5 @@
+# Bangla
+
 <!--
   How Bangla writes Mister Download Manager: sent with every translation request
   in this language (lingo.style). Written from a native speaker's review of the

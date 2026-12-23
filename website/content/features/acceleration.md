@@ -16,11 +16,11 @@ help: connections-and-speed.md
 
 ## No connection sits idle
 
-MDM opens 8 connections by default, and you can set anything from 1 to 32 in
-**Options → Connection**. When a connection finishes its part, it takes over
-half of the largest part still left, so the work is shared out again and again
-until the file is done. A connection that falls far behind the others is dropped
-and opened again.
+MDM opens 8 connections by default, and you can set anything from 1 to 32 in **Options
+→ Connection**. When a connection finishes its part, it takes over half of the
+largest part still left, so the work is shared out again and again until the
+file is done. A connection that falls far behind the others is dropped and
+opened again.
 
 The progress window draws it as it happens: a bar of the whole file with each
 connection's start and progress, and a table with what every connection is doing
@@ -35,9 +35,9 @@ run, the method and the raw data.
 
 More connections help only where a server sends each one at a limited speed.
 Most servers allow a few connections per address, and MDM notices when one says
-no: it stops asking that server for more and lists what it learned under
-**Exceptions** in **Options → Connection**. You can set a number for a server
-yourself there too.
+no: it stops asking that server for more and lists what it learned under **Exceptions**
+in **Options → Connection**. You can set a number for a server yourself there
+too.
 
 ## More than 32, if you want them
 

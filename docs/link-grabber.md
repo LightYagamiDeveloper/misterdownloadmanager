@@ -33,10 +33,9 @@ you tick the ones to download. MDM can then extract the archives it downloaded
 - **Click'n'Load** buttons on link sites, once you turn it on. See
   [Click'n'Load](#clicknload).
 
-A magnet link shows as **Magnet link** and isn't looked up: once you click
-**Start** or **Add to queue**, MDM finds the torrent's files and adds it with
-all of them, in the package's folder (or the **Torrents** folder when the
-package has none).
+A magnet link shows as **Magnet link** and isn't looked up: once you click **Start**
+or **Add to queue**, MDM finds the torrent's files and adds it with all of them,
+in the package's folder (or the **Torrents** folder when the package has none).
 
 Links that come while the window is open join the ones already there. A link
 that is already in the window isn't added twice. A link that is already in your
@@ -227,9 +226,9 @@ When something goes wrong, nothing but the archive is left behind.
 
 The download's log (hover over it in the list) says what happened: **Extracted
 12 files to …**, or why not, for example **Couldn't extract movie.7z.001: volume
-3 of it is missing**. An encrypted archive without its password opens the
-**Archive password** window. Type the password and click **Extract**, or
-**Cancel** to leave the archive as it is.
+3 of it is missing**. An encrypted archive without its password opens the **Archive
+password** window. Type the password and click **Extract**, or **Cancel** to
+leave the archive as it is.
 
 ## Next steps
 

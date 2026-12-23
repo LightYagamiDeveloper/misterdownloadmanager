@@ -1,3 +1,5 @@
+# Uzbek
+
 <!--
   How Uzbek writes Mister Download Manager: sent with every translation request
   in this language (lingo.style). Learned from reviews in the model's knowledge,
@@ -11,8 +13,8 @@
   oling; Menu item: Yuklab olish)
 - Use concise noun or action phrases for button labels. Prefer a clear action
   over a vague label. (Saqlash; Yuklab olishni bekor qilish)
-- Write check box labels as the setting or action they control, usually with an
-  -ish form. Do not add a full sentence unless needed for clarity. (Yuklab olish
+- Write check box labels as the setting or action they control, usually with an -ish
+  form. Do not add a full sentence unless needed for clarity. (Yuklab olish
   tugagach, kompyuterni o‘chirish)
 - Ask confirmation questions directly and politely. Name the action so the user
   knows what they are confirming. (Yuklab olishni bekor qilmoqchimisiz?)

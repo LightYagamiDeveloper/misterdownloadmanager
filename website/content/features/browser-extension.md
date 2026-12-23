@@ -35,8 +35,8 @@ reached at all, the download stays with the browser, so nothing is lost.
 Right-click a link, a picture, a video or a sound and choose **Download with
 Mister Download Manager**: MDM downloads it whatever its type.
 
-![The Download video button over a YouTube video in Chrome](images/help/video-button.webp)
-*The button over a video. Drag it along the edge; it stays where you put it.*
+![The Download video button over a YouTube video in Chrome](images/help/video-button.webp) *The
+button over a video. Drag it along the edge; it stays where you put it.*
 
 Point at a video and a small **Download video** button appears at its edge. It
 opens MDM's **Download video from a page** window with the qualities on offer

@@ -280,10 +280,10 @@ the board, the action, the stamp and links, not to paragraphs or headings.
 
 ## Typography
 
-**Display Font:** Archivo, variable width, condensed (with Segoe UI, system-ui)
-**Body Font:** Archivo at normal width (with Segoe UI, system-ui; Tahoma and
-Noto Sans Arabic for Arabic and Persian) **Label/Mono Font:** Cascadia Mono
-(with Consolas, SF Mono) for code and the barcode's human-readable line
+**Display Font:** Archivo, variable width, condensed (with Segoe UI, system-ui) **Body
+Font:** Archivo at normal width (with Segoe UI, system-ui; Tahoma and Noto Sans
+Arabic for Arabic and Persian) **Label/Mono Font:** Cascadia Mono (with
+Consolas, SF Mono) for code and the barcode's human-readable line
 
 **Character:** One self-hosted grotesk does everything, by its width axis:
 narrowed to about 68-80% and heavy for headlines, stamps and field names, normal

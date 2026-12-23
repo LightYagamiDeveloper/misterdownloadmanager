@@ -24,9 +24,9 @@ other sites work. With the
 opens the same window.
 
 The list shows each quality with its size, best first, and the sound alone at
-the end. Check **Save to** and **File name**, then click **Download Now**, or
-**Later** to put it in the list for later. The video gets its own row and
-progress window, like any other download.
+the end. Check **Save to** and **File name**, then click **Download Now**, or **Later**
+to put it in the list for later. The video gets its own row and progress window,
+like any other download.
 
 ## Two helpers, checked before use
 
@@ -53,8 +53,8 @@ working. MDM doesn't update yt-dlp on its own yet;
 
 <!--@coming 0.5-->
 
-![The video window listing a playlist's videos, each with its length and a box to tick, and one quality for all](images/help/video-playlist.webp)
-*A playlist: every video ticked, one quality for all.*
+![The video window listing a playlist's videos, each with its length and a box to tick, and one quality for all](images/help/video-playlist.webp) *A
+playlist: every video ticked, one quality for all.*
 
 - **Playlists and channels**: paste a playlist's or a channel's address and the
   window lists its videos, all ticked. One quality applies to all of them, and

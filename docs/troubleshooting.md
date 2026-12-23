@@ -35,11 +35,10 @@ server's answers and errors.
    browser. See [Browser integration](browser-integration.md).
 7. If it says **the site sent a web page instead of the file**, the link led to
    the site's own page: a file host's countdown, a captcha, a **Download**
-   button to press, or a sign-in. MDM never saves that page as your file. Click
-   **Open in browser** in the download's progress window (or open the link
-   yourself), finish there, and when the browser starts the real download, MDM's
-   extension hands it to MDM. Without the extension, let the browser download
-   it.
+   button to press, or a sign-in. MDM never saves that page as your file. Click **Open
+   in browser** in the download's progress window (or open the link yourself),
+   finish there, and when the browser starts the real download, MDM's extension
+   hands it to MDM. Without the extension, let the browser download it.
 
 ## A download starts over instead of resuming
 
@@ -88,9 +87,8 @@ extension's toolbar button says why it couldn't reach MDM; see
 - **Daily** starts only on the ticked days. **Once at** starts only on that
   date.
 - A computer that is asleep doesn't run anything until it wakes, unless the
-  queue has **Wake the computer to run this queue** ticked (on Windows it needs
-  **Allow wake timers** in the power plan; the Scheduler says when it's off).
-  See
+  queue has **Wake the computer to run this queue** ticked (on Windows it needs **Allow
+  wake timers** in the power plan; the Scheduler says when it's off). See
   [Wake the computer to run a queue](queues-and-scheduler.md#wake-the-computer-to-run-a-queue).
 
 ## A video won't download
@@ -108,19 +106,19 @@ answers in about three minutes, MDM gives up; try again later, or use the
 
 Task Manager shows several figures, and they mean different things:
 
-- **Memory** (on the Processes tab) is what MDM holds for itself alone, its
-  *private working set*. With the window open and nothing downloading, that is
-  about 70 MB.
+- **Memory** (on the Processes tab) is what MDM holds for itself alone, its *private
+  working set*. With the window open and nothing downloading, that is about 70
+  MB.
 - **Working set** (Details tab, add the column) adds memory shared with other
   programs. MDM draws its windows with the graphics card, so the graphics
   driver's memory counts here too, about 120 MB in all.
 - **Commit size** is memory MDM has reserved, whether in use or not.
 
-Closed to the notification area, MDM gives its memory back to Windows:
-**Memory** drops to under 10 MB within seconds and stays low while it waits.
-Downloads, queues and the scheduler go on as before. The list of every language
-(**View → Language**) loads fonts for every script while it's open; MDM lets
-them go when it closes.
+Closed to the notification area, MDM gives its memory back to Windows: **Memory**
+drops to under 10 MB within seconds and stays low while it waits. Downloads,
+queues and the scheduler go on as before. The list of every language (**View →
+Language**) loads fonts for every script while it's open; MDM lets them go when
+it closes.
 
 ## The text is too small or blurry
 
@@ -156,9 +154,9 @@ Exit**) and start it again. Choosing the first one goes back the same way.
 - If Direct3D, Vulkan or Metal can't start on your graphics card (no driver for
   it, some virtual machines), or its first window doesn't show within 10 seconds
   of its own (the time MDM spends loading your list and its icons doesn't count,
-  however slow the computer is just after it starts), MDM draws with OpenGL, and
-  **View → Draw with** says so and why. Choosing it again tries it again at the
-  next start.
+  however slow the computer is just after it starts), MDM draws with OpenGL, and **View
+  → Draw with** says so and why. Choosing it again tries it again at the next
+  start.
 - On Linux, Vulkan needs your graphics card's Vulkan driver: Mesa's
   (`mesa-vulkan-drivers` on Ubuntu and Debian, `vulkan-radeon` or `vulkan-intel`
   on Arch) for AMD and Intel, NVIDIA's own driver for NVIDIA.
@@ -167,9 +165,9 @@ Exit**) and start it again. Choosing the first one goes back the same way.
   virtual machine without a graphics driver). It works, but keeps the processor
   busier while a window changes.
 - On Windows, when OpenGL fails on a card without Direct3D 12, MDM draws with
-  Direct3D on Microsoft's software renderer (WARP) from the next start, and
-  **View → Draw with** says why: OpenGL couldn't start, it is too old to draw
-  MDM (older than 3.0, such as Intel's first HD Graphics, whose OpenGL 2.1 drew
+  Direct3D on Microsoft's software renderer (WARP) from the next start, and **View
+  → Draw with** says why: OpenGL couldn't start, it is too old to draw MDM
+  (older than 3.0, such as Intel's first HD Graphics, whose OpenGL 2.1 drew
   MDM's windows as garbage), its first window didn't show within 10 seconds, or
   MDM froze inside the graphics driver while OpenGL showed a frame (the older
   Intel HD Graphics and AMD Radeon cards' drivers did). Choosing **OpenGL**
@@ -281,8 +279,8 @@ restarts MDM; your list, settings and downloads stay as they are:
 | Linux, another package manager's package (pacman, ...) | Nothing: the window says so, and your system's updates bring the new version. |
 
 MDM installs an update only when the release's list of checksums is signed by
-MDM's release key and the file matches it; anything else is refused, and
-**Download** opens the
+MDM's release key and the file matches it; anything else is refused, and **Download**
+opens the
 [Releases](https://github.com/anefzaoui/misterdownloadmanager/releases) page
 instead. Updating this way starts with version 0.2.1: earlier versions open the
 Releases page.
@@ -294,8 +292,8 @@ changed. This starts with the AppImage of the version after 0.2.4.
 
 **Help → About Mister Download Manager** shows the version you have.
 
-![About Mister Download Manager: its version, licence and links](images/help/about-updates.webp)
-*Help → About: the version you have.*
+![About Mister Download Manager: its version, licence and links](images/help/about-updates.webp) *Help
+→ About: the version you have.*
 
 ## Reporting a problem
 
