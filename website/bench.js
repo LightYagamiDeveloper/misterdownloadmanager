@@ -70,7 +70,7 @@
   // One small chart per scenario: every run as a dot, the box from Q1 to Q3, the median labelled.
   function drawScenarios() {
     var grid = root.querySelector("[data-bench-grid]");
-    grid.innerHTML = "";
+    grid.replaceChildren();
     var p = palette();
     data.scenarios.forEach(function (sc) {
       var card = el("article", "bench-card");
@@ -84,13 +84,13 @@
         cmp.appendChild(el("span", "bench-badge", t("Being re-measured")));
       } else if (a && b) {
         var r = a.median / b.median;
-        cmp.innerHTML = r >= 1
-          ? t("{ratio} faster").replace("{ratio}", "<b>" + r.toFixed(2) + "×</b>")
-          : t("{ratio} slower").replace("{ratio}", "<b>" + (1 / r).toFixed(2) + "×</b>");
+        var parts = t(r >= 1 ? "{ratio} faster" : "{ratio} slower").split("{ratio}");
+        cmp.append(parts[0], el("b", null, (r >= 1 ? r : 1 / r).toFixed(2) + "×"), parts[1] || "");
         if (metric === "e2e_ms" && sc.compare) {
-          cmp.innerHTML += ' <span title="95% bootstrap interval of the ratio of medians; two-sided Mann–Whitney U">(' +
-            sc.compare.ratio_ci95[0].toFixed(2) + "–" + sc.compare.ratio_ci95[1].toFixed(2) +
-            ", p=" + sc.compare.mann_whitney_p + ")</span>";
+          var ci = el("span", null, "(" + sc.compare.ratio_ci95[0].toFixed(2) + "–" + sc.compare.ratio_ci95[1].toFixed(2) +
+            ", p=" + sc.compare.mann_whitney_p + ")");
+          ci.title = "95% bootstrap interval of the ratio of medians; two-sided Mann–Whitney U";
+          cmp.append(" ", ci);
         }
       }
       head.appendChild(cmp);
@@ -114,7 +114,7 @@
       var stats = clients.map(function (c) { return sc.clients[c].stats[metric]; });
       var far = clients.map(function (c) { return Math.max.apply(null, values(sc, c, metric).concat([0])); });
       onView(box, function () {
-      var chart = echarts.init(box, null, { renderer: "svg" });
+      var chart = window.echarts.init(box, null, { renderer: "svg" });
       charts.push(chart);
       chart.setOption(motion({
         grid: { left: 44, right: 70, top: 8, bottom: 26 },
@@ -204,7 +204,7 @@
       });
     });
     onView(box, function () {
-    var chart = echarts.init(box, null, { renderer: "svg" });
+    var chart = window.echarts.init(box, null, { renderer: "svg" });
     charts.push(chart);
     var names = { startup_ms: "Startup (command → first request)", transfer_ms: "Transfer (first request → last byte)",
                   finish_ms: "Finish (last byte → file ready)" };
@@ -236,7 +236,7 @@
       return data.scenarios.map(function (s) { var st = s.clients[c].stats[m]; return st ? st.median : null; });
     };
     onView(box, function () {
-    var chart = echarts.init(box, null, { renderer: "svg" });
+    var chart = window.echarts.init(box, null, { renderer: "svg" });
     charts.push(chart);
     var first = function (i) { return i * 80; }, second = function (i) { return 600 + i * 80; };
     chart.setOption(motion({
@@ -266,7 +266,7 @@
 
   function drawTable() {
     var tb = root.querySelector("[data-bench-table] tbody");
-    tb.innerHTML = "";
+    tb.replaceChildren();
     data.scenarios.forEach(function (sc) {
       ["IDM", "MDM"].forEach(function (c, k) {
         var st = sc.clients[c].stats;

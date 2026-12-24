@@ -9,8 +9,8 @@
 
 <p align="center">🌐 <a href="https://misterdownloadmanager.com"><b>misterdownloadmanager.com</b></a>: the official website, with the downloads, help and news</p>
 
-> **This repository** is a derived copy of Mister Download Manager, the
-> original project by **Ahmed Nefzaoui**:
+> **This repository** is a derived copy of Mister Download Manager, the original
+> project by **Ahmed Nefzaoui**:
 > <https://github.com/anefzaoui/misterdownloadmanager> (upstream). The official
 > website, releases and binaries are the upstream ones; this copy carries local
 > changes (security, CI, dependencies) and `main` may be out of sync.
@@ -97,9 +97,10 @@
 | Open source | **Yes** (GPL) | No |
 <!-- compare:end -->
 
-Nothing new to learn: the toolbar, the categories, the list of downloads, the progress window and
-the browser button are where you expect them. Measured on the same computer, same files, both
-programs at their default settings ([how we measured](#the-benchmark-in-detail)).
+Nothing new to learn: the toolbar, the categories, the list of downloads, the
+progress window and the browser button are where you expect them. Measured on
+the same computer, same files, both programs at their default settings
+([how we measured](#the-benchmark-in-detail)).
 
 ## Download
 
@@ -109,8 +110,9 @@ programs at their default settings ([how we measured](#the-benchmark-in-detail))
   <a href="https://github.com/anefzaoui/misterdownloadmanager/releases/latest"><img src="https://img.shields.io/badge/Download%20for-Linux-2a78d6?style=flat-square&logo=linux&logoColor=white" alt="Download for Linux" height="34"></a>
 </p>
 
-On the [download page](https://github.com/anefzaoui/misterdownloadmanager/releases/latest), pick
-one:
+On the
+[download page](https://github.com/anefzaoui/misterdownloadmanager/releases/latest),
+pick one:
 
 | File | Choose it when |
 | --- | --- |
@@ -121,28 +123,30 @@ one:
 | `...-setup-x86.exe`, `...-portable-x86.zip`, `...-x86.zip` | The same three for **32-bit Windows 10**. There, choose your own ffmpeg in **Helpers** for the best video qualities: none is built for it that MDM can check. |
 | `...-extension-chromium.zip` | You want to add the browser extension by hand (Chrome, Edge, Brave, Opera, Vivaldi). From the stores is easier: [Add to Chrome](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp), [Add to Firefox](https://addons.mozilla.org/firefox/addon/mister-download-manager/). |
 
-The ARM64 and 32-bit files come with every release after 0.5.2; **Check for updates** keeps each
-copy on its own processor's files.
+The ARM64 and 32-bit files come with every release after 0.5.2; **Check for
+updates** keeps each copy on its own processor's files.
 
-> [!NOTE]
-> Windows may say *"Windows protected your PC"* the first time, because this early version isn't
-> code-signed yet. Click **More info**, then **Run anyway**.
+> [!NOTE] Windows may say *"Windows protected your PC"* the first time, because
+> this early version isn't code-signed yet. Click **More info**, then **Run
+> anyway**.
 
-Or with [WinGet](https://learn.microsoft.com/windows/package-manager/winget/), Windows' package
-manager: in a terminal, the first line installs MDM and the second updates it.
+Or with [WinGet](https://learn.microsoft.com/windows/package-manager/winget/),
+Windows' package manager: in a terminal, the first line installs MDM and the
+second updates it.
 
-```
+```text
 winget install AhmedNefzaoui.MisterDownloadManager
 winget upgrade AhmedNefzaoui.MisterDownloadManager
 ```
 
 ### On Linux
 
-MDM runs on Linux too, tested on Ubuntu 24.04, Debian 12 and Fedora with GNOME, KDE Plasma, Xfce
-and Cinnamon, on X11 and in Wayland sessions: the tray, dark mode, browser integration (Ubuntu's
-Snap Firefox included) and the packages' installs. Not there yet: screen readers (Orca) don't
-read its windows, and Flatpak browsers can't reach it ([more](docs/getting-started.md#on-linux)).
-Up to version 0.2.4, the files' names end in `-experimental`.
+MDM runs on Linux too, tested on Ubuntu 24.04, Debian 12 and Fedora with GNOME,
+KDE Plasma, Xfce and Cinnamon, on X11 and in Wayland sessions: the tray, dark
+mode, browser integration (Ubuntu's Snap Firefox included) and the packages'
+installs. Not there yet: screen readers (Orca) don't read its windows, and
+Flatpak browsers can't reach it ([more](docs/getting-started.md#on-linux)). Up
+to version 0.2.4, the files' names end in `-experimental`.
 
 | File | For |
 | --- | --- |
@@ -161,10 +165,11 @@ Up to version 0.2.4, the files' names end in `-experimental`.
 
 ### On a Mac? Be the first to try it
 
-Fresh builds for **macOS** (Apple Silicon and Intel) are on the same download page, marked
-`-experimental`: we haven't tried them on a Mac ourselves yet. Give them a go and
-[tell us how it went](https://github.com/anefzaoui/misterdownloadmanager/issues/new/choose); you'll
-help make them as solid as the Windows and Linux versions.
+Fresh builds for **macOS** (Apple Silicon and Intel) are on the same download
+page, marked `-experimental`: we haven't tried them on a Mac ourselves yet. Give
+them a go and
+[tell us how it went](https://github.com/anefzaoui/misterdownloadmanager/issues/new/choose);
+you'll help make them as solid as the Windows and Linux versions.
 
 | File | For |
 | --- | --- |
@@ -173,9 +178,9 @@ help make them as solid as the Windows and Linux versions.
 
 ## 🌍 In your language
 
-Every language Windows 11 offers, **86 in all**. MDM asks on its first start, and you can change
-it any time in **View → Language**. Arabic, Hebrew, Persian, Urdu and Uyghur get a fully mirrored,
-right-to-left window.
+Every language Windows 11 offers, **86 in all**. MDM asks on its first start,
+and you can change it any time in **View → Language**. Arabic, Hebrew, Persian,
+Urdu and Uyghur get a fully mirrored, right-to-left window.
 
 <!-- languages:start -->
 <p align="center">
@@ -299,47 +304,60 @@ right-to-left window.
 
 ## What it does
 
-- **Speeds up every download** by fetching parts of the file at the same time, and keeps
-  re-balancing until the last byte.
-- **Resumes** after a crash, a restart or a dropped connection, without starting over.
-- **Catches downloads from Firefox, Chrome, Edge, Brave, Opera, Vivaldi and Helium** (the
-  extension is on Firefox Add-ons and the Chrome Web Store), and gives them back to the browser
-  when MDM isn't running.
-- **Downloads videos** from web pages (a button appears over the video; playlists, subtitles,
-  the sound alone), **image galleries** with gallery-dl, and **torrents and magnet links**
-  (sequential order, RSS feeds, sharing limits).
-- **Many links at once**: the Link grabber sorts them into packages and extracts the archives
-  (zip, 7z, rar) when they're in. It takes Click'n'Load from link sites, asking once per site. Debrid accounts (Real-Debrid, AllDebrid, Premiumize, TorBox, Mega-Debrid; experimental) download
-  file-host links through your own account.
-- **Downloads overnight** with queues and a scheduler that can wake the computer, then shuts it
-  down if you like.
-- **Through your VPN only**, if you want: hold every download to one network adapter, with a kill
-  switch, and choose an encrypted DNS. Each download shows its server's country.
-- **From your phone, or on a server**: control MDM from a phone on your home network, or run it
-  without a window on a NAS (Docker, Unraid) ([how](docs/server.md)).
-- **Works from scripts too**: IDM's command-line switches, a command-line tool, and a local API for other programs ([how](docs/command-line.md)).
-- **Works with your AI assistant**: an MCP server lets Claude, Cursor or VS Code list, add, pause and remove your downloads ([set it up](docs/ai-assistants.md)).
-- **Leaves you some speed**: limit one download or all of them, only while you're at the computer.
-- **Day and dark mode, and themes**: Classic, Native, High contrast, Metro, Adwaita, Breeze,
-  Luna, Aero and Aqua, or your own in a text file ([how](docs/themes.md)). Everything larger, up
-  to 200 %, with **View → Interface size**. 86 languages, and a portable version for USB sticks.
-- **Works from the keyboard and with screen readers** (Narrator, NVDA): every window, dialog and
-  menu ([the keys](docs/keyboard-shortcuts.md)).
+- **Speeds up every download** by fetching parts of the file at the same time,
+  and keeps re-balancing until the last byte.
+- **Resumes** after a crash, a restart or a dropped connection, without starting
+  over.
+- **Catches downloads from Firefox, Chrome, Edge, Brave, Opera, Vivaldi and
+  Helium** (the extension is on Firefox Add-ons and the Chrome Web Store), and
+  gives them back to the browser when MDM isn't running.
+- **Downloads videos** from web pages (a button appears over the video;
+  playlists, subtitles, the sound alone), **image galleries** with gallery-dl,
+  and **torrents and magnet links** (sequential order, RSS feeds, sharing
+  limits).
+- **Many links at once**: the Link grabber sorts them into packages and extracts
+  the archives (zip, 7z, rar) when they're in. It takes Click'n'Load from link
+  sites, asking once per site. Debrid accounts (Real-Debrid, AllDebrid,
+  Premiumize, TorBox, Mega-Debrid; experimental) download file-host links
+  through your own account.
+- **Downloads overnight** with queues and a scheduler that can wake the
+  computer, then shuts it down if you like.
+- **Through your VPN only**, if you want: hold every download to one network
+  adapter, with a kill switch, and choose an encrypted DNS. Each download shows
+  its server's country.
+- **From your phone, or on a server**: control MDM from a phone on your home
+  network, or run it without a window on a NAS (Docker, Unraid)
+  ([how](docs/server.md)).
+- **Works from scripts too**: IDM's command-line switches, a command-line tool,
+  and a local API for other programs ([how](docs/command-line.md)).
+- **Works with your AI assistant**: an MCP server lets Claude, Cursor or VS Code
+  list, add, pause and remove your downloads
+  ([set it up](docs/ai-assistants.md)).
+- **Leaves you some speed**: limit one download or all of them, only while
+  you're at the computer.
+- **Day and dark mode, and themes**: Classic, Native, High contrast, Metro,
+  Adwaita, Breeze, Luna, Aero and Aqua, or your own in a text file
+  ([how](docs/themes.md)). Everything larger, up to 200 %, with **View →
+  Interface size**. 86 languages, and a portable version for USB sticks.
+- **Works from the keyboard and with screen readers** (Narrator, NVDA): every
+  window, dialog and menu ([the keys](docs/keyboard-shortcuts.md)).
 - **No ads, no trial, no account**. Free and open source.
 
 Step by step: [your first download](docs/guide-first-download.md) ·
 [catch every browser download](docs/guide-catch-browser-downloads.md) ·
 [download overnight](docs/guide-download-overnight.md) ·
-[download a video](docs/guide-video-from-page.md) · [all help pages](docs/README.md)
+[download a video](docs/guide-video-from-page.md) ·
+[all help pages](docs/README.md)
 
 ---
 
 ## The benchmark in detail
 
 Both programs downloaded the same files from the same local test server
-([labserver](crates/labserver)), with the network trouble each scenario names: seven runs each,
-both at their default settings. MDM finished first in **all seven scenarios**; every difference is
-statistically significant (Mann-Whitney p < 0.001), and MDM used less CPU in every one.
+([labserver](crates/labserver)), with the network trouble each scenario names:
+seven runs each, both at their default settings. MDM finished first in **all
+seven scenarios**; every difference is statistically significant (Mann-Whitney p
+< 0.001), and MDM used less CPU in every one.
 
 <p align="center">
   <picture>
@@ -348,75 +366,83 @@ statistically significant (Mann-Whitney p < 0.001), and MDM used less CPU in eve
   </picture>
 </p>
 
-On a server that allows only two connections, MDM used 2 and still finished first; IDM opened 480.
-The full table, the machine and the raw data: [docs/bench/run5/REPORT.md](docs/bench/run5/REPORT.md).
-The harness is in [tools/bench](tools/bench), so anyone can run it again.
+On a server that allows only two connections, MDM used 2 and still finished
+first; IDM opened 480. The full table, the machine and the raw data:
+[docs/bench/run5/REPORT.md](docs/bench/run5/REPORT.md). The harness is in
+[tools/bench](tools/bench), so anyone can run it again.
 
 ## Not a reverse-engineering project
 
-MDM is an independent, clean-room program. It is a new implementation of a familiar way of
-working, not a copy of anyone's software.
+MDM is an independent, clean-room program. It is a new implementation of a
+familiar way of working, not a copy of anyone's software.
 
-- **No one else's code or assets.** It contains no code, binaries, artwork, icons, sounds or
-  text from Internet Download Manager, nor code from any other download manager. The app icon
-  was made for MDM with ChatGPT (OpenAI's image generation); the other icons come from openly
-  licensed sets ([ATTRIBUTION.md](ATTRIBUTION.md)).
-- **Nothing taken apart.** No IDM file was ever disassembled, decompiled, debugged, patched or
-  inspected below its user interface, and its licensing, trial and registration were never
-  touched or bypassed.
-- **Learned as a user learns.** What MDM does was learned from IDM's public documentation and
-  help pages, its public screenshots, and by using a licensed copy as a black box: downloading
-  test files from our own test server ([labserver](crates/labserver)) and watching what reached
-  the network and the screen.
-- **Built on public standards.** The download engine follows the HTTP specifications (RFC 9110,
-  RFC 9112) and was designed, tested and measured independently. Its speed comes from its own
-  design, which the benchmark shows.
-- **Not affiliated.** MDM isn't affiliated with, endorsed by or connected to Tonec Inc.
-  "Internet Download Manager" and "IDM" are trademarks of their owner, named here only to
-  describe the layout people already know and to compare the two programs.
+- **No one else's code or assets.** It contains no code, binaries, artwork,
+  icons, sounds or text from Internet Download Manager, nor code from any other
+  download manager. The app icon was made for MDM with ChatGPT (OpenAI's image
+  generation); the other icons come from openly licensed sets
+  ([ATTRIBUTION.md](ATTRIBUTION.md)).
+- **Nothing taken apart.** No IDM file was ever disassembled, decompiled,
+  debugged, patched or inspected below its user interface, and its licensing,
+  trial and registration were never touched or bypassed.
+- **Learned as a user learns.** What MDM does was learned from IDM's public
+  documentation and help pages, its public screenshots, and by using a licensed
+  copy as a black box: downloading test files from our own test server
+  ([labserver](crates/labserver)) and watching what reached the network and the
+  screen.
+- **Built on public standards.** The download engine follows the HTTP
+  specifications (RFC 9110, RFC 9112) and was designed, tested and measured
+  independently. Its speed comes from its own design, which the benchmark shows.
+- **Not affiliated.** MDM isn't affiliated with, endorsed by or connected to
+  Tonec Inc. "Internet Download Manager" and "IDM" are trademarks of their
+  owner, named here only to describe the layout people already know and to
+  compare the two programs.
 
 ## For developers
 
 <details>
 <summary><b>Build from source</b></summary>
 
-Requires Rust stable 1.98 or later (the MSVC toolchain on Windows), and for the engine's
-browser-like connection (BoringSSL, built from source): CMake, LLVM's libclang and, on Windows,
-NASM (`winget install Kitware.CMake LLVM.LLVM NASM.NASM`; on Linux `cmake` and
+Requires Rust stable 1.98 or later (the MSVC toolchain on Windows), and for the
+engine's browser-like connection (BoringSSL, built from source): CMake, LLVM's
+libclang and, on Windows, NASM
+(`winget install Kitware.CMake LLVM.LLVM NASM.NASM`; on Linux `cmake` and
 `libclang-dev`; on macOS Xcode's command line tools and `cmake`).
-`cargo build -p mdm-app --no-default-features` builds the app without it (a site that refuses MDM's
-own connection then stays refused).
+`cargo build -p mdm-app --no-default-features` builds the app without it (a site
+that refuses MDM's own connection then stays refused).
 
-```
+```text
 cargo build --release
 cargo test
 ```
 
-This makes `misterdownloadmanager.exe` (the app), `misterdownloadmanager-cli.exe` (headless
-command line), `misterdownloadmanager-mcp.exe` (the MCP server for AI assistants) and
+This makes `misterdownloadmanager.exe` (the app),
+`misterdownloadmanager-cli.exe` (headless command line),
+`misterdownloadmanager-mcp.exe` (the MCP server for AI assistants) and
 `misterdownloadmanager-nmhost.exe` (the browser host) in `target\release\`.
-`tools\installer\build.ps1` builds the installer and both zips into `target\dist\` (needs
-[Inno Setup 6.3](https://jrsoftware.org/isinfo.php) or later), for x64; `-Arch arm64` or
-`-Arch x86` for Windows on ARM or 32-bit Windows (after `rustup target add
-aarch64-pc-windows-msvc` or `i686-pc-windows-msvc`). `tools/installer/build-linux.sh` builds the
-Linux files for the machine's own processor (x86-64 or ARM64). A `vX.Y.Z` tag does all of them
-on GitHub Actions and publishes the release.
+`tools\installer\build.ps1` builds the installer and both zips into
+`target\dist\` (needs [Inno Setup 6.3](https://jrsoftware.org/isinfo.php) or
+later), for x64; `-Arch arm64` or `-Arch x86` for Windows on ARM or 32-bit
+Windows (after `rustup target add aarch64-pc-windows-msvc` or
+`i686-pc-windows-msvc`). `tools/installer/build-linux.sh` builds the Linux files
+for the machine's own processor (x86-64 or ARM64). A `vX.Y.Z` tag does all of
+them on GitHub Actions and publishes the release.
 
 Browser integration from a build: register the native messaging host with
-`target\release\misterdownloadmanager-nmhost.exe --register` (undo with `--unregister`), then in
-`chrome://extensions` or `edge://extensions` turn on Developer mode, **Load unpacked** and pick
-the `extension/` folder (its ID is always `oogbclbbninliongijffeeggalppliok`).
+`target\release\misterdownloadmanager-nmhost.exe --register` (undo with
+`--unregister`), then in `chrome://extensions` or `edge://extensions` turn on
+Developer mode, **Load unpacked** and pick the `extension/` folder (its ID is
+always `oogbclbbninliongijffeeggalppliok`).
 
 </details>
 
 <details>
 <summary><b>Layout and tools</b></summary>
 
-A Cargo workspace (edition 2024); [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the
-pieces fit.
+A Cargo workspace (edition 2024); [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+explains how the pieces fit.
 
 | Crate | What it is |
-|---|---|
+| --- | --- |
 | [`mdm-engine`](crates/engine) | The download engine: segmentation, connections, resume, limits |
 | [`mdm-app`](crates/app) | The desktop app (egui), and `--headless` for servers |
 | [`mdm-cli`](crates/cli) | Headless downloads from the command line |
@@ -433,7 +459,7 @@ pieces fit.
 | [`mdm-labserver`](crates/labserver) | An HTTP test server with fault injection, for tests and benchmarks |
 
 | Tool | What it does |
-|---|---|
+| --- | --- |
 | `tools\dev\check-cross.ps1` | Checks the code for Linux and macOS from Windows (with [Zig](https://ziglang.org) as the C compiler) |
 | `node tools/extension/e2e.mjs` | The browser extension in real Chrome, Brave, Edge and Firefox, headless: a link's download must reach MDM (or another MDM, a server); on Windows and Linux |
 | `python tools/i18n/extract.py` | Lists every interface text in `i18n/en.tsv` (CI checks it matches the code) |
@@ -444,7 +470,7 @@ pieces fit.
 | `python tools/shots/make.py` | The help pages' pictures, from one list (`tools/shots/shots.toml`): shot, cropped, annotated, lossless WebP; `make.py check` keeps them in step |
 | `tools/lab/wsl/` | A WSL2 machine that builds MDM for Linux in minutes and shoots its windows on a virtual screen ([README](tools/lab/wsl/README.md)) |
 | `tools\lab\progress-shots.ps1` | The progress window of a video (yt-dlp) and of a torrent, from a swarm on this computer (`cargo run -p mdm-torrent --example swarm`) |
-| `python tools/website/build.py --serve` | misterdownloadmanager.com into `target/site` (help pages from `docs/`, news from the CHANGELOG, FAQ and legal pages from `website/content/`), served on http://127.0.0.1:8765; GitHub Pages publishes it (`pages.yml`) |
+| `python tools/website/build.py --serve` | misterdownloadmanager.com into `target/site` (help pages from `docs/`, news from the CHANGELOG, FAQ and legal pages from `website/content/`), served on <http://127.0.0.1:8765>; GitHub Pages publishes it (`pages.yml`) |
 | `python tools/readme/social.py` | The repository's social preview card (`docs/images/social-preview.png`) |
 | `MDM_FIT_AUDIT=<file>` | Lists every text that doesn't fit its window or runs over another, for checking a translation |
 | `MDM_OFFSCREEN=1` | Opens every window off the screen, without focus, tray icon or sound (screenshots and checks) |
@@ -456,25 +482,31 @@ pieces fit.
 
 ## Status and helping out
 
-MDM is young: the engine, the main window and the browser integration are solid on Windows and
-Linux, and some corners are still "good enough for now".
+MDM is young: the engine, the main window and the browser integration are solid
+on Windows and Linux, and some corners are still "good enough for now".
 
-- **Translations are machine-made.** Rows marked `#, machine` in [`i18n/`](i18n) wait for a
-  native speaker; fixing one is a one-line pull request ([how](docs/languages.md)). Malay's
-  menus, toolbar and download-list columns have been reviewed by a native speaker.
-- Not yet: code signing. The macOS builds are untested; on Linux, screen readers (Orca) and
-  Flatpak browsers aren't supported yet.
+- **Translations are machine-made.** Rows marked `#, machine` in [`i18n/`](i18n)
+  wait for a native speaker; fixing one is a one-line pull request
+  ([how](docs/languages.md)). Malay's menus, toolbar and download-list columns
+  have been reviewed by a native speaker.
+- Not yet: code signing. The macOS builds are untested; on Linux, screen readers
+  (Orca) and Flatpak browsers aren't supported yet.
 
 Bug reports are welcome in
-[Issues](https://github.com/anefzaoui/misterdownloadmanager/issues/new/choose): **Help → Report a problem**
-in the app fills in your version and system. Ideas are welcome in
-[Discussions](https://github.com/anefzaoui/misterdownloadmanager/discussions/categories/ideas). Pull requests are accepted under the same licence: start with [CONTRIBUTING.md](CONTRIBUTING.md). Vulnerabilities go through the private channel described in [SECURITY.md](SECURITY.md), not a public issue.
+[Issues](https://github.com/anefzaoui/misterdownloadmanager/issues/new/choose): **Help
+→ Report a problem** in the app fills in your version and system. Ideas are
+welcome in
+[Discussions](https://github.com/anefzaoui/misterdownloadmanager/discussions/categories/ideas).
+Pull requests are accepted under the same licence: start with
+[CONTRIBUTING.md](CONTRIBUTING.md). Vulnerabilities go through the private
+channel described in [SECURITY.md](SECURITY.md), not a public issue.
 
 ## Made possible by these amazing humans
 
-Everyone who sent a pull request, opened an issue or joined a conversation here: thank you. People
-with pull requests first, then issues, then comments; [the website](https://misterdownloadmanager.com/contributors.html)
-shows what each one did.
+Everyone who sent a pull request, opened an issue or joined a conversation here:
+thank you. People with pull requests first, then issues, then comments;
+[the website](https://misterdownloadmanager.com/contributors.html) shows what
+each one did.
 
 <!-- contributors:start (python tools/contributors.py readme) -->
 <p>
@@ -511,8 +543,9 @@ shows what each one did.
 
 ## ⭐ Star history
 
-If MDM saves you time, a star is the quickest way to say so, and it helps the next person find
-a free download manager. [Star it on GitHub](https://github.com/anefzaoui/misterdownloadmanager/stargazers).
+If MDM saves you time, a star is the quickest way to say so, and it helps the
+next person find a free download manager.
+[Star it on GitHub](https://github.com/anefzaoui/misterdownloadmanager/stargazers).
 
 <a href="https://star-history.com/#anefzaoui/misterdownloadmanager&Date">
   <picture>
@@ -523,23 +556,26 @@ a free download manager. [Star it on GitHub](https://github.com/anefzaoui/mister
 
 ## Support MDM
 
-MDM is free and always will be. If it saves you time, you can support its creator on
-[GitHub Sponsors](https://github.com/sponsors/anefzaoui). It's optional: nothing in the app
-changes or unlocks, and there is no paid edition.
+MDM is free and always will be. If it saves you time, you can support its
+creator on [GitHub Sponsors](https://github.com/sponsors/anefzaoui). It's
+optional: nothing in the app changes or unlocks, and there is no paid edition.
 
 ## Licence and credits
 
-Copyright (c) 2026 Ahmed Nefzaoui. Mister Download Manager is free software under the
-[GNU General Public License, version 3](LICENSE) or (at your option) any later version.
+Copyright (c) 2026 Ahmed Nefzaoui. Mister Download Manager is free software
+under the [GNU General Public License, version 3](LICENSE) or (at your option)
+any later version.
 
 Built on [egui](https://github.com/emilk/egui) through
 [storytold's forks](https://github.com/storytold/egui) and
-[storytold/craft-libs](https://github.com/storytold/craft-libs) (MIT OR Apache-2.0),
-[librqbit](https://github.com/ikatson/rqbit) (Apache-2.0),
-[zip](https://github.com/zip-rs/zip2) (MIT), and [yt-dlp](https://github.com/yt-dlp/yt-dlp)
-(Unlicense, run as a separate program; as are 7-Zip for 7z and RAR archives, and
-[HatchZip](https://github.com/xevrion/hatchzip) (MIT OR Apache-2.0) when installed). Flags from
-[flag-icons](https://github.com/lipis/flag-icons) (MIT); pictures drawn with
-[rough.js](https://roughjs.com/) (MIT) in [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand)
-(SIL OFL) and [Vega-Lite](https://vega.github.io/vega-lite/) (BSD-3). Bundled icons and artwork
-keep their own licences, listed in [ATTRIBUTION.md](ATTRIBUTION.md).
+[storytold/craft-libs](https://github.com/storytold/craft-libs) (MIT OR
+Apache-2.0), [librqbit](https://github.com/ikatson/rqbit) (Apache-2.0),
+[zip](https://github.com/zip-rs/zip2) (MIT), and
+[yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense, run as a separate
+program; as are 7-Zip for 7z and RAR archives, and
+[HatchZip](https://github.com/xevrion/hatchzip) (MIT OR Apache-2.0) when
+installed). Flags from [flag-icons](https://github.com/lipis/flag-icons) (MIT);
+pictures drawn with [rough.js](https://roughjs.com/) (MIT) in
+[Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) (SIL OFL) and
+[Vega-Lite](https://vega.github.io/vega-lite/) (BSD-3). Bundled icons and
+artwork keep their own licences, listed in [ATTRIBUTION.md](ATTRIBUTION.md).

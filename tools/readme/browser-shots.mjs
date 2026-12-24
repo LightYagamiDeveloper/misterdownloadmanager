@@ -43,7 +43,7 @@ function capture(pid, out) {
 
 // Undoes what main() set up: the host registration, the browser, the app. Run when main ends
 // and when the time limit stops it.
-let cleanup = () => {};
+let cleanup = () => { /* nothing to clean up yet */ };
 
 // A close-up of the button over its video: 16:9, the button near its top right corner, cut from
 // the window's picture (the page fills its bottom, centred across).
@@ -84,7 +84,7 @@ async function main() {
   const nmhost = exe("misterdownloadmanager-nmhost");
   let browser = null;
   cleanup = () => {
-    cleanup = () => {};
+    cleanup = () => { /* nothing to clean up */ };
     spawnSync(nmhost, ["--unregister"]);
     killTree(browser);
     killProfile(profile);
@@ -164,8 +164,8 @@ async function one(cdp, browser, shot) {
   // Off the screens and never activated, the page would count as hidden and be frozen:
   // it runs as the active, focused page.
   await cdp.send("Page.enable", {}, sessionId);
-  await cdp.send("Page.setWebLifecycleState", { state: "active" }, sessionId).catch(() => {});
-  await cdp.send("Emulation.setFocusEmulationEnabled", { enabled: true }, sessionId).catch(() => {});
+  await cdp.send("Page.setWebLifecycleState", { state: "active" }, sessionId).catch(() => { /* best effort: the error changes nothing here */ });
+  await cdp.send("Emulation.setFocusEmulationEnabled", { enabled: true }, sessionId).catch(() => { /* best effort: the error changes nothing here */ });
   console.error(`${shot.name}: page active`);
   // A page that doesn't answer within 10 s counts as "not yet".
   const evaluate = async (expression) => {
@@ -198,7 +198,7 @@ async function one(cdp, browser, shot) {
     } else {
       v.currentTime = ${shot.at};
       await new Promise((r) => v.addEventListener('seeked', r, { once: true }));
-      await v.play().catch(() => {});
+      await v.play().catch(() => { /* best effort: the error changes nothing here */ });
     }
   })()`);
   await until(`${shot.name}: playing at ${shot.at}s`, 90000, () =>
@@ -228,7 +228,7 @@ async function one(cdp, browser, shot) {
   await sleep(600); // faded in
   console.error(`${shot.name}: button shown, capturing`);
   // Keep the pointer moving while the window is drawn, so nothing fades.
-  const keep = setInterval(() => move(Math.random() * 4).catch(() => {}), 400);
+  const keep = setInterval(() => move(Math.random() * 4).catch(() => { /* best effort: the error changes nothing here */ }), 400);
   // Where the button is (page coordinates), and the page's size and scale.
   const at = await evaluate(`(() => { const r = document.querySelector('mdm-video-button').getBoundingClientRect();
     return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: innerWidth, h: innerHeight, dpr: devicePixelRatio }; })()`);

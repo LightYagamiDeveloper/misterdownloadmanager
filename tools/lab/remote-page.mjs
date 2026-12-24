@@ -121,7 +121,7 @@ try {
     const { product } = await send("Browser.getVersion");
     const ua = `Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) ${product.replace("HeadlessChrome", "Chrome")} Mobile Safari/537.36`;
     await page("Emulation.setUserAgentOverride", { userAgent: ua, acceptLanguage: lang, platform: "Android" });
-    await page("Emulation.setLocaleOverride", { locale: lang }).catch(() => {});
+    await page("Emulation.setLocaleOverride", { locale: lang }).catch(() => { /* best effort: the error changes nothing here */ });
   };
   const open = async (url) => {
     await page("Page.navigate", { url });

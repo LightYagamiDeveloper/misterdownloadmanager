@@ -249,19 +249,19 @@ async function showMedia(tab, connected) {
 const mediaTitleName = $("media-title-name");
 ext.storage.local.get({ mediaTitleName: false })
   .then((v) => (mediaTitleName.checked = Boolean(v.mediaTitleName)))
-  .catch(() => {});
+  .catch(() => { /* best effort: the error changes nothing here */ });
 // The list's names follow it at once.
 mediaTitleName.addEventListener("change", () =>
-  ext.storage.local.set({ mediaTitleName: mediaTitleName.checked }).then(show, () => {}));
+  ext.storage.local.set({ mediaTitleName: mediaTitleName.checked }).then(show, () => { /* the panel stays as it was */ }));
 
 // Hide the download button over videos while the page is in full screen (#670), off as installed.
 const hideFullscreen = $("video-hide-fullscreen");
 $("video-hide-fullscreen-row").title = t("popup_video_hide_fullscreen_title");
 ext.storage.local.get({ hideVideoFullscreen: false })
   .then((v) => (hideFullscreen.checked = Boolean(v.hideVideoFullscreen)))
-  .catch(() => {});
+  .catch(() => { /* best effort: the error changes nothing here */ });
 hideFullscreen.addEventListener("change", () =>
-  ext.storage.local.set({ hideVideoFullscreen: hideFullscreen.checked }).catch(() => {}));
+  ext.storage.local.set({ hideVideoFullscreen: hideFullscreen.checked }).catch(() => { /* best effort: the error changes nothing here */ }));
 
 // #42: reading the browser's proxy (a VPN or proxy extension's) is an opt-in, this switch, off as
 // installed. Firefox: the optional "proxy" permission, asked for on it. Chromium can't make that
@@ -277,8 +277,8 @@ if (!(manifest.optional_permissions || []).includes("proxy") && (manifest.permis
   ext.storage.local
     .get({ proxyOn: false })
     .then((v) => (box.checked = Boolean(v.proxyOn)))
-    .catch(() => {});
-  box.addEventListener("change", () => ext.storage.local.set({ proxyOn: box.checked }).catch(() => {}));
+    .catch(() => { /* best effort: the error changes nothing here */ });
+  box.addEventListener("change", () => ext.storage.local.set({ proxyOn: box.checked }).catch(() => { /* best effort: the error changes nothing here */ }));
 }
 if ((manifest.optional_permissions || []).includes("proxy")) {
   const row = $("proxy-row");

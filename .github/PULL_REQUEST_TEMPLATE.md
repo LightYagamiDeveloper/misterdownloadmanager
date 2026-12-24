@@ -23,7 +23,8 @@ proof instead (tables, logs) and says so.
 
 - [ ] one coherent change in this pull request
 - [ ] `ROADMAP.md` updated: the item moved to done or added, statuses true
-- [ ] `cargo build`, `cargo test` and `cargo clippy --all-targets` pass without warnings
+- [ ] `cargo build`, `cargo test` and `cargo clippy --all-targets` pass without
+  warnings
 - [ ] `cargo fmt --all` run
 - [ ] `CHANGELOG.md` and the docs updated for user-visible changes
 - [ ] no secrets, personal data, generated files or private notes in the diff

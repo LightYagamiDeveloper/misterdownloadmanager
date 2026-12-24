@@ -28,25 +28,42 @@
 
   // ---- Safari: the file types to hold links for (Options, as background.js keeps them) --------
 
-  let patterns = [];
+  let globs = [];
   // The app's Torrent settings leave .torrent files to the browser (#1058).
   let noTorrents = false;
+  // A type name as the app lists it ("mp4", "tar.*"): `*` is any run, the rest exact, case aside.
+  const matchesType = (type) => {
+    const text = type.toLowerCase();
+    return globs.some((glob) => {
+      const parts = glob.split("*");
+      if (parts.length === 1) return text === glob;
+      const head = parts[0], tail = parts[parts.length - 1];
+      if (text.length < head.length + tail.length || !text.startsWith(head) || !text.endsWith(tail)) return false;
+      let at = head.length;
+      for (const part of parts.slice(1, -1)) {
+        const i = text.indexOf(part, at);
+        if (i < 0) return false;
+        at = i + part.length;
+      }
+      return at <= text.length - tail.length;
+    });
+  };
   const learn = (rules) => {
     noTorrents = Boolean(rules && rules.torrents === false);
     // As background.js typePatterns reads the list: names separated by spaces, `*` any run.
-    patterns =
+    globs =
       rules && rules.capture
         ? String(rules.types || "")
             .split(/\s+/)
             .filter(Boolean)
-            .map((t) => new RegExp("^" + t.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$", "i"))
+            .map((t) => t.toLowerCase())
         : [];
   };
   const onStorage = (changes, area) => {
     if (area === "local" && changes.rules) learn(changes.rules.newValue);
   };
   if (SAFARI) {
-    ext.storage.local.get({ rules: null }).then((v) => learn(v.rules), () => {});
+    ext.storage.local.get({ rules: null }).then((v) => learn(v.rules), () => { /* no stored rules: the defaults stand */ });
     ext.storage.onChanged.addListener(onStorage);
     // Safari's background script sees no downloads, so nothing else would ask the app for
     // Options' rules once they are old: changed types, or capture turned back on, would never
@@ -122,9 +139,9 @@
       return;
     }
     // Safari: a plain click (or Cmd/Shift: a link opened elsewhere is held the same).
-    if (SAFARI && e.type === "click" && e.button === 0 && patterns.length) {
+    if (SAFARI && e.type === "click" && e.button === 0 && globs.length) {
       const type = typeOf(a);
-      if (type && !(noTorrents && /^torrent$/i.test(type)) && patterns.some((p) => p.test(type))) hold(e, a);
+      if (type && !(noTorrents && /^torrent$/i.test(type)) && matchesType(type)) hold(e, a);
     }
   };
   addEventListener("pointerdown", press, true);

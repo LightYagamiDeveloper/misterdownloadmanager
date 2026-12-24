@@ -88,10 +88,9 @@ PY
   "$bin/labserver" --bind "127.0.0.1:$port" --files "$work/rel-$rel" >"$w/labserver.log" 2>&1 & srv=$!
   [ "$close" = download ] && { python3 "$here/slowserve.py" "$work/rel-$rel" $slowport 1000000 2>"$w/slow.log" & slow=$!; }
   (
-    export MDM_DATA_DIR=$w/data MDM_OFFSCREEN=1 MDM_UPDATE_FEED=$base/latest.json MDM_TEST_UPDATE_KEY=$keys/test-key.asc
     [ "$hold" != 0 ] && export MDM_TEST_UPDATE_HOLD=$hold
     if [ "$kind" = appimage ]; then export APPIMAGE=$prog; else unset APPIMAGE; fi
-    cd "$w" && setsid -f "$prog" >"$w/stdout.log" 2>&1 </dev/null
+    cd "$w" && MDM_DATA_DIR=$w/data MDM_OFFSCREEN=1 MDM_UPDATE_FEED=$base/latest.json MDM_TEST_UPDATE_KEY=$keys/test-key.asc setsid -f "$prog" >"$w/stdout.log" 2>&1 </dev/null
   )
   pid=""
   for _ in $(seq 300); do pid=$(pgrep -f "^$prog$" | head -1); [ -n "$pid" ] && [ -n "$(mine "$pid")" ] && break; sleep 0.1; done
@@ -99,11 +98,11 @@ PY
   if [ -z "$pid" ]; then log "  MDM showed no window (see $w/stdout.log)"; kill $srv $slow 2>/dev/null; return; fi
   sleep 2
   before=$(mine "$pid")
-  ( export MDM_DATA_DIR=$w/data; [ "$kind" = appimage ] && export APPIMAGE=$prog; "$prog" /show updates >/dev/null 2>&1 )
+  if [ "$kind" = appimage ]; then (APPIMAGE=$prog MDM_DATA_DIR=$w/data "$prog" /show updates >/dev/null 2>&1); else (MDM_DATA_DIR=$w/data "$prog" /show updates >/dev/null 2>&1); fi
   upd=""
   for _ in $(seq 100); do upd=$(mine "$pid" | grep -vxF -f <(echo "$before") | head -1); [ -n "$upd" ] && break; sleep 0.1; done
   sleep 2
-  ( export MDM_DATA_DIR=$w/data; [ "$kind" = appimage ] && export APPIMAGE=$prog; "$prog" /show update-now >/dev/null 2>&1 )
+  if [ "$kind" = appimage ]; then (APPIMAGE=$prog MDM_DATA_DIR=$w/data "$prog" /show update-now >/dev/null 2>&1); else (MDM_DATA_DIR=$w/data "$prog" /show update-now >/dev/null 2>&1); fi
   log "  Update now pressed (window $upd)"
   [ "$close" = download ] && { sleep 1.5; wmctrl -i -c "$upd"; log "  the update window closed while it downloads"; }
   [ "$close" = install ] && { sleep 3; wmctrl -i -c "$upd"; log "  the update window closed during 'Installing the update...'"; }

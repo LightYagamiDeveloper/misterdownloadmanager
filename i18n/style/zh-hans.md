@@ -1,4 +1,10 @@
-<!-- How Chinese (Simplified) writes Mister Download Manager: sent with every translation request in this language (lingo.style). Learned from reviews in the model's knowledge, not yet reviewed; a person checks every rule. -->
+# Chinese (Simplified)
+
+<!--
+  How Chinese (Simplified) writes Mister Download Manager: sent with every
+  translation request in this language (lingo.style). Learned from reviews in
+  the model's knowledge, not yet reviewed; a person checks every rule.
+-->
 - 命令用简短的动宾结构，不加“请”或“您”；中文动词本身即可表达指令。 (添加下载; 选择保存位置)
 - 按钮文字描述点击后执行的操作，通常用动宾结构；避免句号。 (开始下载; 取消)
 - 菜单项使用简短的操作名称或名词短语；需要打开后续对话框时，可在末尾加省略号。 (文件 > 添加下载…; 视图 > 下载列表)
@@ -9,7 +15,8 @@
 - 进度文字用“正在”表达进行中的操作；数量放在所修饰的对象前，不套用英文复数形式。 (正在检查…; 正在下载 {n} 个文件)
 - 状态文字简洁说明当前状态或结果；按语境使用“已”“正在”等，不补出不必要的主语。 (已暂停; 下载已完成)
 - 错误信息先说明结果，再用全角冒号引出原因或详细信息；保留错误占位符。 (无法打开：{error}; 下载失败：{error})
-- 事件日志使用简短、可扫描的陈述句，通常省略可从上下文判断的主语；需要时用“已”标明已完成的操作。 (已添加下载任务：{name}; 文件已保存到：{path})
+- 事件日志使用简短、可扫描的陈述句，通常省略可从上下文判断的主语；需要时用“已”标明已完成的操作。 (已添加下载任务：{name};
+  文件已保存到：{path})
 - 中文没有英语式主谓一致或动词变位。主语明确或可推知时可省略，但“已”“正在”等状态标记应与实际状态一致。 (已恢复; 所有下载均已暂停)
 - 遵循中文语序：时间或条件通常置于动作之前，修饰语置于名词之前；避免照搬英语词序。 (下载完成后打开文件; 每天上午 9:00 开始下载)
 - 中文不区分大小写。中文标题不加英文式标题大小写；月份和星期使用中文日期格式。产品名及协议名保留其正式拼写。 (下载设置; 2025年3月8日，星期六)

@@ -45,7 +45,7 @@ async function ordinary(navigate, downloadsDir) {
   await sleep(1000);
   const name = `store-${browser}-${Date.now() % 100000}.zip`;
   const t0 = Date.now();
-  await navigate(`${LAB}/gen/1M/${name}`).catch(() => {});
+  await navigate(`${LAB}/gen/1M/${name}`).catch(() => { /* best effort: the error changes nothing here */ });
   const at = await until("MDM's Download File Info", 30000, async () => windows().includes("Download File Info") && ((Date.now() - t0) / 1000).toFixed(1)).catch(() => null);
   await sleep(2000);
   const kept = downloadsDir && fs.existsSync(downloadsDir) ? fs.readdirSync(downloadsDir).filter((f) => f.startsWith(name.replace(".zip", ""))) : [];
@@ -138,7 +138,7 @@ if (browser === "firefox") {
     // Firefox captures no extension page over BiDi ("privileged scope"): the text only; the
     // headed proxy-optin.mjs shows the popup on the lab's screen.
     say(`popup: "${text.slice(0, 300)}"`);
-    await navigate(`${LAB}/`).catch(() => {});
+    await navigate(`${LAB}/`).catch(() => { /* best effort: the error changes nothing here */ });
     await ordinary(navigate, downloads);
   } catch (e) {
     say(`ERROR ${e.message}`);

@@ -85,12 +85,12 @@ def matching_terms(code, text, base=None):
 # ---- The style guide -------------------------------------------------------------------------------
 
 def style(code):
-    """i18n/style/<code>.md without its comment lines, or ''."""
+    """i18n/style/<code>.md without its HTML comments, or ''."""
     path = STYLE / f"{code}.md"
     if not path.exists():
         return ""
-    lines = [l for l in path.read_text(encoding="utf-8").splitlines() if not l.startswith("<!--")]
-    return "\n".join(lines).strip()
+    text = re.sub(r"<!--.*?-->", "", path.read_text(encoding="utf-8"), flags=re.S)
+    return text.strip()
 
 
 # ---- What a person reviewed ------------------------------------------------------------------------

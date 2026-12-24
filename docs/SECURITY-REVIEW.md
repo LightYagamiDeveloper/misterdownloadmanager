@@ -1,7 +1,8 @@
 # Security review — SRM findings
 
-Review of the static-analysis (Codacy SRM) findings on `origin/main` (`3f22f02`),
-branch `fix/srm-sicurezza`. Assignment date: 2026-12-21. Local review only; no push.
+Review of the static-analysis (Codacy SRM) findings on `origin/main`
+(`3f22f02`), branch `fix/srm-sicurezza`. Assignment date: 2026-12-21. Local
+review only; no push.
 
 Method: every flagged pattern (`innerHTML`/`outerHTML`/`document.write`,
 `Command::new`/`process::Command`, dynamic path construction) was grepped, then
@@ -16,7 +17,7 @@ is suppressed, each is documented with the reason it is not exploitable.
 ## `innerHTML` with data
 
 | Location | Why it is not exploitable |
-|----------|---------------------------|
+| ---------- | --------------------------- |
 | `extension/video.js:1049` | The template literal is fixed markup; the only interpolation is the `ICON` constant. Every value that comes from the page (title, quality text, host, tooltip, note, link) is written with `textContent` (`video.js:1114-1118,1372-1393,1969-2017,2029-2040`). `tools/extension/test.mjs:2597-2598` pins the extension to exactly this one `innerHTML`. |
 | `website/bench.js:73,269` | Only clears a container with `innerHTML = ""`. |
 | `website/bench.js:87-93` | Interpolates translation strings (source-controlled) and numbers formatted with `toFixed()`; scenario titles and table cells use `textContent` (`bench.js:291`). The data is a build-time JSON file, not a runtime input. |
@@ -30,7 +31,7 @@ Every process in product code is started with `std::process::Command` (argv
 array, no shell), so arguments are never re-parsed by a command interpreter.
 
 | Location | Why it is not exploitable |
-|----------|---------------------------|
+| ---------- | --------------------------- |
 | `crates/tools/src/proc.rs:609-626` (`gallery_dl`) | User extras go through `safe()` (rejects `\r`, `\n`, `\0`), then `--`, then the address: a URL cannot become an option. |
 | `crates/tools/src/proc.rs:835-865` (`helper_command`, `layers`) | The executable is an installed helper; every user-supplied extra is passed through `safe()`. |
 | `crates/tools/src/proc.rs:1099-1114` (yt-dlp) | Fixed flags; the address is added after `--`. |
@@ -45,7 +46,7 @@ array, no shell), so arguments are never re-parsed by a command interpreter.
 ## Dynamically built paths
 
 | Location | Why it is not exploitable |
-|----------|---------------------------|
+| ---------- | --------------------------- |
 | `crates/engine/src/naming.rs:429-450` (`sanitize`), `:674-745` (`destination`, `stem_place`) | Names from `Content-Disposition`, the URL or the page title are reduced to one path component (`/ \ : < > " \| ? *` replaced, leading/trailing dots trimmed, reserved DOS names prefixed); test `sanitizes` shows `../../evil.exe` → `evil.exe`. `typed_stem_destination` keeps a path the person typed themselves in the save dialog — their own choice, not remote input. |
 | `crates/tools/src/folder.rs:113-144` (`unpack`) | `ZipArchive::enclosed_name()` rejects escaping names, and symlink targets must stay inside the extraction root; `nothing_lands_outside_the_install` and `links_inside_are_kept_and_links_out_refuse_the_archive` cover it. The release version is also validated (`:64`). |
 | `crates/extract/src/safe.rs:360-411`, `hatchzip.rs:44-57` | Extraction staging is checked before files are moved into place (`check_tree`), and the work folder name is `sanitize`d. |
