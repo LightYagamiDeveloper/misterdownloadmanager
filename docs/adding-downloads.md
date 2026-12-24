@@ -213,7 +213,8 @@ For files whose names differ only by a number or a letter, such as
    size 2) and waits in **To** for the last number.
 2. In **Address**, write the address with one asterisk where the number or
    letter changes: `https://example.com/photo*.jpg`.
-3. Under **Replace asterisk to**, choose **Numbers** or **Letters**, then **From**
+3. Under **Replace asterisk to**, choose **Numbers** or **Letters**, then
+   **From**
    and **To**.
 4. For numbers, set **Wildcard size** to the number of digits. With 3, the files
    are `photo001.jpg`, `photo002.jpg` and so on.

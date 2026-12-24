@@ -31,11 +31,14 @@ column, and can be queued and scheduled like them.
 
 <!-- steps -->
 
-1. ![Add torrent with a torrent's files as a folder tree, the folder they go to, and Download Now](images/help/torrent-add.webp) *Untick
+1. ![Add torrent with a torrent's files as a folder tree, the folder they go to,
+   and Download Now](images/help/torrent-add.webp) *Untick
    what you don't want, then Download Now.*
-2. ![A torrent's progress window on its Files tab](images/help/torrent-files.webp) *Its
+2. ![A torrent's progress window on its Files
+   tab](images/help/torrent-files.webp) *Its
    progress window: each file and how much of it is here.*
-3. ![The Pieces tab: a square for each piece, filled once it's here](images/help/torrent-pieces.webp) *Pieces:
+3. ![The Pieces tab: a square for each piece, filled once it's
+   here](images/help/torrent-pieces.webp) *Pieces:
    the torrent's map, filling in.*
 
 You can also paste a magnet link into **Add URL**, or drop a magnet link or a
@@ -90,7 +93,8 @@ usual status, a torrent's window has five tabs:
 
 The tabs stay once the torrent has finished, for as long as it is shared.
 
-The **Speed Limiter** tab of a torrent's window has, besides its download limit, **Limit
+The **Speed Limiter** tab of a torrent's window has, besides its download limit,
+**Limit
 uploading** to a speed of your choice. That limit is kept with the torrent: it
 applies again whenever the torrent runs or shares. A torrent can't be held under
 16 KBytes/sec either way.

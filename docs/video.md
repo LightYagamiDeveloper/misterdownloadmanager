@@ -12,7 +12,8 @@ it in, the way it downloads any file.
 
 - Give the video's page address to **Add URL** (**Ctrl+N**). MDM recognises
   video pages and opens the video window, already looking the page up.
-- Or choose **Tasks → Download video from a page...**, paste the address into **Page
+- Or choose **Tasks → Download video from a page...**, paste the address into
+  **Page
   address** and click **Look up**.
 
 Any other page address that turns out to be a web page, not a file, is offered
@@ -24,11 +25,14 @@ page names it.
 
 <!-- steps -->
 
-1. ![Download video from a page, with the Page address box and Look up](images/help/video-lookup.webp) *Paste
+1. ![Download video from a page, with the Page address box and Look
+   up](images/help/video-lookup.webp) *Paste
    the page's address and click Look up.*
-2. ![The video window after Look up: the qualities with their sizes, Save to, File name and Subtitles](images/help/video-qualities.webp) *Pick
+2. ![The video window after Look up: the qualities with their sizes, Save to,
+   File name and Subtitles](images/help/video-qualities.webp) *Pick
    a quality, then Download Now.*
-3. ![A video's progress window while yt-dlp brings it in](images/help/video-progress.webp) *It
+3. ![A video's progress window while yt-dlp brings it
+   in](images/help/video-progress.webp) *It
    downloads like any other file, in its own row and window.*
 
 ## yt-dlp and ffmpeg
@@ -39,7 +43,8 @@ so a cut connection resumes, and uses your proxy settings:
 
 - **yt-dlp** (about 23 MB) looks the page up and finds where the video and its
   sound come from; MDM downloads them
-  ([How a video comes down](#how-a-video-comes-down)). The first time, click **Install
+  ([How a video comes down](#how-a-video-comes-down)). The first time, click
+  **Install
   yt-dlp**. MDM checks the download against the signature yt-dlp's developers
   publish before it uses it.
 - **ffmpeg** (about 80 MB) joins a video and its sound when a site keeps them
@@ -79,7 +84,8 @@ use your own yt-dlp or ffmpeg instead.*
 
 YouTube hides most of a video's qualities behind small puzzles that yt-dlp
 solves with a JavaScript runtime: **Deno**, **Node.js** or **Bun**. Without one,
-the list is short, sometimes only the sound and a low quality, and MDM says so: *YouTube
+the list is short, sometimes only the sound and a low quality, and MDM says so:
+*YouTube
 needs a JavaScript runtime to list its video qualities*. Other sites don't need
 one.
 

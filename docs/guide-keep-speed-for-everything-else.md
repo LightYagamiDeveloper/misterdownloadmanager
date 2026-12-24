@@ -50,6 +50,8 @@ The other downloads keep their speed.
 
 ## Next steps
 
-- [Speed Limiter and connections in detail →](connections-and-speed.md#speed-limiter)
+- [Speed Limiter and connections in detail
+  →](connections-and-speed.md#speed-limiter)
 - [Download overnight →](guide-download-overnight.md)
-- [Download limits for capped internet plans →](queues-and-scheduler.md#download-limits)
+- [Download limits for capped internet plans
+  →](queues-and-scheduler.md#download-limits)

@@ -20,17 +20,21 @@ Once it is set up, a download link goes like this:
 
 <!-- steps -->
 
-1. ![Download File Info in MDM for a file clicked in the browser](images/help/catch-file-info.webp) *Click
+1. ![Download File Info in MDM for a file clicked in the
+   browser](images/help/catch-file-info.webp) *Click
    a download link in the browser: Download File Info opens in MDM.*
-2. ![The progress window of a download coming in over several connections](images/help/catch-progress.webp) *Start
+2. ![The progress window of a download coming in over several
+   connections](images/help/catch-progress.webp) *Start
    Download: the progress window shows it coming in.*
-3. ![Download complete, with Open, Open with..., Open folder and Close](images/help/catch-complete.webp) *Download
+3. ![Download complete, with Open, Open with..., Open folder and
+   Close](images/help/catch-complete.webp) *Download
    complete: Open the file, or Open folder.*
 
 ## In Firefox
 
 1. Open the add-on's page on addons.mozilla.org,
-   [Mister Download Manager](https://addons.mozilla.org/firefox/addon/mister-download-manager/),
+   [Mister Download
+   Manager](https://addons.mozilla.org/firefox/addon/mister-download-manager/),
    and click **Add to Firefox**. Zen and LibreWolf use the same page.
 2. Firefox asks to confirm: click **Add**. Firefox keeps the add-on up to date.
 3. Go to a web page and click a download link, for example a ZIP or an EXE: MDM
@@ -39,7 +43,8 @@ Once it is set up, a download link goes like this:
 ## In Chrome, Edge, Brave, Opera or Vivaldi
 
 1. Open the extension's page in the Chrome Web Store,
-   [Mister Download Manager](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp),
+   [Mister Download
+   Manager](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp),
    and click **Add to Chrome**. In Edge the button is **Get**, and Edge first
    asks to **Allow extensions from other stores**: click **Allow**.
 2. The browser asks to confirm: click **Add extension**. It keeps the extension

@@ -235,7 +235,9 @@ insert mode: insert, remove nothing.) The `svelte-component` path never sets
 `sourceWritten`.
 
 ```bash
-.claude/skills/impeccable/scripts/impeccable live-wrap --id EVENT_ID --count EVENT_COUNT --element-id "ELEMENT_ID" --classes "class1,class2" --tag "div" --text "TEXT_SNIPPET"
+.claude/skills/impeccable/scripts/impeccable live-wrap --id EVENT_ID --count
+EVENT_COUNT --element-id "ELEMENT_ID" --classes "class1,class2" --tag "div"
+--text "TEXT_SNIPPET"
 ```
 
 Flag mapping (keep separate, never collapse into `--query`): `--element-id` ←
@@ -455,7 +457,8 @@ For `styleMode: "scoped"`, author every `:scope` rule with a descendant
 combinator: the `@scope` boundary is the variant wrapper div, not your element,
 so a bare `:scope { ... }` styles a `display: contents` shell. Always step in
 (`:scope > .card`, `:scope .hero-title`). The fake test agent's CSS in the
-[repo agent template](https://github.com/pbakaus/impeccable/blob/8dac6ae7e020c43ab10ce9b41939f6fd42627b96/tests/live-e2e/agent.mjs)
+[repo agent
+template](https://github.com/pbakaus/impeccable/blob/8dac6ae7e020c43ab10ce9b41939f6fd42627b96/tests/live-e2e/agent.mjs)
 is a faithful template.
 
 **JSX / TSX targets:** wrap `<style>` content in a template literal (CSS braces
@@ -504,7 +507,8 @@ see the wrap section):
 
 ```html
 <div data-impeccable-variant="1" data-impeccable-params='[
-  {"id":"color-amount","kind":"range","min":0,"max":1,"step":0.05,"default":0.5,"label":"Color amount"},
+  {"id":"color-amount","kind":"range","min":0,"max":1,"step":0.05,"default":0.5,"label":"Color
+  amount"},
   {"id":"serif","kind":"toggle","default":false,"label":"Serif display"}
 ]'>
 ```
@@ -527,7 +531,8 @@ literals or update the var's default.
 ### 8. Signal done
 
 ```bash
-.claude/skills/impeccable/scripts/impeccable live-poll --reply EVENT_ID done --file RELATIVE_PATH
+.claude/skills/impeccable/scripts/impeccable live-poll --reply EVENT_ID done
+--file RELATIVE_PATH
 ```
 
 `RELATIVE_PATH` is relative to project root; the browser fetches source directly
@@ -535,7 +540,8 @@ if the dev server lacks HMR. Then poll again immediately.
 
 ### Aborting an in-flight session
 
-If wrap or generation fails after the browser flipped to GENERATING, tell the **browser**
+If wrap or generation fails after the browser flipped to GENERATING, tell the
+**browser**
 so its bar resets:
 `.claude/skills/impeccable/scripts/impeccable live-poll --reply EVENT_ID error "Short reason"`.
 Never use `live-accept --discard` for this (pure file mutator, browser never

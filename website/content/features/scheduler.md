@@ -16,19 +16,22 @@ help: queues-and-scheduler.md
 
 ## Downloads that wait their turn
 
-A queue is a list of downloads that run in order, a few at a time. Click **Download
+A queue is a list of downloads that run in order, a few at a time. Click
+**Download
 Later** in **Download File Info**, or right-click downloads in the list and
 choose **Add to queue**. The **Q** column marks them, and **Queues** in the
 categories pane shows each queue on its own.
 
-A queue runs four downloads at once by default. Set another number on its **Files
+A queue runs four downloads at once by default. Set another number on its
+**Files
 in the queue** tab, or 1 to fetch them one by one. A download that fails moves
 to the end and is tried again 30 seconds later. Besides the **Main download
 queue**, you can make as many queues as you like.
 
 ## Started and stopped by the clock
 
-On a queue's **Schedule** tab, tick **Start download at** and choose a time, **Once
+On a queue's **Schedule** tab, tick **Start download at** and choose a time,
+**Once
 at** a date or **Daily** on the days you tick. **Stop download at** halts
 whatever is left, for example before work in the morning. A queue can also start
 whenever MDM starts.

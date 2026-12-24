@@ -2,7 +2,8 @@ Generate a `DESIGN.md` file at the project root that captures the current visual
 design system, so AI agents generating new screens stay on-brand.
 
 DESIGN.md follows the
-[official DESIGN.md format spec](https://raw.githubusercontent.com/google-labs-code/design.md/main/docs/spec.md):
+[official DESIGN.md format
+spec](https://raw.githubusercontent.com/google-labs-code/design.md/main/docs/spec.md):
 optional YAML frontmatter carrying machine-readable design tokens, followed by
 up to eight markdown sections in a fixed order. **Tokens are normative; prose
 provides context for how to apply them.** Sections may be omitted when not
@@ -407,7 +408,8 @@ directly: no post-processing, no framework runtime.
 
 1. **Tailwind expansion.** If the source uses Tailwind (className="bg-primary
    text-white rounded-lg px-6 py-3"), expand every utility to literal CSS
-   properties in the `css` string. Do **not** reference Tailwind classes; do **not**
+   properties in the `css` string. Do **not** reference Tailwind classes; do
+   **not**
    assume a Tailwind CSS bundle is loaded. Each component is self-contained.
 2. **Token resolution.** If the project exposes tokens as CSS custom properties
    on `:root` (e.g. `--color-primary`, `--radius-md`), reference them via

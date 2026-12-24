@@ -312,7 +312,8 @@ Windows. **Options → Accounts** says where they are. A
 - **From browser** — yt-dlp reads the chosen browser's cookies on this computer
   (Firefox, Chrome, Edge, Brave, Opera, Vivaldi, Chromium, Whale; Safari on
   macOS) for every video it looks up or downloads, pasted addresses included.
-  When the extension passed the page's own cookies, those are used instead. **Profile
+  When the extension passed the page's own cookies, those are used instead.
+  **Profile
   (optional)**: a profile's name or folder (**...** chooses one); empty, the one
   used last. Chrome, Edge and Brave lock their cookies on Windows: Firefox
   works. See
@@ -395,7 +396,8 @@ Control MDM from your phone or another computer on the local network: see
 - **Port** — 8463 by default.
 - **Status** — what it is doing, the address to open on the phone, and the
   certificate's fingerprint.
-- **Paired devices** — **Pair a device...** shows a QR code and a code; **Remove**
+- **Paired devices** — **Pair a device...** shows a QR code and a code;
+  **Remove**
   unpairs the device selected, at once.
 
 ## Elsewhere
@@ -407,7 +409,8 @@ A few settings live outside this window:
 - **Tasks → Torrent settings...** — sharing and file associations, and whether
   the browser hands `.torrent` downloads to MDM. See
   [Torrents](torrents.md#torrent-settings).
-- **View → Dark Mode support**, **Always dark**, **Theme**, **Draw with**, **Interface
+- **View → Dark Mode support**, **Always dark**, **Theme**, **Draw with**,
+  **Interface
   size** and **Language**. See [Getting started](getting-started.md#themes) and
   [Troubleshooting](troubleshooting.md).
 - **Help → Check for updates...** — **Check for updates at every start** is in

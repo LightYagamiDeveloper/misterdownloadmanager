@@ -49,7 +49,8 @@ the start time, 2 once or daily, 3 a stop time if you want one.*
 
 Back on the **Schedule** tab:
 
-- Tick **Turn off computer when done** and choose **Shut down**, **Sleep** or **Hibernate**.
+- Tick **Turn off computer when done** and choose **Shut down**, **Sleep** or
+  **Hibernate**.
   MDM shows a 30-second countdown first, so you can still cancel if you're at
   the computer.
 - Or tick **Exit Mister Download Manager when done**.
@@ -72,5 +73,7 @@ files are under **Finished** in the categories.
 ## Next steps
 
 - [Everything the Scheduler can do →](queues-and-scheduler.md)
-- [Keep some speed for everything else →](guide-keep-speed-for-everything-else.md)
-- [If the queue didn't start →](troubleshooting.md#the-scheduler-didnt-start-the-queue)
+- [Keep some speed for everything else
+  →](guide-keep-speed-for-everything-else.md)
+- [If the queue didn't start
+  →](troubleshooting.md#the-scheduler-didnt-start-the-queue)

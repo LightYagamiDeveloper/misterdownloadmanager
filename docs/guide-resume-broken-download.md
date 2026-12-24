@@ -41,7 +41,8 @@ signed in. Resuming then fails, because the old address no longer answers.
 5. Click **Resume**. The download continues from where it stopped, using the new
    address.
 
-The new address has to point at the same file. If it doesn't, MDM stops with **the
+The new address has to point at the same file. If it doesn't, MDM stops with
+**the
 file changed on the server**.
 
 ![File Properties with the download's address](images/help/resume-properties.webp) *Paste

@@ -16,7 +16,8 @@ help: download-list.md#categories
 
 ## Every file finds its folder
 
-A download falls into a category by its file type: **General**, **Compressed**, **Documents**, **Music**, **Programs**
+A download falls into a category by its file type: **General**, **Compressed**,
+**Documents**, **Music**, **Programs**
 or **Video**, and torrents into **Torrents**. Each category has its own folder
 inside your Downloads folder, so a ZIP file lands in `Downloads\Compressed` and
 a film in `Downloads\Video` without you choosing.
@@ -27,7 +28,8 @@ types and folder in one place.
 
 ## Finished and unfinished, at a glance
 
-The pane on the left has four branches. **All Downloads** holds everything, **Unfinished**
+The pane on the left has four branches. **All Downloads** holds everything,
+**Unfinished**
 what isn't complete yet and **Finished** what is, each by category. **Queues**
 lists each queue. The top branches show how many downloads they hold, and
 right-click → **Browse** opens a category's folder.

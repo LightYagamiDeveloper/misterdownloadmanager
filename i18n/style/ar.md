@@ -16,17 +16,20 @@
   the order. In dual forms, also make the related words dual (adjectives,
   pronouns, verbs). (ملف {n} -> {n} ملف; تم اختيارها (two) -> تم اختيارهما)
 - Ongoing progress and status texts (usually ending in ...) start with «قيد» +
-  verbal noun, not «جار». (جار التحقق... -> قيد التحقق...; جار تنزيل التحديث... ->
+  verbal noun, not «جار». (جار التحقق... -> قيد التحقق...; جار تنزيل التحديث...
+  ->
   قيد تنزيل التحديث...)
 - Shorten «هل أنت متأكد من أنك تريد X» to «هل أنت متأكد من X» (with a verbal
   noun). (هل أنت متأكد من أنك تريد حذفه -> هل أنت متأكد من حذفه)
 - Labels, checkboxes, menu items and buttons use the verbal noun (مصدر).
   Instructions and hints that address the user use the imperative (أنت form).
-  Replace «قم بـ» + verbal noun with a direct imperative. ((فصل الأسماء بمسافات) ->
+  Replace «قم بـ» + verbal noun with a direct imperative. ((فصل الأسماء بمسافات)
+  ->
   (افصل الأسماء بمسافات); قم بتشغيل الفيديو -> ابدأ تشغيل الفيديو)
 - Prefer active, direct verbs over the «يقوم بـ», «يتم…بواسطة» and «تم الاحتفاظ»
   constructions. Name the real agent when there is one. (يتم استخراج أرشيفات 7z
-  وRAR بواسطة 7-Zip -> يستخرج 7-Zip أرشيفات 7z وRAR; تقوم الخدمة بتنزيل التورنت ->
+  وRAR بواسطة 7-Zip -> يستخرج 7-Zip أرشيفات 7z وRAR; تقوم الخدمة بتنزيل التورنت
+  ->
   تجلب الخدمة التورنت)
 - Put the & accelerator before the first letter of the Arabic word, not inside
   it. (تط&بيق -> &تطبيق; إي&قاف -> &إيقاف)
@@ -36,7 +39,7 @@
   و«إلى»)
 - Keep ASCII ; and ? when they are syntax or examples (episode lists,
   wildcards). Do not convert them to Arabic ؛ or ؟. (1x2؛1x5-8؛2x1- ->
-  1x2;1x5-8;2x1-; * و؟ -> * و?)
+  1x2;1x5-8;2x1-; \* و؟ -> \* و?)
 - Make gender and number agree with the actual subject. Feminine subjects take
   feminine verbs, and the queue (قائمة الانتظار) is feminine. Apply the
   existential agreement «توجد» to feminine nouns. (لن يبدأ قائمة الانتظار -> لن

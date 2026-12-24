@@ -290,7 +290,9 @@ Everything below ships together, in version 0.5.0.
   media list, read only when asked
   ([#171](https://github.com/anefzaoui/misterdownloadmanager/issues/171))
 - ✅ The extension in the
-  [Chrome Web Store](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp): **Add
+  [Chrome Web
+  Store](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp):
+  **Add
   to Chrome** beside **Add to Firefox** on the website, in the help, the FAQ and
   the README; MDM's **Add Mister Download Manager to your browser** window opens
   the store in Chrome, Edge, Brave, Opera and Vivaldi, with the manual install
@@ -330,7 +332,8 @@ Everything below ships together, in version 0.5.0.
   ([#45](https://github.com/anefzaoui/misterdownloadmanager/issues/45))
 - ✅ A minimized MDM keeps working: queues, the Scheduler, download limits, the
   kill switch and saving the list no longer wait for the window to be restored
-- ✅ Download video: every button fits its text in every language (German **ffmpeg
+- ✅ Download video: every button fits its text in every language (German
+  **ffmpeg
   installieren** was cut), right to left too
   ([#172](https://github.com/anefzaoui/misterdownloadmanager/issues/172))
 - ✅ The engine tests that failed now and then on a busy computer (a refused
@@ -1125,7 +1128,8 @@ These ship in the next version.
   5500, older AMD Radeon cards) draws with OpenGL, then with Direct3D 12 on
   Windows' own software renderer (WARP) once OpenGL fails there: it can't start,
   is too old, shows no first window, or MDM freezes inside its driver (read from
-  the freeze report); remembered, **View → Draw with** says why, and choosing **OpenGL**
+  the freeze report); remembered, **View → Draw with** says why, and choosing
+  **OpenGL**
   tries it again
   ([#847](https://github.com/anefzaoui/misterdownloadmanager/issues/847))
 - ✅ Chinese, Japanese and Korean: interface text is at least 12 px (the theme's
@@ -1314,7 +1318,8 @@ These ship in the next version.
   batch, Link grabber's links) show one summary once all are done, with how many
   finished and which failed, Open folder and Show in list; a single download
   keeps its window
-  ([#766](https://github.com/anefzaoui/misterdownloadmanager/issues/766)). **Snooze**
+  ([#766](https://github.com/anefzaoui/misterdownloadmanager/issues/766)).
+  **Snooze**
   in Download complete keeps it away for 30 minutes, 1 hour, 8 hours or until
   MDM restarts, and Options → Downloads says until when, with Resume now
   ([#741](https://github.com/anefzaoui/misterdownloadmanager/issues/741))

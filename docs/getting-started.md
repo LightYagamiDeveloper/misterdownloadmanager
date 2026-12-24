@@ -107,12 +107,15 @@ icons and title bars:
 
 - ![Add URL on Linux, with its address box](images/add-url-linux.webp) *Add
   URL.*
-- ![A download's progress window on Linux: its speed, time left and connections](images/progress-linux.webp) *A
+- ![A download's progress window on Linux: its speed, time left and
+  connections](images/progress-linux.webp) *A
   download's progress.*
-- ![Add torrent on Linux, with the torrent's files](images/add-torrent-linux.webp) *Add
+- ![Add torrent on Linux, with the torrent's
+  files](images/add-torrent-linux.webp) *Add
   torrent.*
 - ![The Scheduler on Linux](images/scheduler-linux.webp) *The Scheduler.*
-- ![Options on its Connection page, on Linux](images/options-linux.webp) *Options.*
+- ![Options on its Connection page, on Linux](images/options-linux.webp)
+  *Options.*
 
 And on the other desktops it was checked on:
 
@@ -148,7 +151,8 @@ misterdownloadmanager-nmhost --unregister
 Already uninstalled? This removes the same files:
 
 ```sh
-find ~/.mozilla ~/.librewolf ~/.config -name com.misterdownloadmanager.host.json -delete 2>/dev/null
+find ~/.mozilla ~/.librewolf ~/.config -name com.misterdownloadmanager.host.json
+-delete 2>/dev/null
 ```
 
 ### On a Mac
@@ -347,7 +351,8 @@ notification area, nor behind the ^ hidden icons — the window minimizes to the
 taskbar instead, so downloads continue and there is a way back. An icon behind ^
 can be clicked to bring the window back, and starting MDM again always does. On
 macOS the window closes into the Dock, as Mac apps' windows do: click MDM's icon
-in the Dock (or in the menu bar) to bring it back, and quit with **Cmd+Q** or **Mister
+in the Dock (or in the menu bar) to bring it back, and quit with **Cmd+Q** or
+**Mister
 Download Manager → Quit**.
 
 On Linux this needs a tray, which most desktops have (KDE Plasma, Xfce,
@@ -360,7 +365,8 @@ tray icon's menu on Ubuntu's GNOME.*
 
 - Click the tray icon to bring the window back.
 - Right-click it for **Add new download**, **Add batch download**, **Downloads
-  in progress**, **Speed Limiter**, **Scheduler**, the main download queue, **Options**
+  in progress**, **Speed Limiter**, **Scheduler**, the main download queue,
+  **Options**
   and **Exit**.
 - **Downloads in progress** lists the running downloads. Choose one to see its
   progress window.
@@ -369,7 +375,8 @@ Minimize hides the main window there too, while **Minimize to the notification
 area** is on in **Options → General**. It is on by default; where the tray has
 no icon, Minimize sends the window to the taskbar instead.
 
-A download's progress window can go there as well, with its Minimize or with its **Hide
+A download's progress window can go there as well, with its Minimize or with its
+**Hide
 to the notification area** button: a short dash with an arrow down to the
 corner.
 

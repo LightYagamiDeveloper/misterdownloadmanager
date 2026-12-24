@@ -35,7 +35,8 @@ server's answers and errors.
    browser. See [Browser integration](browser-integration.md).
 7. If it says **the site sent a web page instead of the file**, the link led to
    the site's own page: a file host's countdown, a captcha, a **Download**
-   button to press, or a sign-in. MDM never saves that page as your file. Click **Open
+   button to press, or a sign-in. MDM never saves that page as your file. Click
+   **Open
    in browser** in the download's progress window (or open the link yourself),
    finish there, and when the browser starts the real download, MDM's extension
    hands it to MDM. Without the extension, let the browser download it.
@@ -87,9 +88,11 @@ extension's toolbar button says why it couldn't reach MDM; see
 - **Daily** starts only on the ticked days. **Once at** starts only on that
   date.
 - A computer that is asleep doesn't run anything until it wakes, unless the
-  queue has **Wake the computer to run this queue** ticked (on Windows it needs **Allow
+  queue has **Wake the computer to run this queue** ticked (on Windows it needs
+  **Allow
   wake timers** in the power plan; the Scheduler says when it's off). See
-  [Wake the computer to run a queue](queues-and-scheduler.md#wake-the-computer-to-run-a-queue).
+  [Wake the computer to run a
+  queue](queues-and-scheduler.md#wake-the-computer-to-run-a-queue).
 
 ## A video won't download
 
@@ -279,7 +282,8 @@ restarts MDM; your list, settings and downloads stay as they are:
 | Linux, another package manager's package (pacman, ...) | Nothing: the window says so, and your system's updates bring the new version. |
 
 MDM installs an update only when the release's list of checksums is signed by
-MDM's release key and the file matches it; anything else is refused, and **Download**
+MDM's release key and the file matches it; anything else is refused, and
+**Download**
 opens the
 [Releases](https://github.com/anefzaoui/misterdownloadmanager/releases) page
 instead. Updating this way starts with version 0.2.1: earlier versions open the
@@ -304,7 +308,8 @@ and the steps that make it happen. For a download, include the address if you
 can share it, and the reason shown under **Status**.
 
 You can also
-[open the form yourself](https://github.com/anefzaoui/misterdownloadmanager/issues/new?template=bug.yml);
+[open the form
+yourself](https://github.com/anefzaoui/misterdownloadmanager/issues/new?template=bug.yml);
 it asks for the same details.
 
 ## Next steps

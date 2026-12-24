@@ -13,7 +13,7 @@ Start by reading [README.md](README.md) and
    its licensing or trial. Behaviour is learned only from public documentation,
    screenshots and black-box use of a licensed copy. One exception, the
    maintainer's: the website's comparison page may show the other download
-   managers' own logos (never IDM's), small, to identify them, with a notice
+   managers' own logos (not IDM's, unless the maintainer explicitly approves), small, to identify them, with a notice
    that they belong to their owners and their sources in
    `website/assets/alts/SOURCES.txt`.
 2. Every user-visible text goes through `crate::i18n`; run
@@ -30,7 +30,7 @@ Start by reading [README.md](README.md) and
 6. Every PR description shows what it changed in screenshots, as many as it
    takes: each changed window and state, before and after, light and dark, a
    long language (de) and right to left (ar); phone width for the website. The
-   images live on the `pr-shots` branch (`<pr>/<name>.png`, never merged) and
+   images live on the `pr-shots` branch (`<pr>/<name>.png`, never merged unless the maintainer asks) and
    are embedded from
    `raw.githubusercontent.com/anefzaoui/misterdownloadmanager/pr-shots/`.
    Neutral test folders in shots, no IDM artwork. A change with nothing to see

@@ -235,7 +235,8 @@ Present the Nielsen's 10 heuristics scores as a table:
 | 10 | Help and Documentation | ? | |
 | **Total** | | **??/[applicable max]** | **[Rating band]** |
 
-The applicable maximum is 4 times the number of heuristics you actually scored: **/40**
+The applicable maximum is 4 times the number of heuristics you actually scored:
+**/40**
 when all ten apply, **/32** when two are `n/a`. Never print `/40` over a partial
 set.
 
@@ -376,7 +377,9 @@ Skip this step if the Setup slug was null (vague or root-level target).
    then run the write command:
 
    ```bash
-   IMPECCABLE_CRITIQUE_META='{"target":"<user phrasing>","total_score":<n>,"max_score":<n>,"na_heuristics":"<comma-separated numbers, or empty>","p0_count":<n>,"p1_count":<n>}' \
+   IMPECCABLE_CRITIQUE_META='{"target":"<user
+   phrasing>","total_score":<n>,"max_score":<n>,"na_heuristics":"<comma-separated
+   numbers, or empty>","p0_count":<n>,"p1_count":<n>}' \
      .claude/skills/impeccable/scripts/impeccable critique-storage write "<resolved target>" <body-file>
    ```
 
@@ -395,7 +398,8 @@ Skip this step if the Setup slug was null (vague or root-level target).
 4. **Read the trend** for context:
 
    ```bash
-   .claude/skills/impeccable/scripts/impeccable critique-storage trend "<resolved target>" 5
+   .claude/skills/impeccable/scripts/impeccable critique-storage trend
+   "<resolved target>" 5
    ```
 
    This returns a JSON array of the last 5 frontmatter entries (including the
@@ -648,7 +652,8 @@ Use plain language. If domain terms are unavoidable, define them inline.
 
 ##### 5. The Visual Noise Floor
 
-**Problem**: Every element has the same visual weight; nothing stands out. **Fix**:
+**Problem**: Every element has the same visual weight; nothing stands out.
+**Fix**:
 Establish clear hierarchy: one primary element, 2–3 secondary, everything else
 muted.
 
@@ -659,7 +664,8 @@ Standardize interaction patterns. Same type of action = same type of UI.
 
 ##### 7. The Multi-Task Demand
 
-**Problem**: Interface requires processing multiple simultaneous inputs (reading +
+**Problem**: Interface requires processing multiple simultaneous inputs (reading
++
 deciding + navigating). **Fix**: Sequence the steps. Let the user do one thing
 at a time.
 

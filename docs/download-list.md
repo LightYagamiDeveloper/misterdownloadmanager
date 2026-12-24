@@ -40,7 +40,8 @@ a column title to sort; its funnel filters.*
 - **Move a column:** drag its title sideways.
 - **Resize a column:** drag the line between two titles; double-click it to fit
   the column to its contents.
-- **Choose columns:** right-click any column title and tick the ones you want. **Reset
+- **Choose columns:** right-click any column title and tick the ones you want.
+  **Reset
   columns** in the same menu puts them back as they first were.
 
 MDM remembers the columns, their widths and the sort order.
@@ -50,7 +51,8 @@ MDM remembers the columns, their widths and the sort order.
 Each column title has a faint funnel. Click it to filter the list by that
 column:
 
-- **Source**, **Q** and **Status** offer a few values to tick, such as only **Error**
+- **Source**, **Q** and **Status** offer a few values to tick, such as only
+  **Error**
   under **Status**, or only **Not in a queue** under **Q**.
 - The other columns take text: type a word, and only rows whose cell contains it
   stay.
@@ -70,7 +72,8 @@ Downloads, Unfinished, Finished and Queues, each by category.*
 - **Finished** — complete downloads, by category.
 - **Queues** — each queue; select one to see only its downloads.
 
-Each download falls into a category by its file type: **General**, **Compressed**, **Documents**, **Music**, **Programs**
+Each download falls into a category by its file type: **General**,
+**Compressed**, **Documents**, **Music**, **Programs**
 or **Video**. Torrents have their own **Torrents** category. Each category has
 its own folder, by default inside your Downloads folder (`Downloads\Compressed`,
 `Downloads\Video` and so on; General uses `Downloads` itself).

@@ -1,3 +1,5 @@
+# Degraded documenter
+
 <!--
   Generated from skill/agents/ at build time. Do not edit; edit the agent
   definition.

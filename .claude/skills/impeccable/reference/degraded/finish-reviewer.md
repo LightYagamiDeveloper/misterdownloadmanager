@@ -1,3 +1,5 @@
+# Degraded finish reviewer
+
 <!--
   Generated from skill/agents/ at build time. Do not edit; edit the agent
   definition.
@@ -144,7 +146,7 @@ whatever the builder's abstraction dropped.
    make the first material fix a rebuild directive naming the comp regions to
    re-derive and the assets to produce; a list of patches against a rejected
    page launders the rejection into an approval. A fix that requires producing
-   an asset says so explicitly ("produce: <region> as a raster asset"), never
+   an asset says so explicitly ("produce: `region` as a raster asset"), never
    phrased as a style adjustment the parent will answer with CSS. The comp is
    the spec for composition, topology, element inventory, density, lettering
    character, and material; it is not a pixel spec for semantics, accessibility,

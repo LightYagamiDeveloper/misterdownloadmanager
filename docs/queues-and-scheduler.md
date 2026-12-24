@@ -2,7 +2,8 @@
 
 [← Back to docs index](README.md)
 
-A **queue** is a list of downloads that run in order, a few at a time. The **Scheduler**
+A **queue** is a list of downloads that run in order, a few at a time. The
+**Scheduler**
 starts and stops queues by the clock, and decides what happens when a queue is
 done.
 

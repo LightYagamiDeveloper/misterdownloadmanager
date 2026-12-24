@@ -12,11 +12,13 @@
   occupato ({status}); riprova più tardi)
 - Address the user as 'tu'. Render 'Are you sure you want to…?' as 'Vuoi davvero
   …?', not a bare infinitive question. Short confirmation questions without 'Are
-  you sure' may stay as an infinitive question. (Eliminare "{name}" dall'elenco… ->
+  you sure' may stay as an infinitive question. (Eliminare "{name}" dall'elenco…
+  ->
   Vuoi davvero eliminare "{name}" dall'elenco…; Ripristinare {names} come in
   origine…? (kept infinitive))
 - Keep the definite article in labels, checkboxes, menu commands and titles. Do
-  not use telegraphic style without articles. (Personalizza tasti per impedire… ->
+  not use telegraphic style without articles. (Personalizza tasti per impedire…
+  ->
   Personalizza i tasti per impedire…; Usa impostazioni di sistema -> Usa le
   impostazioni di sistema)
 - Join noun + noun compounds in titles and labels with 'di' plus the article. Do
@@ -24,7 +26,8 @@
   Lettura elenco file... -> Lettura dell'elenco dei file...)
 - Ongoing progress and status texts: when the text is only an action noun, add
   'in corso' before the trailing '...'. Otherwise use 'action noun + di +
-  object...'. Keep the ellipsis. (Verifica... -> Verifica in corso...; Avvio... ->
+  object...'. Keep the ellipsis. (Verifica... -> Verifica in corso...; Avvio...
+  ->
   Avvio in corso...)
 - Render 'X could not be …' / 'X failed' errors as 'Impossibile + infinitive +
   X'. Do not use 'X non è stato …'. ({file} non è stato aperto: {error} ->
@@ -32,7 +35,8 @@
   impossibile stabilire la connessione protetta)
 - Make adjectives and participles agree with the Italian noun they refer to,
   even when English gives no clue. (molto più lento delle altre connessioni ->
-  molto più lenta delle altre connessioni; visualizzato nell'elenco delle code ->
+  molto più lenta delle altre connessioni; visualizzato nell'elenco delle code
+  ->
   visualizzata nell'elenco delle code)
 - Category, legend and list labels standing for groups of items take the plural.
   (Compresso -> Compressi; Pronto: {list} -> Pronti: {list})
@@ -55,7 +59,8 @@
   del tuo sistema -> con il gestore di pacchetti del sistema)
 - Say 'finestra', not 'finestra di dialogo'. Name the window descriptively
   instead of quoting its button. (Non mostrare più questa finestra di dialogo ->
-  Non mostrare più questa finestra; Mostra la finestra di dialogo Avvia download ->
+  Non mostrare più questa finestra; Mostra la finestra di dialogo Avvia download
+  ->
   Mostra la finestra di avvio del download)
 - Render 'X needed' / 'this needs X' as 'Serve X' / 'Serve un…'. Do not use 'X
   necessario' or 'richiede'. (7-Zip necessario -> Serve 7-Zip; {service}: questo
@@ -97,5 +102,6 @@
   anche il file {n} dal disco -> Elimina anche {n} file dal disco; {listed} di
   {total} video elencati (singular form) -> {listed} di {total} video elencato)
 - Use abbreviated units and key names as Italian keyboards and UIs show them.
-  Write 'byte' in lowercase. ({h} ora/e {m} min -> {h} h {m} min; ({bytes} Byte) ->
+  Write 'byte' in lowercase. ({h} ora/e {m} min -> {h} h {m} min; ({bytes} Byte)
+  ->
   ({bytes} byte))

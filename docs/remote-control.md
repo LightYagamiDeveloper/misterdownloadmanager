@@ -35,7 +35,8 @@ allow it on private networks, or the phone can't reach MDM.
    expected: MDM made its own certificate, on your computer, and no public
    authority knows it. To be sure the page is your MDM's, open the warning's
    details: the certificate's **SHA-256 fingerprint** is the one **Options →
-   Remote** shows. Then continue to the page (**Advanced → Proceed** in Chrome, **Show
+   Remote** shows. Then continue to the page (**Advanced → Proceed** in Chrome,
+   **Show
    details → visit this website** in Safari).
 4. The code is filled in when you scanned the QR code; otherwise type it. Give
    the phone a name, and tap **Pair**. The window on the computer says so, and
@@ -50,10 +51,12 @@ screen (the browser's menu: **Add to Home screen**).
 ## What the page does
 
 - **Add**: a download's address or a magnet link, or a `.torrent` file from the
-  phone. Pick a **Category** (or let the file's type pick it), and **When**: **Start
+  phone. Pick a **Category** (or let the file's type pick it), and **When**:
+  **Start
   now**, or wait in a queue. A torrent is added with all its files, once MDM has
   read them (a magnet link can take a moment).
-- **The list**: every download with its progress, speed and size, with **All**, **Unfinished**
+- **The list**: every download with its progress, speed and size, with **All**,
+  **Unfinished**
   and **Finished**. **Pause** and **Start** each one; **×** removes it from the
   list, and with **Delete the file too**, deletes its file from the computer.
 - **The queues**: start and stop each one.
@@ -80,7 +83,8 @@ nothing listens any more.
 
 - **Listen on**: **Every local network address** (the default) listens on each
   private address of the computer (`192.168.x.x`, `10.x.x.x`, `172.16–31.x.x`,
-  and IPv6's `fd…`), one by one, and follows them when you join another network. **This
+  and IPv6's `fd…`), one by one, and follows them when you join another network.
+  **This
   computer only** listens on `127.0.0.1`. Or pick one address of one adapter.
 - **Port**: `8463` unless another program uses it; then pick another (1024 to
   65535).

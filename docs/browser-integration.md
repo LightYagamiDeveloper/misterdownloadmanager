@@ -18,7 +18,8 @@ adapter and speed limits apply as usual. It solves no challenge: a site that
 still wants one answered refuses again, and MDM says *this site lets only
 browsers through*; Alt+click the link to leave the download to the browser.
 
-The extension works in **Google Chrome**, **Microsoft Edge**, **Brave**, **Opera**
+The extension works in **Google Chrome**, **Microsoft Edge**, **Brave**,
+**Opera**
 and **Vivaldi**, in **Firefox** 140 or later, and in **Safari** 17 or later on a
 Mac (see [Safari](#safari-macos)).
 
@@ -51,7 +52,8 @@ own window opens each browser's store page for you.*
 
 Firefox 140 or later is needed. Install the add-on from its page on
 addons.mozilla.org,
-[Mister Download Manager](https://addons.mozilla.org/firefox/addon/mister-download-manager/):
+[Mister Download
+Manager](https://addons.mozilla.org/firefox/addon/mister-download-manager/):
 click **Add to Firefox**. Firefox keeps it updated. Zen and LibreWolf install it
 from the same page. (MDM's **Add Mister Download Manager to your browser**
 window opens that page for you.)
@@ -59,8 +61,10 @@ window opens that page for you.)
 ### Chrome, Edge, Brave, Opera and Vivaldi
 
 Install the extension from its page in the Chrome Web Store,
-[Mister Download Manager](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp):
-click **Add to Chrome**. In Edge the button is **Get**: Edge first asks to **Allow
+[Mister Download
+Manager](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp):
+click **Add to Chrome**. In Edge the button is **Get**: Edge first asks to
+**Allow
 extensions from other stores** (click **Allow**), then **Add extension**. The
 browser keeps it updated. MDM's **Add Mister Download Manager to your browser**
 window opens that page in each browser for you, and Chrome may offer it by
@@ -208,11 +212,14 @@ download back to the browser.
 
 <!-- steps -->
 
-1. ![Download File Info in MDM for a file clicked in the browser](images/help/catch-file-info.webp) *Click
+1. ![Download File Info in MDM for a file clicked in the
+   browser](images/help/catch-file-info.webp) *Click
    a download link in the browser: Download File Info opens in MDM.*
-2. ![The progress window of a download coming in over several connections](images/help/catch-progress.webp) *Start
+2. ![The progress window of a download coming in over several
+   connections](images/help/catch-progress.webp) *Start
    Download: the progress window shows it coming in.*
-3. ![Download complete, with Open, Open with..., Open folder and Close](images/help/catch-complete.webp) *Download
+3. ![Download complete, with Open, Open with..., Open folder and
+   Close](images/help/catch-complete.webp) *Download
    complete: Open the file, or Open folder.*
 
 Downloads from a private window use that window's cookies, never the normal
@@ -310,7 +317,8 @@ saved with. A file the site sends through a program's address (`stream.php`,
 `remote_control.php`, `videoplayback`, a bare number) has no name of its own:
 it's named after the page (`The page.mp4`; a title's site name at its end, as in
 `The page | Example`, is left out), or after the `file=` name in its address
-when there is one, with the type its server says it is (MP4, not PHP). With **Prefix
+when there is one, with the type its server says it is (MP4, not PHP). With
+**Prefix
 media file names with the page title** on, a file with a name of its own is
 named after the page, then that name (`The page - clip.mp4`). Click **Download**
 beside one: a stream opens MDM's **Download video from a page** window, which
@@ -340,7 +348,8 @@ stream (its referrer and origin, else the page as the referrer).
 
 Select part of a page and right-click it for **Download selected links with
 Mister Download Manager**, or right-click the page for **Download all links with
-Mister Download Manager**: the links open in **[Link grabber](link-grabber.md)**,
+Mister Download Manager**: the links open in **[Link
+grabber](link-grabber.md)**,
 sorted into packages, where you tick the ones you want. A page with tens of
 thousands of links works too: the extension sends a long list in parts, and Link
 grabber shows it once they are all in.
@@ -358,7 +367,8 @@ logo and a green **Download video** part, an arrow for its list and **✕** to
 hide it on this video. It follows Windows' light or dark mode. As it appears,
 MDM looks the video up (when MDM is running), and the button then names the best
 quality it found (**1080p**, **4K**). Click it and that quality downloads at
-once, with only its progress window; MDM's main window stays where it is (with **Do
+once, with only its progress window; MDM's main window stays where it is (with
+**Do
 not start downloading, only add files to the queue** on in Options, it goes in
 the queue instead). Clicking while MDM is still looking works too: it takes the
 best quality as soon as it is known. A video that plays a plain file (not a

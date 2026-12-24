@@ -280,7 +280,8 @@ the board, the action, the stamp and links, not to paragraphs or headings.
 
 ## Typography
 
-**Display Font:** Archivo, variable width, condensed (with Segoe UI, system-ui) **Body
+**Display Font:** Archivo, variable width, condensed (with Segoe UI, system-ui)
+**Body
 Font:** Archivo at normal width (with Segoe UI, system-ui; Tahoma and Noto Sans
 Arabic for Arabic and Persian) **Label/Mono Font:** Cascadia Mono (with
 Consolas, SF Mono) for code and the barcode's human-readable line
@@ -354,13 +355,16 @@ separating inside a sheet. In the navy depot the shadows turn to plain black.
 ### Shadow Vocabulary
 
 - **Sheet**
-  (`box-shadow: 0 1px 0 rgba(6, 22, 60, .14), 0 16px 32px -14px rgba(4, 18, 52, .5)`):
+  (`box-shadow: 0 1px 0 rgba(6, 22, 60, .14), 0 16px 32px -14px rgba(4, 18, 52,
+  .5)`):
   every sheet lying on the board.
 - **Lift**
-  (`box-shadow: 0 2px 0 rgba(6, 22, 60, .16), 0 28px 48px -18px rgba(3, 14, 44, .6)`):
+  (`box-shadow: 0 2px 0 rgba(6, 22, 60, .16), 0 28px 48px -18px rgba(3, 14, 44,
+  .6)`):
   the waybill, screenshots, menus, the language dialog, the language offer.
 - **Sticker edge**
-  (`box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18), 0 0 0 1.5px rgba(4, 32, 10, .55)`):
+  (`box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18), 0 0 0 1.5px rgba(4, 32, 10,
+  .55)`):
   the Download button only; a pressed-in lower edge and a dark rim, not a drop.
 
 ### Named Rules

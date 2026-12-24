@@ -183,32 +183,39 @@ Prefer the narrowest exception:
 Example value-specific exception:
 
 ```bash
-.claude/skills/impeccable/scripts/impeccable hooks ignore-value overused-font Inter --shared --reason "User confirmed Inter is intentional"
+.claude/skills/impeccable/scripts/impeccable hooks ignore-value overused-font
+Inter --shared --reason "User confirmed Inter is intentional"
 ```
 
 Example self-served exception, with the evidence named:
 
 ```bash
-.claude/skills/impeccable/scripts/impeccable hooks ignore-value bounce-easing bounce-ball --shared --reason "Agent: literal ball-bounce animation, bounce easing is the subject"
+.claude/skills/impeccable/scripts/impeccable hooks ignore-value bounce-easing
+bounce-ball --shared --reason "Agent: literal ball-bounce animation, bounce
+easing is the subject"
 ```
 
 Example whole-rule font exception:
 
 ```bash
-.claude/skills/impeccable/scripts/impeccable hooks ignore-rule overused-font --all-values --reason "User asked to ignore overused fonts generally"
+.claude/skills/impeccable/scripts/impeccable hooks ignore-rule overused-font
+--all-values --reason "User asked to ignore overused fonts generally"
 ```
 
 Example one-rule-in-one-file exception, for a file that is still worth reviewing
 for everything else:
 
 ```bash
-.claude/skills/impeccable/scripts/impeccable hooks ignore-value design-system-font-size "*" --file "src/overlay/widget.js" --reason "Injected widget builds its own type scale; DESIGN.md's ramp describes the site"
+.claude/skills/impeccable/scripts/impeccable hooks ignore-value
+design-system-font-size "*" --file "src/overlay/widget.js" --reason "Injected
+widget builds its own type scale; DESIGN.md's ramp describes the site"
 ```
 
 Example whole-file exception, for a file that is out of scope entirely:
 
 ```bash
-.claude/skills/impeccable/scripts/impeccable hooks ignore-file "src/legacy/Card.tsx"
+.claude/skills/impeccable/scripts/impeccable hooks ignore-file
+"src/legacy/Card.tsx"
 ```
 
 ## Constraints

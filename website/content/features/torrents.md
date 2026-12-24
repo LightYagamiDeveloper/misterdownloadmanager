@@ -18,7 +18,8 @@ help: torrents.md
 
 Click **Add Torrent** on the toolbar to open a `.torrent` file, or use the arrow
 next to it for **Add magnet link...**. A magnet link pasted into **Add URL**
-works too. Torrents land in the same list as your other downloads, marked **Torrent**
+works too. Torrents land in the same list as your other downloads, marked
+**Torrent**
 in the **Source** column, and go into queues and the Scheduler like them.
 
 The torrent engine is written in Rust, and every piece is checked against the
@@ -53,7 +54,8 @@ see.
 
 - **Download in order**, to watch a video while it downloads, with each file's
   first and last pieces early. Other torrents fetch the rarest pieces first.
-- **Torrent commands** in the right-click menu: **Recheck files**, **Reannounce**, **Add
+- **Torrent commands** in the right-click menu: **Recheck files**,
+  **Reannounce**, **Add
   trackers...** and **Copy magnet link**. Files can be ticked and unticked while
   it runs.
 - **Limits**: stop sharing at a share ratio or after some minutes, and cap what

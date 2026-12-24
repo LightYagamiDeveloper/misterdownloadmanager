@@ -26,7 +26,8 @@ In the window:
    like.
 3. **Send on GitHub** opens GitHub's **Crash report** form in your browser,
    already filled in, along with the folder that holds the report. Drag the
-   report's file into the form, check it, and submit. You need a GitHub account. **Nothing
+   report's file into the form, check it, and submit. You need a GitHub account.
+   **Nothing
    is sent by itself.**
 4. If someone already reported the same problem, the window says so (**Already
    reported as issue #…**). **Open the reported issue** opens it and puts your
@@ -123,7 +124,8 @@ How it works: a second copy of MDM, the **monitor**, starts beside it with
 - **A `.dmp` from an issue:**
 
   ```text
-  cargo run -p mdm-crash --bin mdm-symbolicate -- crash.dmp MisterDownloadManager-<version>-symbols-windows-x64.zip
+  cargo run -p mdm-crash --bin mdm-symbolicate -- crash.dmp
+  MisterDownloadManager-<version>-symbols-windows-x64.zip
   ```
 
 - **Testing it.** `cargo test -p mdm-crash` runs a real freeze, panic and crash

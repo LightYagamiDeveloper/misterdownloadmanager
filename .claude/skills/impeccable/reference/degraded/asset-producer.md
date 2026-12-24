@@ -1,3 +1,5 @@
+# Degraded asset producer
+
 <!--
   Generated from skill/agents/ at build time. Do not edit; edit the agent
   definition.

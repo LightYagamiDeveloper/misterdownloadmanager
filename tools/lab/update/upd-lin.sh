@@ -98,11 +98,11 @@ PY
   if [ -z "$pid" ]; then log "  MDM showed no window (see $w/stdout.log)"; kill $srv $slow 2>/dev/null; return; fi
   sleep 2
   before=$(mine "$pid")
-  ( [ "$kind" = appimage ] && export APPIMAGE=$prog; MDM_DATA_DIR=$w/data "$prog" /show updates >/dev/null 2>&1 )
+  if [ "$kind" = appimage ]; then (APPIMAGE=$prog MDM_DATA_DIR=$w/data "$prog" /show updates >/dev/null 2>&1); else (MDM_DATA_DIR=$w/data "$prog" /show updates >/dev/null 2>&1); fi
   upd=""
   for _ in $(seq 100); do upd=$(mine "$pid" | grep -vxF -f <(echo "$before") | head -1); [ -n "$upd" ] && break; sleep 0.1; done
   sleep 2
-  ( [ "$kind" = appimage ] && export APPIMAGE=$prog; MDM_DATA_DIR=$w/data "$prog" /show update-now >/dev/null 2>&1 )
+  if [ "$kind" = appimage ]; then (APPIMAGE=$prog MDM_DATA_DIR=$w/data "$prog" /show update-now >/dev/null 2>&1); else (MDM_DATA_DIR=$w/data "$prog" /show update-now >/dev/null 2>&1); fi
   log "  Update now pressed (window $upd)"
   [ "$close" = download ] && { sleep 1.5; wmctrl -i -c "$upd"; log "  the update window closed while it downloads"; }
   [ "$close" = install ] && { sleep 3; wmctrl -i -c "$upd"; log "  the update window closed during 'Installing the update...'"; }

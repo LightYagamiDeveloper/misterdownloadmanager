@@ -37,12 +37,14 @@ Each column title has a faint funnel. Click it to keep only some rows:
 - On **Q**, tick **In a queue** or **Not in a queue**.
 - On **File Name**, **Description** and the other columns, type a word.
 
-A filtered column's funnel turns blue. Right-click a column title and choose **Clear
+A filtered column's funnel turns blue. Right-click a column title and choose
+**Clear
 all filters** to see everything again.
 
 ## Narrow it down with categories and sorting
 
-- Click **Unfinished** or **Finished** in the categories, or a category such as **Video**,
+- Click **Unfinished** or **Finished** in the categories, or a category such as
+  **Video**,
   to see only those downloads.
 - Click a column title to sort: **Added** for the newest, **Size** for the
   biggest, **File Name** for A to Z. Click again to reverse.

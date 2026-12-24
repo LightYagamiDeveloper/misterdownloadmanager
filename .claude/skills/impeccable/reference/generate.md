@@ -121,7 +121,8 @@ on Codex, in an exec you yield from, the way Step 3 runs the poll.
   makes it obvious; skip it otherwise.
 - `--dev-url`: the origin from 1; omit it and the boot probes.
 - `--selector`: a unique class first, then a landmark tag plus class, an id last
-  (every variant mounts a copy of the element, so an id repeats in the DOM). **The
+  (every variant mounts a copy of the element, so an id repeats in the DOM).
+  **The
   request names a repeated component in plural** ("the pricing cards"): target
   the container that holds the set, so one scoped stylesheet restyles every
   instance. One read of the source file that renders the element is allowed when
@@ -176,7 +177,8 @@ accept.
 **Reply and wait in one call**, with the file you wrote:
 
 ```bash
-.claude/skills/impeccable/scripts/impeccable live-poll --reply EVENT_ID done --file src/App.jsx --then-poll
+.claude/skills/impeccable/scripts/impeccable live-poll --reply EVENT_ID done
+--file src/App.jsx --then-poll
 ```
 
 This replies done (the browser mounts the variants) and then blocks until the
@@ -204,7 +206,8 @@ components, and their accept is mechanical), `mode: "insert"`,
 
 ## Step 4: Accept and close
 
-The call from Step 3 returns the user's choice. **`discard`**: nothing to do. **`accept`**:
+The call from Step 3 returns the user's choice. **`discard`**: nothing to do.
+**`accept`**:
 `_acceptResult.carbonize: true` is the normal case, and the cleanup is live.md's **Required
 after accept**, unchanged: move the accepted variant's rules into the stylesheet
 that already owns the element with real selectors, bake the chosen knob values
