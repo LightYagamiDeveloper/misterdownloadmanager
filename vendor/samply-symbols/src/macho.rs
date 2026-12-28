@@ -29,7 +29,10 @@ use crate::symbol_map_object::{
 /// Converts a cpu type/subtype pair into the architecture name.
 ///
 /// For example, this converts `CPU_TYPE_ARM64, CPU_SUBTYPE_ARM64E` to `Some("arm64e")`.
-fn macho_arch_name_for_cpu_type(cputype: u32, cpusubtype: u32) -> Option<&'static str> {
+fn macho_arch_name_for_cpu_type(
+    cputype: macho::CpuType,
+    cpusubtype: macho::CpuSubtypeId,
+) -> Option<&'static str> {
     use object::macho::*;
     let s = match (cputype, cpusubtype) {
         (CPU_TYPE_X86, _) => "i386",
@@ -103,15 +106,16 @@ pub fn get_fat_archive_members_impl<FC: FileContents, FA: FatArch>(
 
     for fat_arch in arches {
         let (cputype, cpusubtype) = (fat_arch.cputype(), fat_arch.cpusubtype());
-        let arch = macho_arch_name_for_cpu_type(cputype, cpusubtype).map(ToString::to_string);
+        let arch =
+            macho_arch_name_for_cpu_type(cputype, cpusubtype.id()).map(ToString::to_string);
         let (start, size) = fat_arch.file_range();
         let file =
             File::parse(file_contents.range(start, size)).map_err(Error::MachOHeaderParseError)?;
         let uuid = file.mach_uuid().ok().flatten().map(Uuid::from_bytes);
         members.push(FatArchiveMember {
             offset_and_size: (start, size),
-            cputype,
-            cpusubtype,
+            cputype: cputype.0,
+            cpusubtype: cpusubtype.0,
             arch,
             uuid,
         });
@@ -624,7 +628,7 @@ impl<'data, R: ReadRef<'data>> MachOData<'data, R> {
     fn get_arch_impl<M: MachHeader>(&self) -> Option<&'static str> {
         let header = M::parse(self.data, self.header_offset).ok()?;
         let endian = header.endian().ok()?;
-        macho_arch_name_for_cpu_type(header.cputype(endian), header.cpusubtype(endian))
+        macho_arch_name_for_cpu_type(header.cputype(endian), header.cpusubtype(endian).id())
     }
 
     fn load_command_iter<M: MachHeader>(

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "metadata": {
+    "source": "local",
+    "provider": null,
+    "organization": null,
+    "repositoryId": null,
+    "repositoryName": null,
+    "createdAt": "2026-12-27T20:51:25.794Z",
+    "updatedAt": "2026-12-27T20:51:25.794Z",
+    "languages": [
+      "CSS",
+      "Dockerfile",
+      "HTML",
+      "JSON",
+      "Javascript",
+      "Markdown",
+      "Powershell",
+      "Python",
+      "Rust",
+      "Shell",
+      "Swift",
+      "TypeScript",
+      "XML",
+      "YAML"
+    ]
+  },
+  "tools": [
+    {
+      "toolId": "markdownlint",
+      "localConfigurationFile": ".markdownlint.json",
+      "useLocalConfigurationFile": true,
+      "patterns": []
+    },
+    {
+      "toolId": "Bandit",
+      "localConfigurationFile": ".bandit",
+      "useLocalConfigurationFile": true,
+      "patterns": []
+    }
+  ],
+  "exclude": []
+}

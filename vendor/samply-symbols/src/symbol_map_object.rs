@@ -46,7 +46,9 @@ impl<'a, Symbol: object::ObjectSymbol<'a>> std::fmt::Debug for FullSymbolListEnt
                 .finish(),
             Self::Export(arg0) => f
                 .debug_tuple("Export")
-                .field(&std::str::from_utf8(arg0.name()).unwrap())
+                .field(&String::from_utf8_lossy(
+                    arg0.name().name().unwrap_or_default(),
+                ))
                 .finish(),
             Self::EndAddress => write!(f, "EndAddress"),
         }
@@ -62,7 +64,12 @@ impl<'a, Symbol: object::ObjectSymbol<'a>> FullSymbolListEntry<'a, Symbol> {
             FullSymbolListEntry::Symbol(symbol) => {
                 String::from_utf8_lossy(symbol.name_bytes().ok()?)
             }
-            FullSymbolListEntry::Export(export) => String::from_utf8_lossy(export.name()),
+            FullSymbolListEntry::Export(export) => match export.name() {
+                object::NameOrOrdinal::Name(name) => {
+                    Cow::Owned(String::from_utf8_lossy(name).into_owned())
+                }
+                object::NameOrOrdinal::Ordinal(_) => Cow::Borrowed(""),
+            },
         };
         Some(name)
     }
@@ -103,8 +110,8 @@ impl<'a, Symbol: object::ObjectSymbol<'a> + 'a> SymbolList<'a, Symbol> {
 
                 // Match sections in debug files which correspond to executable sections in the original binary.
                 // "SectionKind::EmptyButUsedToBeText"
-                (SectionKind::UninitializedData, SectionFlags::Elf { sh_flags })
-                    if sh_flags & u64::from(object::elf::SHF_EXECINSTR) != 0 =>
+                (SectionKind::UninitializedData, SectionFlags::Elf { sh_flags, .. })
+                    if sh_flags.0 & object::elf::SHF_EXECINSTR.0 != 0 =>
                 {
                     Some(section.index())
                 }
@@ -159,9 +166,12 @@ impl<'a, Symbol: object::ObjectSymbol<'a> + 'a> SymbolList<'a, Symbol> {
 
         // 3. Exports (only used by exe / dll objects)
         if let Ok(exports) = object_file.exports() {
-            for export in exports {
+            for export in exports.flatten() {
+                let object::ExportTarget::Address { address } = export.target() else {
+                    continue;
+                };
                 entries.push((
-                    (export.address() - base_address) as u32,
+                    (address - base_address) as u32,
                     FullSymbolListEntry::Export(export),
                 ));
             }
