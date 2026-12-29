@@ -137,8 +137,8 @@ tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws-
 rcgen = { version = "0.14", default-features = false, features = ["crypto", "aws_lc_rs", "pem"] }
 # Their dates (rcgen's own).
 time = { version = "0.3", default-features = false, features = ["std"] }
-serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.154"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
 toml = { version = "1.1.2", default-features = false, features = ["std", "parse", "serde"] }
 serde_urlencoded = "0.7.1"
 sha2 = "0.11.1"
