@@ -40,7 +40,7 @@ base64.workspace = true
 hex.workspace = true
 # Proxy auto-config scripts (src/pac.rs): QuickJS, built from C (no bindgen: its bindings come
 # with it). Only the language: no module loader, no file or OS access.
-rquickjs = { version = "0.14.0", default-features = false, features = ["std"] }
+rquickjs = { version = "0.15.0", default-features = false, features = ["std"] }
 suppaftp.workspace = true
 hickory-resolver.workspace = true
 socket2.workspace = true
@@ -64,7 +64,7 @@ windows-sys.workspace = true
 # 32-bit Windows: QuickJS's bindings don't come with it for that system, so they are made from
 # its C headers as it builds (libclang, as BoringSSL's are).
 [target.'cfg(all(windows, target_arch = "x86"))'.dependencies]
-rquickjs = { version = "0.14.0", default-features = false, features = ["std", "bindgen"] }
+rquickjs = { version = "0.15.0", default-features = false, features = ["std", "bindgen"] }
 
 [target.'cfg(unix)'.dependencies]
 # The free-space probe (src/disk.rs): statvfs and statfs, safely (already in the tree).
