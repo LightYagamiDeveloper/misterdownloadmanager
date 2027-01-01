@@ -147,14 +147,7 @@ pub fn files_from_bytes(torrent: &[u8]) -> Result<Vec<FileEntry>, TorrentError> 
     let meta = librqbit::torrent_from_bytes(torrent).map_err(|_| TorrentError::NotATorrent)?;
     let hash = meta.info_hash.as_string();
     let info = meta.info.data.validate().map_err(engine)?;
-    let mut entries: Vec<FileEntry> = info
-        .iter_file_details()
-        .map(|f| FileEntry {
-            path: f.filename.to_pathbuf(),
-            size: f.len,
-            padding: f.attrs().padding,
-        })
-        .collect();
+    let mut entries = collect_file_entries(info.iter_file_details());
     rename_plugin::apply_from_memory(&hash, &mut entries);
     Ok(entries)
 }
@@ -257,6 +250,18 @@ pub struct FileEntry {
     pub size: u64,
     /// BEP 47 padding files: never shown, never chosen.
     pub padding: bool,
+}
+
+fn collect_file_entries<'a, B: AsRef<[u8]> + 'a>(
+    details: impl Iterator<Item = librqbit::FileDetails<'a, B>>,
+) -> Vec<FileEntry> {
+    details
+        .map(|f| FileEntry {
+            path: f.filename.to_pathbuf(),
+            size: f.len,
+            padding: f.attrs().padding,
+        })
+        .collect()
 }
 
 /// What a torrent holds, before anything is downloaded.
@@ -833,15 +838,7 @@ impl Torrents {
         };
         // Refused before anyone picks files from it (#40).
         safe_names(r.info.iter_file_details())?;
-        let files = r
-            .info
-            .iter_file_details()
-            .map(|f| FileEntry {
-                path: f.filename.to_pathbuf(),
-                size: f.len,
-                padding: f.attrs().padding,
-            })
-            .collect();
+        let files = collect_file_entries(r.info.iter_file_details());
         Ok(Meta {
             name: r
                 .info
@@ -1357,15 +1354,7 @@ fn stats_of(h: &librqbit::ManagedTorrent, hash: &str, checks: &Checks) -> Stats 
 /// A torrent's files and piece size, from its metadata (which doesn't wait on its state).
 fn files_of(h: &librqbit::ManagedTorrent) -> Option<(Vec<FileEntry>, u32)> {
     h.with_metadata(|m| {
-        let files = m
-            .info
-            .iter_file_details()
-            .map(|f| FileEntry {
-                path: f.filename.to_pathbuf(),
-                size: f.len,
-                padding: f.attrs().padding,
-            })
-            .collect::<Vec<_>>();
+        let files = collect_file_entries(m.info.iter_file_details());
         (files, m.info.lengths().default_piece_length())
     })
     .ok()
