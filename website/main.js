@@ -144,11 +144,11 @@
   // events (request sent, receiving at what rate, delivered) appear as they are reached.
   var RACES = [
     { label: "faster", note: t("1 GiB over a fast link. IDM spends 3 s before its first request reaches the server."),
-      mdm: [14, 438, 556], idm: [3076, 1831, 545], e2e: [1009, 5456], ratio: 5.41, bytes: 1073741824 },
+      mdm: [14, 438, 556], idm: [3076, 1831, 545], e2e: [1009, 5456], ratio: 5.41, bytes: 1024 * 1024 * 1024 },
     { label: "faster", note: t("A 256 KiB file. MDM is done in 30 ms; IDM is still starting."),
-      mdm: [14, 7, 8], idm: [3090, 25, 32], e2e: [30, 3141], ratio: 105.9, bytes: 262144 },
+      mdm: [14, 7, 8], idm: [3090, 25, 32], e2e: [30, 3141], ratio: 105.9, bytes: 256 * 1024 },
     { label: "faster", note: t("A server that allows two connections. MDM learns it and keeps to two; IDM opened 480."),
-      mdm: [14, 12546, 9], idm: [3069, 12733, 48], e2e: [12568, 15864], ratio: 1.26, bytes: 52428800 }
+      mdm: [14, 12546, 9], idm: [3069, 12733, 48], e2e: [12568, 15864], ratio: 1.26, bytes: 50 * 1024 * 1024 }
   ];
   // mdmRace(box, races): sets up one race box; the benchmark page calls it with every scenario
   // from bench/results.json and fills in the tabs itself (data-race-src).
@@ -406,7 +406,7 @@
       // The backdrop closes; the picture zooms.
       stage.addEventListener("click", function (e) {
         if (moved) { moved = false; return; }
-        if (e.target !== pic) return close();
+        if (e.target !== pic) { close(); return; }
         zoomAt(zoomed ? null : e);
       });
       stage.addEventListener("wheel", function (e) {
