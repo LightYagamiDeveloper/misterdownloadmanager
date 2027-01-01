@@ -315,6 +315,32 @@ struct ByEngine<'a> {
     list_args: &'a [String],
 }
 
+fn spawn_stdout(
+    tool: &Installed,
+    args: &[String],
+    url: &str,
+    shared: &Mutex<Shared>,
+    child: &Mutex<Option<Spawned>>,
+    on_err: impl FnOnce(String),
+) -> Option<std::process::ChildStdout> {
+    let mut slot = child.lock().unwrap();
+    if shared.lock().unwrap().progress.state == State::Stopped {
+        return None;
+    }
+    let spawned = proc::gallery_dl(tool, args, url).and_then(|cmd| proc::spawn(cmd, "gallery-dl"));
+    match spawned {
+        Ok(mut s) => {
+            let out = s.child.stdout.take().expect("piped");
+            *slot = Some(s);
+            Some(out)
+        }
+        Err(e) => {
+            on_err(e.to_string());
+            None
+        }
+    }
+}
+
 impl ByEngine<'_> {
     /// List the gallery's files with gallery-dl, then download the ones not there yet with the
     /// engine. What it couldn't have is left for gallery-dl's run after it.
@@ -332,24 +358,15 @@ impl ByEngine<'_> {
                 .events
                 .push((SystemTime::now(), s))
         };
-        let stdout = {
-            let mut slot = child.lock().unwrap();
-            if shared.lock().unwrap().progress.state == State::Stopped {
-                return;
-            }
-            let spawned = proc::gallery_dl(self.tool, self.list_args, self.url)
-                .and_then(|cmd| proc::spawn(cmd, "gallery-dl"));
-            match spawned {
-                Ok(mut s) => {
-                    let out = s.child.stdout.take().expect("piped");
-                    *slot = Some(s);
-                    out
-                }
-                Err(e) => {
-                    note(format!("gallery-dl couldn't list the files: {e}"));
-                    return;
-                }
-            }
+        let Some(stdout) = spawn_stdout(
+            self.tool,
+            self.list_args,
+            self.url,
+            shared,
+            child,
+            |e| note(format!("gallery-dl couldn't list the files: {e}")),
+        ) else {
+            return;
         };
         let mut files: Vec<(url::Url, PathBuf)> = Vec::new();
         let mut reader = BufReader::new(stdout);
@@ -598,25 +615,10 @@ impl GalleryJob {
                 }
             }
             helper.store(true, std::sync::atomic::Ordering::Release);
-            let spawned =
-                proc::gallery_dl(&tool, &ours, &url).and_then(|cmd| proc::spawn(cmd, "gallery-dl"));
-            let stdout = {
-                let mut slot = ch.lock().unwrap();
-                if sh.lock().unwrap().progress.state == State::Stopped {
-                    return;
-                }
-                match spawned {
-                    Ok(mut s) => {
-                        let out = s.child.stdout.take().expect("piped");
-                        *slot = Some(s);
-                        out
-                    }
-                    Err(e) => {
-                        let mut sh = sh.lock().unwrap();
-                        sh.progress.state = State::Failed(e.to_string());
-                        return;
-                    }
-                }
+            let Some(stdout) = spawn_stdout(&tool, &ours, &url, &sh, &ch, |e| {
+                sh.lock().unwrap().progress.state = State::Failed(e);
+            }) else {
+                return;
             };
             read(stdout, &sh);
             finish(&sh, &ch, folder, saved.as_ref());
