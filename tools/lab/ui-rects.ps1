@@ -61,7 +61,10 @@ $list = foreach ($w in $wins) {
         type = $c.ControlType.ProgrammaticName -replace '^ControlType\.', ''
         rect = @([int][math]::Round($r.X - $ox), [int][math]::Round($r.Y - $oy), [int][math]::Round($r.Width), [int][math]::Round($r.Height))
       }
-    } catch { }
+    } catch {
+      # Skip elements whose properties can't be read.
+      continue
+    }
   }
 }
 $json = ConvertTo-Json -InputObject @($list) -Depth 4

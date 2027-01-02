@@ -47,7 +47,7 @@ body {
   font: 15px/1.4 "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", sans-serif;
   padding-bottom: env(safe-area-inset-bottom);
 }
-[hidden] { display: none !important; }
+[hidden][hidden] { display: none; }
 
 .bar {
   position: sticky;

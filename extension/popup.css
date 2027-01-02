@@ -28,7 +28,7 @@
 }
 * { box-sizing: border-box; }
 /* The hidden attribute wins over a class's display ("How to fix it" showed while connected). */
-[hidden] { display: none !important; }
+[hidden][hidden] { display: none; }
 body {
   margin: 0;
   width: 300px;

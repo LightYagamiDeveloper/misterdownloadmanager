@@ -60,7 +60,7 @@ $t0 = Get-Date
 # To the console and log.txt, never to the pipeline (a function's output is its result).
 function Log([string]$m) {
   $l = "[{0,6:N1}s] {1}" -f ((Get-Date) - $t0).TotalSeconds, $m
-  Write-Host $l
+  [Console]::WriteLine($l)
   Add-Content -Encoding utf8 -Path "$Work\log.txt" -Value $l
 }
 $WM_CLOSE = 0x10

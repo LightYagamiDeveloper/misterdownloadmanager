@@ -62,7 +62,13 @@ if ($LASTEXITCODE) { throw "ISCC failed" }
 
 # The zips: the same programs; the portable one adds a `data` folder next to the exe, which
 # switches the app to portable mode. The plain zip keeps its data in %APPDATA% as installed.
-function New-Zip([string]$name, [bool]$portable) {
+function New-Zip {
+  [CmdletBinding(SupportsShouldProcess = $true)]
+  param(
+    [Parameter(Mandatory = $true)][string]$name,
+    [Parameter(Mandatory = $true)][bool]$portable
+  )
+  if (-not $PSCmdlet.ShouldProcess($name, 'Build zip package')) { return }
   $stage = Join-Path $dist "stage\$name"
   if (Test-Path $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
   New-Item -ItemType Directory -Force $stage | Out-Null

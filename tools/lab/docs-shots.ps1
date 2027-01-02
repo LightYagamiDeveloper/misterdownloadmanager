@@ -92,7 +92,7 @@ function Close-Ours([int]$procId, [string]$like) {
 }
 # The window that appeared since `$before` (a dialog), by title; waits up to 10 s (a first
 # window in Chinese, Japanese or Korean loads their large fonts).
-function New-Window([int]$procId, [string[]]$before) {
+function Wait-NewWindow([int]$procId, [string[]]$before) {
   for ($i = 0; $i -lt 50; $i++) {
     $new = @(Titles $procId | Where-Object { $before -notcontains $_ })
     if ($new.Count) { return $new[0] }
@@ -221,7 +221,7 @@ try {
     $copy = Join-Path $work (Split-Path -Leaf $Torrent)
     Copy-Item (Resolve-Path $Torrent).Path $copy
     & $Exe $copy
-    $t = New-Window $app.Id $before
+     $t = Wait-NewWindow $app.Id $before
     Start-Sleep -Milliseconds 1500
     Shot $app.Id $t "add-torrent"
     Close-Ours $app.Id $t
@@ -231,7 +231,7 @@ try {
     $before = @(Titles $app.Id)
     & $Exe /show $windows[$name]
     # A window that doesn't come up is reported; the run goes on with the others.
-    try { $t = New-Window $app.Id $before } catch { Write-Warning "${name}: no window"; continue }
+    try {  $t = Wait-NewWindow $app.Id $before } catch { Write-Warning "${name}: no window"; continue }
     # Options with a dialog over it: the dialog is the shot (the second new window).
     $also = @()
     if ($name -eq "options-panels") {
@@ -303,7 +303,7 @@ try {
     } else {
       & $Exe /show $what
     }
-    try { $t = New-Window $app.Id $before } catch { Write-Warning "${name}: no window"; continue }
+    try {  $t = Wait-NewWindow $app.Id $before } catch { Write-Warning "${name}: no window"; continue }
     # Options → Download panels opens a dialog over Options: that dialog is the shot.
     $also = @()
     if ($what -eq "options:panels") {
