@@ -358,14 +358,9 @@ impl ByEngine<'_> {
                 .events
                 .push((SystemTime::now(), s))
         };
-        let Some(stdout) = spawn_stdout(
-            self.tool,
-            self.list_args,
-            self.url,
-            shared,
-            child,
-            |e| note(format!("gallery-dl couldn't list the files: {e}")),
-        ) else {
+        let Some(stdout) = spawn_stdout(self.tool, self.list_args, self.url, shared, child, |e| {
+            note(format!("gallery-dl couldn't list the files: {e}"))
+        }) else {
             return;
         };
         let mut files: Vec<(url::Url, PathBuf)> = Vec::new();
