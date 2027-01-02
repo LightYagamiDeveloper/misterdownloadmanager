@@ -1740,7 +1740,10 @@ def copy_static() -> None:
     # Emptied rather than removed: a preview server may be running in it.
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.iterdir():
-        shutil.rmtree(old) if old.is_dir() else old.unlink()
+        if old.is_dir():
+            shutil.rmtree(old)
+        else:
+            old.unlink()
     for item in WEB.iterdir():
         if item.name in ("content",) or item.suffix == ".html":
             continue

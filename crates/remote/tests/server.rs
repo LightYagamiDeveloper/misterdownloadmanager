@@ -59,9 +59,11 @@ fn start(
     (remote, base, seen, dir)
 }
 
-fn client() -> reqwest::Client {
+fn client(cert_dir: &std::path::Path) -> reqwest::Client {
+    let der = std::fs::read(cert_dir.join("cert.der")).unwrap();
+    let cert = reqwest::Certificate::from_der(&der).unwrap();
     reqwest::Client::builder()
-        .danger_accept_invalid_certs(true)
+        .add_root_certificate(cert)
         .redirect(reqwest::redirect::Policy::none())
         .timeout(Duration::from_secs(10))
         .build()
@@ -71,9 +73,9 @@ fn client() -> reqwest::Client {
 #[test]
 fn pair_then_control() {
     let rt = tokio::runtime::Runtime::new().unwrap();
-    let (remote, base, seen, _dir) = start(&rt);
+    let (remote, base, seen, dir) = start(&rt);
     rt.block_on(async {
-        let c = client();
+        let c = client(&dir.path().join("remote"));
         // The page, hardened.
         let page = c.get(&base).send().await.unwrap();
         assert_eq!(page.status(), 200);

@@ -183,7 +183,7 @@ def main():
         print(f"${spend.cost:.4f} over {spend.requests} requests, {round(time.time() - started)} s")
 
     # The files: one .isl per language Inno has none for, and languages.iss.
-    entries, customs = [], []
+    entries = []
     for lang in langs:
         code = lang["code"]
         name = inno_name(code)

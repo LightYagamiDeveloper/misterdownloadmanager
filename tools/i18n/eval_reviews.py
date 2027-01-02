@@ -190,9 +190,7 @@ def main():
             cands = {i: p["machine"] for i, p in enumerate(test)}
         else:
             cands = run_variant(name, key, lang, rows, spend, train, args)
-        before = spend.cost
         grades = judge(key, lang, rows, refs, cands, judged)
-        res_cost = spend.cost - before
         res = {}
         for part, idx in (("corrected", range(len(changed))), ("approved", range(len(changed), len(test)))):
             g = [grades[i]["grade"] for i in idx if i in grades]
