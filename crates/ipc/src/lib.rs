@@ -291,7 +291,8 @@ impl Sink {
 #[derive(Serialize, Deserialize)]
 struct Endpoint {
     port: u16,
-    token: String,
+    #[serde(rename = "token")]
+    auth: String,
     /// The app's process id (0: written by an older app), so a client that may bring windows to
     /// the front can let the app do it (the native host on Windows: `AllowSetForegroundWindow`).
     #[serde(default)]
@@ -309,7 +310,9 @@ pub fn app_pid() -> Option<u32> {
 #[schemars(rename = "Request")]
 struct Envelope {
     /// The `token` from ipc.json (it changes at every start of the app).
-    token: String,
+    #[serde(rename = "token")]
+    #[schemars(rename = "token")]
+    auth: String,
     #[serde(flatten)]
     cmd: Command,
 }
@@ -501,7 +504,7 @@ fn exchange(cmd: &Command, wait: Duration) -> Result<String, SendError> {
         .map_err(|e| not_running(e.to_string()))?;
     s.set_read_timeout(Some(wait)).ok();
     let line = serde_json::to_string(&Envelope {
-        token: ep.token,
+        auth: ep.auth,
         cmd: cmd.clone(),
     })
     .map_err(|e| SendError::Refused(e.to_string()))?;
@@ -523,7 +526,7 @@ pub fn serve(tx: Sender<Incoming>, wake: impl Fn() + Send + Sync + 'static) -> s
         }
         let json = serde_json::to_vec(&Endpoint {
             port,
-            token: token.clone(),
+            auth: token.clone(),
             pid: std::process::id(),
         })
         .map_err(std::io::Error::other)?;
@@ -587,7 +590,7 @@ fn handle(conn: &TcpStream, token: &str, tx: &Sender<Incoming>, wake: &dyn Fn())
         return;
     }
     let reply = match serde_json::from_str::<Envelope>(&line) {
-        Ok(env) if same_secret(&env.token, token) => {
+        Ok(env) if same_secret(&env.auth, token) => {
             if env.cmd.wants_reply() {
                 // The app answers on its next frame (woken now); a stuck app means no answer.
                 // `timeout` therefore always means the app has the command and will act on it
@@ -981,7 +984,7 @@ mod tests {
         // To the app and back, as the channel carries them.
         let back = |cmd: &Command| {
             let line = serde_json::to_string(&Envelope {
-                token: "t".into(),
+                auth: "t".into(),
                 cmd: cmd.clone(),
             })
             .unwrap();
@@ -1056,7 +1059,7 @@ mod tests {
             ..Default::default()
         };
         let line = serde_json::to_string(&Envelope {
-            token: "t".into(),
+            auth: "t".into(),
             cmd,
         })
         .unwrap();

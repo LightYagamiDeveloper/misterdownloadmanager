@@ -178,8 +178,9 @@ pub(crate) async fn device_start(http: &Http) -> Result<DeviceCode, Fault> {
 /// (`DEVICE_CODE_NOT_USED`).
 pub(crate) async fn device_token(http: &Http, device_code: &str) -> Result<Option<String>, Fault> {
     #[derive(Deserialize)]
-    struct Token {
-        access_token: String,
+    struct TokenResponse {
+        #[serde(rename = "access_token")]
+        value: String,
     }
     let req = http.post_json(
         &url(http, "user/auth/device/token"),
@@ -194,7 +195,7 @@ pub(crate) async fn device_token(http: &Http, device_code: &str) -> Result<Optio
         Some("ITEM_NOT_FOUND") => Err(Fault::Service(mdm_engine::ServiceFault::Other(
             "the code expired: sign in again".into(),
         ))),
-        _ => data::<Token>(read(status, &body, retry)?).map(|t| Some(t.access_token)),
+        _ => data::<TokenResponse>(read(status, &body, retry)?).map(|t| Some(t.value)),
     }
 }
 
