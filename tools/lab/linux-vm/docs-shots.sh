@@ -186,7 +186,7 @@ PY
       [ -n "$banners" ] && gsettings set org.gnome.desktop.notifications show-banners "$banners" 2>/dev/null
       "$app" /show tray >/dev/null 2>&1
       sleep 3
-      xdotool mousemove ${tray% *} ${tray#* } click 1; sleep 2
+      xdotool mousemove "${tray% *}" "${tray#* }" click 1; sleep 2
       grab $((SW - ${MDM_TRAY_W:-320})) 0 ${MDM_TRAY_W:-320} ${MDM_TRAY_H:-490} "$dir/tray.png"
       xdotool key Escape; park
     else

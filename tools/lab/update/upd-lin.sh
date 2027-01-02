@@ -134,12 +134,12 @@ check() { # check <name> <started> <ended> <replaced>
 for s in $want; do
   log "=== $s"
   case $s in
-    targz-good)             run $s targz targz-good 4 -;                 check $s yes yes yes ;;
-    appimage-good)          run $s appimage appimage-good 4 -;           check $s yes yes yes ;;
-    targz-bad-hash)         run $s targz targz-bad-hash 0 -;             check $s no no no ;;
-    appimage-other-key)     run $s appimage appimage-other-key 0 -;      check $s no no no ;;
-    targz-close-download)   run $s targz targz-slow 0 download;          check $s no no no ;;
-    appimage-close-install) run $s appimage appimage-good 8 install;     check $s no no yes ;;
+    targz-good)             run "$s" targz targz-good 4 -;                 check "$s" yes yes yes ;;
+    appimage-good)          run "$s" appimage appimage-good 4 -;           check "$s" yes yes yes ;;
+    targz-bad-hash)         run "$s" targz targz-bad-hash 0 -;             check "$s" no no no ;;
+    appimage-other-key)     run "$s" appimage appimage-other-key 0 -;      check "$s" no no no ;;
+    targz-close-download)   run "$s" targz targz-slow 0 download;          check "$s" no no no ;;
+    appimage-close-install) run "$s" appimage appimage-good 8 install;     check "$s" no no yes ;;
     *) log "unknown scenario $s"; failed+=("$s") ;;
   esac
 done

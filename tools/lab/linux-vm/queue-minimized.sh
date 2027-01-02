@@ -24,7 +24,7 @@ for q in d.get("queues", []):
         q["schedule"].update(start_at=[h, m, s], days=[True] * 7, once=None, start_on_startup=False)
 json.dump(d, open(p, "w"))
 PY
-echo "== $1: the main queue starts at $(echo $start | tr ' ' ':'), one file at a time"
+echo "== $1: the main queue starts at $(echo "$start" | tr ' ' ':'), one file at a time"
 cd ~; setsid -f "$app" >/dev/null 2>&1 </dev/null
 main=""
 for _ in $(seq 60); do

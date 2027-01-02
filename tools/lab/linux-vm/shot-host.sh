@@ -22,7 +22,8 @@ geo=$(MSYS_NO_PATHCONV=1 "$V" guestcontrol "$vm" run --exe /bin/bash --username 
   -c "MDM_STATE=${MDM_STATE:-} MDM_SEEN='${MDM_SEEN:-}' bash /home/$user/lab/shots.sh $2 $3 $4 $5" 2>/dev/null | tail -1)
 full="${out%.png}.full.png"
 "$V" controlvm "$vm" screenshotpng "$(cygpath -w "$full")"
-python - "$full" "$out" $geo <<'PY'
+read -r -a geo_arr <<< "$geo"
+python - "$full" "$out" "${geo_arr[@]}" <<'PY'
 import sys
 from PIL import Image
 full, out, x, y, w, h = sys.argv[1], sys.argv[2], *map(int, sys.argv[3:7])
